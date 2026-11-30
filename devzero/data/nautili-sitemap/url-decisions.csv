@@ -1,0 +1,722 @@
+url,old_sitemap,section,words,clicks_5wk,impressions_5wk,action,redirect_or_canonical,new_sitemap,lastmod,note
+https://www.nautili.ai/blog/ai-didnt-break-kubernetes-economics,blog.xml,blog,2676,0,2,remove + 301,https://www.devzero.io/blog/ai-didnt-break-kubernetes-economics,,2026-03-04,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/aks-cost-optimization,blog.xml,blog,1570,0,1,remove + 301,https://www.devzero.io/blog/aks-cost-optimization,,2025-05-29,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/automated-pod-rightsizing-without-restarts,blog.xml,blog,1945,0,1,remove + 301,https://www.devzero.io/blog/automated-pod-rightsizing-without-restarts,,2026-08-14,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/aws-azure-google-price-comparison,blog.xml,blog,2770,0,554,remove + 301,https://www.devzero.io/blog/aws-azure-google-price-comparison,,2025-06-06,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/aws-quietly-raises-gpu-prices-15-over-the-weekend-what-engineering-leaders-need-to-know,blog.xml,blog,1398,0,3,remove + 301,https://www.devzero.io/blog/aws-quietly-raises-gpu-prices-15-over-the-weekend-what-engineering-leaders-need-to-know,,2026-01-09,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/best-kubernetes-cost-monitoring-platforms,blog.xml,blog,4081,0,0,remove + 301,https://www.devzero.io/blog/best-kubernetes-cost-monitoring-platforms,,2026-06-25,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/best-kubernetes-vpa-alternatives-production,blog.xml,blog,3947,0,3,remove + 301,https://www.devzero.io/blog/best-kubernetes-vpa-alternatives-production,,2026-07-08,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/category/Cloud-Cost-Optimization,blog.xml,blog,392,0,19,remove + 301,https://www.nautili.ai/blog,,,"Category archive. Once the DevZero posts leave, it lists 0-3 posts. Also served at a lowercase URL (/blog/category/gpu returns 200 too), so each category exists twice."
+https://www.nautili.ai/blog/category/Engineering,blog.xml,blog,386,0,12,remove + 301,https://www.nautili.ai/blog,,,"Category archive. Once the DevZero posts leave, it lists 0-3 posts. Also served at a lowercase URL (/blog/category/gpu returns 200 too), so each category exists twice."
+https://www.nautili.ai/blog/category/GPU,blog.xml,blog,319,0,0,remove + 301,https://www.nautili.ai/blog,,,"Category archive. Once the DevZero posts leave, it lists 0-3 posts. Also served at a lowercase URL (/blog/category/gpu returns 200 too), so each category exists twice."
+https://www.nautili.ai/blog/category/GPU-Optimization,blog.xml,blog,47,0,2,remove + 301,https://www.nautili.ai/blog,,,"Category archive. Once the DevZero posts leave, it lists 0-3 posts. Also served at a lowercase URL (/blog/category/gpu returns 200 too), so each category exists twice."
+https://www.nautili.ai/blog/category/Infrastructure,blog.xml,blog,79,0,1,remove + 301,https://www.nautili.ai/blog,,,"Category archive. Once the DevZero posts leave, it lists 0-3 posts. Also served at a lowercase URL (/blog/category/gpu returns 200 too), so each category exists twice."
+https://www.nautili.ai/blog/category/Kubernetes,blog.xml,blog,383,0,4,remove + 301,https://www.nautili.ai/blog,,,"Category archive. Once the DevZero posts leave, it lists 0-3 posts. Also served at a lowercase URL (/blog/category/gpu returns 200 too), so each category exists twice."
+https://www.nautili.ai/blog/checkpoint-restore-with-criu,blog.xml,blog,1663,0,0,remove + 301,https://www.devzero.io/blog/checkpoint-restore-with-criu,,2025-07-08,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/cloud-bill-is-on-fire-why-savings-plans-wont-save-you,blog.xml,blog,1785,0,0,remove + 301,https://www.devzero.io/blog/cloud-bill-is-on-fire-why-savings-plans-wont-save-you,,2026-02-09,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/cost-of-kubernetes-which-workloads-waste-the-most,blog.xml,blog,2567,0,4,remove + 301,https://www.devzero.io/blog/cost-of-kubernetes-which-workloads-waste-the-most,,2025-07-23,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/eks-cost-optimization,blog.xml,blog,2700,0,0,remove + 301,https://www.devzero.io/blog/eks-cost-optimization,,2025-05-12,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/gke-cost-optimization,blog.xml,blog,1769,0,0,remove + 301,https://www.devzero.io/blog/gke-cost-optimization,,2025-05-20,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/gke-pricing,blog.xml,blog,2480,0,7,remove + 301,https://www.devzero.io/blog/gke-pricing,,2025-05-20,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/gpu-container-checkpoint-restore,blog.xml,blog,1483,0,0,remove + 301,https://www.devzero.io/blog/gpu-container-checkpoint-restore,,2025-07-11,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/gpu-cost-optimization-for-llm-inference-on-kubernetes,blog.xml,blog,3916,0,0,remove + 301,https://www.devzero.io/blog/gpu-cost-optimization-for-llm-inference-on-kubernetes,,2026-01-16,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/gpu-multi-tenancy,blog.xml,blog,1356,0,1,remove + 301,https://www.devzero.io/blog/gpu-multi-tenancy,,2025-03-17,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/gpu-security-and-isolation,blog.xml,blog,574,0,2,remove + 301,https://www.devzero.io/blog/gpu-security-and-isolation,,2025-07-19,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/how-kubernetes-waste-becomes-ai-budget,blog.xml,blog,1989,0,4,remove + 301,https://www.devzero.io/blog/how-kubernetes-waste-becomes-ai-budget,,2026-04-28,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/how-to-fix-your-gpu-utilization,blog.xml,blog,1050,0,3,remove + 301,https://www.devzero.io/blog/how-to-fix-your-gpu-utilization,,2025-07-18,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/how-to-measure-gpu-utilization,blog.xml,blog,720,0,4,remove + 301,https://www.devzero.io/blog/how-to-measure-gpu-utilization,,2025-07-17,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/karpenter-guide,blog.xml,blog,3830,0,5,remove + 301,https://www.devzero.io/blog/karpenter-guide,,2025-07-30,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/karpenter-vs-cluster-autoscaler,blog.xml,blog,2213,0,0,remove + 301,https://www.devzero.io/blog/karpenter-vs-cluster-autoscaler,,2025-07-30,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-autoscaling,blog.xml,blog,2624,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-autoscaling,,2025-05-21,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-cluster-autoscaler,blog.xml,blog,2070,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-cluster-autoscaler,,2025-05-23,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-cost-monitoring-buy-vs-build,blog.xml,blog,3697,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-cost-monitoring-buy-vs-build,,2026-07-16,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-cost-optimization-tools-2026,blog.xml,blog,5422,0,4,remove + 301,https://www.devzero.io/blog/kubernetes-cost-optimization-tools-2026,,2026-06-30,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-gpu-optimization-platform-2026,blog.xml,blog,3069,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-gpu-optimization-platform-2026,,2026-07-03,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-hpa,blog.xml,blog,2279,0,12,remove + 301,https://www.devzero.io/blog/kubernetes-hpa,,2025-05-22,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-is-an-economic-system-not-a-technical-one,blog.xml,blog,3782,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-is-an-economic-system-not-a-technical-one,,2026-01-15,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-resource-requests-and-limits,blog.xml,blog,4242,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-resource-requests-and-limits,,2026-07-23,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-v1-34,blog.xml,blog,2258,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-v1-34,,2025-08-29,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-v1-35-in-place-pod-resize-goes-stable-and-what-it-means-for-your-infrastructure,blog.xml,blog,2086,0,3,remove + 301,https://www.devzero.io/blog/kubernetes-v1-35-in-place-pod-resize-goes-stable-and-what-it-means-for-your-infrastructure,,2026-01-13,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-vpa,blog.xml,blog,3757,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-vpa,,2025-05-22,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/kubernetes-workload-types,blog.xml,blog,1004,0,0,remove + 301,https://www.devzero.io/blog/kubernetes-workload-types,,2025-07-21,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/the-economics-of-cloud-commitments-why-savings-plans-exist,blog.xml,blog,2672,0,4,remove + 301,https://www.devzero.io/blog/the-economics-of-cloud-commitments-why-savings-plans-exist,,2026-03-02,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/tips-for-optimizing-gpu-utilization-in-kubernetes,blog.xml,blog,854,0,1,remove + 301,https://www.devzero.io/blog/tips-for-optimizing-gpu-utilization-in-kubernetes,,2025-07-20,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/whats-wrong-with-kubernetes-today,blog.xml,blog,3508,0,0,remove + 301,https://www.devzero.io/blog/whats-wrong-with-kubernetes-today,,2025-12-10,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/which-kubernetes-workloads-to-use,blog.xml,blog,792,0,7,remove + 301,https://www.devzero.io/blog/which-kubernetes-workloads-to-use,,2025-07-22,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/blog/why-your-gpu-cluster-is-idle,blog.xml,blog,1751,0,3,remove + 301,https://www.devzero.io/blog/why-your-gpu-cluster-is-idle,,2025-07-16,Same post is live on devzero.io (Kubernetes/GPU topic). Two copies compete; DevZero is the home for it.
+https://www.nautili.ai/careers/talent-pool,pages.xml,company,81,0,0,remove from sitemap,,,,"81-word form page. Keep live, add noindex."
+https://www.nautili.ai/book-a-meeting,pages.xml,core,334,0,1,remove from sitemap,,,,"Form page; /contact-us already covers the intent. Keep live, add noindex."
+https://www.nautili.ai/privacy-policy,pages.xml,core,5001,0,42,remove from sitemap,,,,Legal page. Keep live and linked from the footer; no search value.
+https://www.nautili.ai/terms-and-conditions,pages.xml,core,4485,0,19,remove from sitemap,,,,Legal page. Keep live and linked from the footer; no search value.
+https://www.nautili.ai/docs/api-reference/inference/deleteResponse,pages.xml,docs,110,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/inference/deleteResponseInputItems,pages.xml,docs,138,0,1,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/inference/getResponse,pages.xml,docs,142,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/inference/listResponseInputItems,pages.xml,docs,114,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/createKey,pages.xml,docs,193,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/deleteKey,pages.xml,docs,120,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/getKey,pages.xml,docs,162,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/getKeyUsage,pages.xml,docs,185,0,1,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/getUsage,pages.xml,docs,169,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/listKeys,pages.xml,docs,162,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/listModels,pages.xml,docs,159,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/rotateKey,pages.xml,docs,217,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/docs/api-reference/management/updateKey,pages.xml,docs,180,0,0,remove from sitemap,,,,Single-endpoint API stub (<250 words). Keep live for developers; reachable from /docs/api-reference.
+https://www.nautili.ai/models/deepseek/deepseek-r1-0528,catalog.xml,models,173,0,2,remove from sitemap,https://www.nautili.ai/models/deepseek/deepseek-r1,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/deepseek/deepseek-v3.2-exp,catalog.xml,models,149,0,3,remove from sitemap,https://www.nautili.ai/models/deepseek/deepseek-v3.2,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/deepseek/deepseek-v4-flash-0731,catalog.xml,models,665,0,1,remove from sitemap,https://www.nautili.ai/models/deepseek/deepseek-v4-flash,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/deepseek/deepseek-v4-pro-0813,catalog.xml,models,563,0,0,remove from sitemap,https://www.nautili.ai/models/deepseek/deepseek-v4-pro,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/deepseek/deepseek-v4.1-flash-1017,catalog.xml,models,1236,0,6,remove from sitemap,https://www.nautili.ai/models/deepseek/deepseek-v4.1-flash,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/google/gemini-2.5-pro-preview,catalog.xml,models,230,0,0,remove from sitemap,https://www.nautili.ai/models/google/gemini-2.5-pro,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/google/gemini-3-pro-image-preview,catalog.xml,models,203,0,43,remove from sitemap,https://www.nautili.ai/models/google/gemini-3-pro-image,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/google/gemini-3.1-flash-image-preview,catalog.xml,models,173,0,5,remove from sitemap,https://www.nautili.ai/models/google/gemini-3.1-flash-image,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/google/gemini-3.1-flash-lite-preview,catalog.xml,models,232,0,111,remove from sitemap,https://www.nautili.ai/models/google/gemini-3.1-flash-lite,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/mistralai/mistral-large-2402,catalog.xml,models,102,0,0,remove from sitemap,https://www.nautili.ai/models/mistralai/mistral-large,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/mistralai/mistral-large-2407,catalog.xml,models,181,0,0,remove from sitemap,https://www.nautili.ai/models/mistralai/mistral-large,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/mistralai/mistral-large-2512,catalog.xml,models,210,0,2,remove from sitemap,https://www.nautili.ai/models/mistralai/mistral-large,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/mistralai/mistral-small-2402,catalog.xml,models,102,0,0,remove from sitemap,https://www.nautili.ai/models/mistralai/mistral-small-2603,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/moonshotai/kimi-k2-0905,catalog.xml,models,140,0,0,remove from sitemap,https://www.nautili.ai/models/moonshotai/kimi-k2,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/openai/gpt-3.5-turbo-0613,catalog.xml,models,151,0,4,remove from sitemap,https://www.nautili.ai/models/openai/gpt-3.5-turbo,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/openai/gpt-4o-2024-05-13,catalog.xml,models,168,0,0,remove from sitemap,https://www.nautili.ai/models/openai/gpt-4o,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/openai/gpt-4o-2024-08-06,catalog.xml,models,169,0,0,remove from sitemap,https://www.nautili.ai/models/openai/gpt-4o,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/openai/gpt-4o-2024-11-20,catalog.xml,models,152,0,0,remove from sitemap,https://www.nautili.ai/models/openai/gpt-4o,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/openai/gpt-4o-mini-2024-07-18,catalog.xml,models,157,0,0,remove from sitemap,https://www.nautili.ai/models/openai/gpt-4o-mini,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models/tencent/hy4-preview,catalog.xml,models,191,0,2,remove from sitemap,https://www.nautili.ai/models/tencent/hy4,,,Version/preview variant of another model page. Set its canonical to the main model page.
+https://www.nautili.ai/models,pages.xml,models,4,0,20,keep + fix,,catalog.xml,,Model list renders in the browser: the server HTML has 4 words and no model links. Render the list server-side.
+https://www.nautili.ai/models/ai21/jamba-1.5-large,catalog.xml,models,109,0,3,keep + enrich,,catalog.xml,,"109 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/ai21/jamba-1.5-mini,catalog.xml,models,112,0,1,keep + enrich,,catalog.xml,,"112 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/aion-labs/aion-2.0,catalog.xml,models,144,0,0,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/aion-labs/aion-3.0,catalog.xml,models,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/aion-labs/aion-3.0-mini,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/aion-labs/aion-3.5,catalog.xml,models,141,0,0,keep + enrich,,catalog.xml,,"141 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/aion-labs/aion-3.5-mini,catalog.xml,models,149,0,0,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/aion-labs/aion-rp-llama-3.1-8b,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/amazon/nova-premier-v1,catalog.xml,models,143,0,1,keep + enrich,,catalog.xml,,"143 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthracite-org/magnum-v4-72b,catalog.xml,models,157,0,18,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-3-haiku,catalog.xml,models,160,0,4,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-fable-5%3Abatch,catalog.xml,models,110,0,0,keep + enrich,,catalog.xml,,"110 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-fable-5.1%3Abatch,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-fable-5.2%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-haiku-4.5%3Abatch,catalog.xml,models,117,0,0,keep + enrich,,catalog.xml,,"117 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-haiku-5.5%3Abatch,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-mythos-5.1,catalog.xml,models,162,0,1,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-4.1,catalog.xml,models,197,0,0,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-4.1%3Abatch,catalog.xml,models,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-4.5%3Abatch,catalog.xml,models,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-4.6%3Abatch,catalog.xml,models,116,0,0,keep + enrich,,catalog.xml,,"116 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-4.7%3Abatch,catalog.xml,models,117,0,0,keep + enrich,,catalog.xml,,"117 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-4.8%3Abatch,catalog.xml,models,116,0,0,keep + enrich,,catalog.xml,,"116 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-5%3Abatch,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-opus-5.5%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-sonnet-4,catalog.xml,models,181,0,14,keep + enrich,,catalog.xml,,"181 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-sonnet-4.5%3Abatch,catalog.xml,models,120,0,0,keep + enrich,,catalog.xml,,"120 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-sonnet-4.6%3Abatch,catalog.xml,models,118,0,0,keep + enrich,,catalog.xml,,"118 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-sonnet-5%3Abatch,catalog.xml,models,111,0,0,keep + enrich,,catalog.xml,,"111 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/anthropic/claude-sonnet-5.5%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/baidu/ernie-5.5-flash-preview%3Afree,catalog.xml,models,152,0,0,keep + enrich,,catalog.xml,,"152 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/baidu/ernie-light-dt-1.0-intl,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/bytedance-seed/seed-2-1-turbo,catalog.xml,models,153,0,8,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/bytedance-seed/seed-2.0-lite,catalog.xml,models,152,0,6,keep + enrich,,catalog.xml,,"152 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/bytedance-seed/seed-2.0-mini,catalog.xml,models,160,0,5,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/bytedance/ui-tars-1.5-7b,catalog.xml,models,147,0,17,keep + enrich,,catalog.xml,,"147 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/cognitivecomputations/dolphin-mistral-24b-venice-edition,catalog.xml,models,144,0,55,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/cohere/command-a,catalog.xml,models,134,0,0,keep + enrich,,catalog.xml,,"134 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/cohere/command-a-plus,catalog.xml,models,140,0,0,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/cohere/command-r-08-2024,catalog.xml,models,147,0,0,keep + enrich,,catalog.xml,,"147 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/cohere/command-r-plus-08-2024,catalog.xml,models,146,0,1,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/cohere/command-r7b-12-2024,catalog.xml,models,144,0,0,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/deepseek/deepseek-chat,catalog.xml,models,182,0,0,keep + enrich,,catalog.xml,,"182 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/deepseek/deepseek-chat-v3-0324,catalog.xml,models,161,0,15,keep + enrich,,catalog.xml,,"161 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/deepseek/deepseek-r1,catalog.xml,models,133,0,0,keep + enrich,,catalog.xml,,"133 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/deepseek/deepseek-v3.1-terminus,catalog.xml,models,149,0,4,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/deepseek/deepseek-v4-flash-0731%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/deepseek/deepseek-v4.1-flash%3Abatch,catalog.xml,models,196,0,0,keep + enrich,,catalog.xml,,"196 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/elorian/glimpse,catalog.xml,models,133,0,0,keep + enrich,,catalog.xml,,"133 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/fireworks/ember-1,catalog.xml,models,140,0,0,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-2.5-flash-image,catalog.xml,models,157,0,14,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3-flash-preview%3Abatch,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3-pro-image,catalog.xml,models,182,0,36,keep + enrich,,catalog.xml,,"182 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.1-flash-image,catalog.xml,models,186,0,69,keep + enrich,,catalog.xml,,"186 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.1-flash-lite%3Abatch,catalog.xml,models,165,0,0,keep + enrich,,catalog.xml,,"165 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.1-flash-lite-image,catalog.xml,models,197,0,31,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.1-pro-preview%3Abatch,catalog.xml,models,160,0,0,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.1-pro-preview-customtools,catalog.xml,models,172,0,4,keep + enrich,,catalog.xml,,"172 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.5-flash%3Abatch,catalog.xml,models,159,0,0,keep + enrich,,catalog.xml,,"159 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.5-flash-lite%3Abatch,catalog.xml,models,160,0,0,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.6-flash%3Abatch,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.7-flash%3Abatch,catalog.xml,models,159,0,0,keep + enrich,,catalog.xml,,"159 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-3.8-flash%3Abatch,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-4-argon%3Abatch,catalog.xml,models,152,0,0,keep + enrich,,catalog.xml,,"152 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-4-carbon%3Abatch,catalog.xml,models,150,0,0,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-4-hydrogen%3Abatch,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-4-neon%3Abatch,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-nano-banana-2.1,catalog.xml,models,174,3,62,keep + enrich,,catalog.xml,,"174 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-omni-1.1-flash,catalog.xml,models,160,0,0,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemini-omni-1.2-flash,catalog.xml,models,157,0,0,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemma-2-27b-it,catalog.xml,models,139,0,0,keep + enrich,,catalog.xml,,"139 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemma-4-26b-a4b-it%3Afree,catalog.xml,models,161,0,0,keep + enrich,,catalog.xml,,"161 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/gemma-4-31b-it%3Afree,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/lyria-3-clip-preview,catalog.xml,models,153,0,2,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/google/lyria-3-pro-preview,catalog.xml,models,155,0,10,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/gryphe/mythomax-l2-13b,catalog.xml,models,145,0,65,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/ibm-granite/granite-4.2-8b,catalog.xml,models,168,0,5,keep + enrich,,catalog.xml,,"168 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inclusionai/ling-3.0-flash,catalog.xml,models,174,0,6,keep + enrich,,catalog.xml,,"174 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inclusionai/ling-3.0-flash-vl,catalog.xml,models,153,0,5,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inclusionai/ling-3.0-tiny,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inclusionai/ling-3.1-flash,catalog.xml,models,144,0,1,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inclusionai/ling-3.2-flash,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inclusionai/lingsante-3.1-air-vl,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inference-net/schematron-v2-small,catalog.xml,models,172,0,1,keep + enrich,,catalog.xml,,"172 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/inference-net/schematron-v2-turbo,catalog.xml,models,173,0,1,keep + enrich,,catalog.xml,,"173 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/kt/midm-k-3.0-pro,catalog.xml,models,156,0,2,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/liquid/lfm-2.5-24b-a2b,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/liquid/lfm-3-1.7b,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/liquid/lfm-3-1.7b%3Afree,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mancer/weaver,catalog.xml,models,131,0,2,keep + enrich,,catalog.xml,,"131 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-3-70b-instruct,catalog.xml,models,110,0,2,keep + enrich,,catalog.xml,,"110 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-3-8b-instruct,catalog.xml,models,113,0,6,keep + enrich,,catalog.xml,,"113 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-3.1-405b-instruct,catalog.xml,models,140,0,5,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-3.2-11b-vision-instruct,catalog.xml,models,146,0,3,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-3.2-90b-vision-instruct,catalog.xml,models,146,0,0,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-4-maverick,catalog.xml,models,197,0,51,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta-llama/llama-guard-4-12b,catalog.xml,models,197,0,2,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-ember,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-glimmer-30b,catalog.xml,models,198,0,183,keep + enrich,,catalog.xml,,"198 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-glimmer-30b%3Abatch,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-spark-1.1,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-spark-1.2,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-spark-1.2-contributor,catalog.xml,models,157,1,30,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-spark-1.3,catalog.xml,models,169,0,28,keep + enrich,,catalog.xml,,"169 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-spark-1.3-contributor,catalog.xml,models,160,0,0,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/meta/muse-wonder,catalog.xml,models,159,0,0,keep + enrich,,catalog.xml,,"159 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/microsoft/phi-4,catalog.xml,models,162,0,54,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/minimax/minimax-m2,catalog.xml,models,143,0,0,keep + enrich,,catalog.xml,,"143 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/minimax/minimax-m2.1,catalog.xml,models,150,0,0,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/minimax/minimax-m2.5,catalog.xml,models,167,0,8,keep + enrich,,catalog.xml,,"167 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/minimax/minimax-m2.7,catalog.xml,models,144,0,15,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/minimax/minimax-m3%3Abatch,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/codestral-2508,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/codestral-2508%3Abatch,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/devstral-2512,catalog.xml,models,168,0,6,keep + enrich,,catalog.xml,,"168 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/labs-leanstral-1-5,catalog.xml,models,124,0,0,keep + enrich,,catalog.xml,,"124 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/magistral-small-2509,catalog.xml,models,110,0,0,keep + enrich,,catalog.xml,,"110 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/ministral-3b-2512,catalog.xml,models,197,0,3,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/ministral-8b-2512,catalog.xml,models,197,0,2,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/ministral-8b-2512%3Abatch,catalog.xml,models,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-7b-instruct-v0.2,catalog.xml,models,110,0,6,keep + enrich,,catalog.xml,,"110 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-large,catalog.xml,models,139,0,0,keep + enrich,,catalog.xml,,"139 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-large-2512%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-large-4-0,catalog.xml,models,186,0,0,keep + enrich,,catalog.xml,,"186 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-medium-3,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-medium-3-5,catalog.xml,models,188,0,0,keep + enrich,,catalog.xml,,"188 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-medium-3-5%3Abatch,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-saba,catalog.xml,models,137,0,0,keep + enrich,,catalog.xml,,"137 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-small-24b-instruct-2501,catalog.xml,models,175,0,3,keep + enrich,,catalog.xml,,"175 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-small-2603%3Abatch,catalog.xml,models,149,0,0,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mistral-small-3.1-24b-instruct,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mixtral-8x22b-instruct,catalog.xml,models,164,0,0,keep + enrich,,catalog.xml,,"164 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/mixtral-8x7b-instruct,catalog.xml,models,108,0,0,keep + enrich,,catalog.xml,,"108 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/voxtral-mini-3b-2507,catalog.xml,models,112,0,2,keep + enrich,,catalog.xml,,"112 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/mistralai/voxtral-small-24b-2507,catalog.xml,models,196,0,1,keep + enrich,,catalog.xml,,"196 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moondream/moondream3-preview,catalog.xml,models,140,0,5,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moondream/moondream3.1-9b-a2b,catalog.xml,models,143,0,7,keep + enrich,,catalog.xml,,"143 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moonshotai/kimi-k2,catalog.xml,models,137,0,0,keep + enrich,,catalog.xml,,"137 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moonshotai/kimi-k2-thinking,catalog.xml,models,147,0,2,keep + enrich,,catalog.xml,,"147 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moonshotai/kimi-k2.5,catalog.xml,models,197,0,95,keep + enrich,,catalog.xml,,"197 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moonshotai/kimi-k3%3Abatch,catalog.xml,models,147,0,0,keep + enrich,,catalog.xml,,"147 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/moonshotai/kimi-k3.1-pro%3Abatch,catalog.xml,models,179,0,0,keep + enrich,,catalog.xml,,"179 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/morph/morph-v3-fast,catalog.xml,models,146,0,7,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/morph/morph-v3-fast%3Abatch,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/morph/morph-v3-large,catalog.xml,models,143,0,6,keep + enrich,,catalog.xml,,"143 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/morph/morph-v3-large%3Abatch,catalog.xml,models,149,0,0,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/motif-technologies/motif-3,catalog.xml,models,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nex-agi/nex-n2.5-mini,catalog.xml,models,152,0,4,keep + enrich,,catalog.xml,,"152 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nex-agi/nex-n2.5-pro,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nex-agi/nex-n2.6,catalog.xml,models,153,0,8,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nousresearch/hermes-4-405b,catalog.xml,models,144,0,11,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-3-nano-30b-a3b,catalog.xml,models,169,0,24,keep + enrich,,catalog.xml,,"169 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning%3Afree,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-3-ultra-550b-a55b%3Afree,catalog.xml,models,146,0,0,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-3.5-content-safety,catalog.xml,models,151,0,20,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-3.5-lightning%3Afree,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-3.5-super-vl%3Afree,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-nano-12b-v2-vl,catalog.xml,models,124,0,0,keep + enrich,,catalog.xml,,"124 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/nemotron-nano-9b-v2,catalog.xml,models,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/nvidia/switchyard,catalog.xml,models,90,0,0,keep + enrich,,catalog.xml,,"90 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-3.5-turbo,catalog.xml,models,146,0,0,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-3.5-turbo-16k,catalog.xml,models,165,0,14,keep + enrich,,catalog.xml,,"165 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-3.5-turbo-instruct,catalog.xml,models,138,0,0,keep + enrich,,catalog.xml,,"138 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4,catalog.xml,models,153,0,1,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4-turbo,catalog.xml,models,134,0,4,keep + enrich,,catalog.xml,,"134 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4-turbo%3Abatch,catalog.xml,models,100,0,0,keep + enrich,,catalog.xml,,"100 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4.1,catalog.xml,models,183,0,0,keep + enrich,,catalog.xml,,"183 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4.1%3Abatch,catalog.xml,models,114,0,0,keep + enrich,,catalog.xml,,"114 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4.1-mini,catalog.xml,models,189,0,79,keep + enrich,,catalog.xml,,"189 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4.1-mini%3Abatch,catalog.xml,models,120,0,0,keep + enrich,,catalog.xml,,"120 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4.1-nano,catalog.xml,models,170,0,3,keep + enrich,,catalog.xml,,"170 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4.1-nano%3Abatch,catalog.xml,models,119,0,0,keep + enrich,,catalog.xml,,"119 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4o,catalog.xml,models,174,0,2,keep + enrich,,catalog.xml,,"174 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4o%3Abatch,catalog.xml,models,105,0,0,keep + enrich,,catalog.xml,,"105 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4o-mini,catalog.xml,models,180,0,0,keep + enrich,,catalog.xml,,"180 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-4o-mini%3Abatch,catalog.xml,models,111,0,0,keep + enrich,,catalog.xml,,"111 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5,catalog.xml,models,180,0,0,keep + enrich,,catalog.xml,,"180 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5%3Abatch,catalog.xml,models,109,0,0,keep + enrich,,catalog.xml,,"109 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5-image,catalog.xml,models,149,0,0,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5-image-mini,catalog.xml,models,149,0,0,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5-mini%3Abatch,catalog.xml,models,117,0,0,keep + enrich,,catalog.xml,,"117 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5-nano%3Abatch,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5-pro,catalog.xml,models,165,0,0,keep + enrich,,catalog.xml,,"165 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5-pro%3Abatch,catalog.xml,models,113,0,0,keep + enrich,,catalog.xml,,"113 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.1%3Abatch,catalog.xml,models,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.1-codex,catalog.xml,models,151,0,2,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.1-codex-max,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.1-codex-mini,catalog.xml,models,138,0,0,keep + enrich,,catalog.xml,,"138 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.2%3Abatch,catalog.xml,models,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.2-chat,catalog.xml,models,110,0,4,keep + enrich,,catalog.xml,,"110 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.2-codex,catalog.xml,models,152,0,0,keep + enrich,,catalog.xml,,"152 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.2-pro,catalog.xml,models,171,0,0,keep + enrich,,catalog.xml,,"171 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.2-pro%3Abatch,catalog.xml,models,119,0,0,keep + enrich,,catalog.xml,,"119 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.3-codex,catalog.xml,models,196,0,0,keep + enrich,,catalog.xml,,"196 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.4%3Abatch,catalog.xml,models,113,0,0,keep + enrich,,catalog.xml,,"113 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.4-image-2,catalog.xml,models,156,0,1,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.4-mini%3Abatch,catalog.xml,models,120,0,0,keep + enrich,,catalog.xml,,"120 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.4-nano%3Abatch,catalog.xml,models,123,0,0,keep + enrich,,catalog.xml,,"123 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.4-pro%3Abatch,catalog.xml,models,121,0,0,keep + enrich,,catalog.xml,,"121 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.5%3Abatch,catalog.xml,models,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.5-pro,catalog.xml,models,171,0,0,keep + enrich,,catalog.xml,,"171 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.5-pro%3Abatch,catalog.xml,models,119,0,0,keep + enrich,,catalog.xml,,"119 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.6-luna%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.6-luna-pro%3Abatch,catalog.xml,models,164,0,0,keep + enrich,,catalog.xml,,"164 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.6-sol%3Abatch,catalog.xml,models,159,0,0,keep + enrich,,catalog.xml,,"159 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.6-sol-pro%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.6-terra%3Abatch,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-5.6-terra-pro%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6-astra%3Abatch,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6-astra-pro%3Abatch,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6-luna%3Abatch,catalog.xml,models,157,0,0,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6-luna-pro%3Abatch,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6-sol%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6-sol-pro%3Abatch,catalog.xml,models,156,0,0,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.1-sol%3Abatch,catalog.xml,models,158,0,0,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.1-sol-pro%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.1-terra%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.1-terra-pro%3Abatch,catalog.xml,models,164,0,0,keep + enrich,,catalog.xml,,"164 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.2-astra%3Abatch,catalog.xml,models,157,0,0,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.2-astra-pro%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.2-sol%3Abatch,catalog.xml,models,160,0,0,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-6.2-sol-pro%3Abatch,catalog.xml,models,162,0,0,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-audio,catalog.xml,models,137,0,0,keep + enrich,,catalog.xml,,"137 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-audio-1.5,catalog.xml,models,67,0,0,keep + enrich,,catalog.xml,,"67 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-audio-mini,catalog.xml,models,141,0,13,keep + enrich,,catalog.xml,,"141 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-chat-latest,catalog.xml,models,144,0,1,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-oss-120b%3Abatch,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-oss-20b%3Abatch,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/gpt-oss-safeguard-120b,catalog.xml,models,112,0,1,keep + enrich,,catalog.xml,,"112 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o1,catalog.xml,models,134,0,0,keep + enrich,,catalog.xml,,"134 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o1-pro,catalog.xml,models,136,0,0,keep + enrich,,catalog.xml,,"136 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o3,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o3%3Abatch,catalog.xml,models,101,0,0,keep + enrich,,catalog.xml,,"101 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o3-mini,catalog.xml,models,137,0,0,keep + enrich,,catalog.xml,,"137 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o3-mini%3Abatch,catalog.xml,models,105,0,0,keep + enrich,,catalog.xml,,"105 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o3-pro,catalog.xml,models,139,0,0,keep + enrich,,catalog.xml,,"139 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o4-mini,catalog.xml,models,140,1,56,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openai/o4-mini%3Abatch,catalog.xml,models,108,0,0,keep + enrich,,catalog.xml,,"108 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/auto,catalog.xml,models,106,0,19,keep + enrich,,catalog.xml,,"106 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/auto-beta,catalog.xml,models,107,0,0,keep + enrich,,catalog.xml,,"107 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/auto-code,catalog.xml,models,105,0,0,keep + enrich,,catalog.xml,,"105 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/bodybuilder,catalog.xml,models,92,0,0,keep + enrich,,catalog.xml,,"92 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/free,catalog.xml,models,103,0,3,keep + enrich,,catalog.xml,,"103 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/fusion,catalog.xml,models,90,0,17,keep + enrich,,catalog.xml,,"90 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/openrouter/pareto-code,catalog.xml,models,102,0,0,keep + enrich,,catalog.xml,,"102 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/particle-ai/particle-1,catalog.xml,models,151,0,10,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/particle-ai/particle-1%3Afree,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perceptron/perceptron-mk1,catalog.xml,models,140,0,9,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perceptron/perceptron-mk1.5,catalog.xml,models,146,0,8,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perplexity/sonar,catalog.xml,models,130,0,0,keep + enrich,,catalog.xml,,"130 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perplexity/sonar-deep-research,catalog.xml,models,136,0,0,keep + enrich,,catalog.xml,,"136 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perplexity/sonar-pro,catalog.xml,models,133,0,0,keep + enrich,,catalog.xml,,"133 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perplexity/sonar-pro-search,catalog.xml,models,140,0,0,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/perplexity/sonar-reasoning-pro,catalog.xml,models,136,0,10,keep + enrich,,catalog.xml,,"136 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/prism-ml/ternary-bonsai-2-27b,catalog.xml,models,151,0,3,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/prism-ml/ternary-bonsai-2-9b,catalog.xml,models,150,0,3,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen-2.5-72b-instruct,catalog.xml,models,173,0,1,keep + enrich,,catalog.xml,,"173 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen-2.5-coder-32b-instruct,catalog.xml,models,151,0,63,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen-plus,catalog.xml,models,129,0,0,keep + enrich,,catalog.xml,,"129 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen2.5-vl-72b-instruct,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-30b-a3b,catalog.xml,models,192,0,0,keep + enrich,,catalog.xml,,"192 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-30b-a3b-instruct-2507,catalog.xml,models,175,0,9,keep + enrich,,catalog.xml,,"175 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-coder,catalog.xml,models,186,0,2,keep + enrich,,catalog.xml,,"186 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-coder-flash,catalog.xml,models,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-coder-next,catalog.xml,models,163,0,0,keep + enrich,,catalog.xml,,"163 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-vl-30b-a3b-instruct,catalog.xml,models,171,0,11,keep + enrich,,catalog.xml,,"171 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3-vl-8b-instruct,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.5-122b-a10b,catalog.xml,models,152,0,27,keep + enrich,,catalog.xml,,"152 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.5-flash-02-23,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.5-plus-02-15,catalog.xml,models,160,0,0,keep + enrich,,catalog.xml,,"160 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.5-plus-20260420,catalog.xml,models,157,0,0,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.6-flash,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.6-plus,catalog.xml,models,150,0,0,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.7-flash,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.7-max,catalog.xml,models,145,0,1,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.7-plus,catalog.xml,models,173,0,0,keep + enrich,,catalog.xml,,"173 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.7-plus%3Abatch,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.8-27b%3Abatch,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.8-flash,catalog.xml,models,189,0,0,keep + enrich,,catalog.xml,,"189 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.8-max-0902,catalog.xml,models,179,0,0,keep + enrich,,catalog.xml,,"179 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.8-max-0902%3Abatch,catalog.xml,models,157,0,0,keep + enrich,,catalog.xml,,"157 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.8-max-prime,catalog.xml,models,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen3.8-omni-flash,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/qwen/qwen4-max,catalog.xml,models,141,0,14,keep + enrich,,catalog.xml,,"141 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/radixark/daisyrose-27b,catalog.xml,models,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/recursive/flint-v1.0%3Afree,catalog.xml,models,140,0,0,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/rekaai/reka-edge,catalog.xml,models,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/rekaai/reka-flash-3,catalog.xml,models,141,0,0,keep + enrich,,catalog.xml,,"141 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/relace/relace-apply-3,catalog.xml,models,138,0,15,keep + enrich,,catalog.xml,,"138 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/relace/relace-search,catalog.xml,models,136,0,4,keep + enrich,,catalog.xml,,"136 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/ricursiveai/ripple-65b-preview,catalog.xml,models,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/sakana/fugu-max,catalog.xml,models,146,0,0,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/sakana/fugu-ultra,catalog.xml,models,145,0,17,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/sakana/fugu-ultra-v2,catalog.xml,models,150,0,13,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/sakana/sakana-namazu,catalog.xml,models,143,0,0,keep + enrich,,catalog.xml,,"143 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/sao10k/l3-lunaris-8b,catalog.xml,models,158,0,2,keep + enrich,,catalog.xml,,"158 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/sao10k/l3.1-euryale-70b,catalog.xml,models,173,0,9,keep + enrich,,catalog.xml,,"173 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/scaledown/extract,catalog.xml,models,134,0,11,keep + enrich,,catalog.xml,,"134 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/scaledown/summarize,catalog.xml,models,130,0,0,keep + enrich,,catalog.xml,,"130 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/stepfun/step-3.7-flash,catalog.xml,models,153,0,3,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/stepfun/step-5-preview,catalog.xml,models,189,0,0,keep + enrich,,catalog.xml,,"189 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tencent/hy-mt2-1.8b,catalog.xml,models,148,0,61,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tencent/hy-mt2-30b-a3b,catalog.xml,models,149,0,25,keep + enrich,,catalog.xml,,"149 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tencent/hy-mt2-7b,catalog.xml,models,144,0,32,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tencent/hy3,catalog.xml,models,137,0,1,keep + enrich,,catalog.xml,,"137 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tencent/hy4,catalog.xml,models,173,0,0,keep + enrich,,catalog.xml,,"173 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tencent/hy4-flash,catalog.xml,models,199,0,0,keep + enrich,,catalog.xml,,"199 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/thedrummer/cydonia-24b-v4.1,catalog.xml,models,130,0,0,keep + enrich,,catalog.xml,,"130 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/thedrummer/skyfall-36b-v2,catalog.xml,models,131,0,0,keep + enrich,,catalog.xml,,"131 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/thedrummer/unslopnemo-12b,catalog.xml,models,126,0,0,keep + enrich,,catalog.xml,,"126 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/thinkingmachines/inkling,catalog.xml,models,176,0,7,keep + enrich,,catalog.xml,,"176 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/thinkingmachines/inkling-small,catalog.xml,models,142,0,7,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/thinkingmachines/inkling-small%3Abatch,catalog.xml,models,146,0,0,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/tngtech/deepseek-r1t2-chimera,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/typesafe/jev-router,catalog.xml,models,104,0,0,keep + enrich,,catalog.xml,,"104 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/undi95/remm-slerp-l2-13b,catalog.xml,models,126,0,3,keep + enrich,,catalog.xml,,"126 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/upstage/solar-mini-4-5,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/upstage/solar-mini4,catalog.xml,models,166,0,0,keep + enrich,,catalog.xml,,"166 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/upstage/solar-pro-4-contributor,catalog.xml,models,146,0,0,keep + enrich,,catalog.xml,,"146 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/upstage/solar-pro4,catalog.xml,models,163,0,0,keep + enrich,,catalog.xml,,"163 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/writer/palmyra-vision-7b,catalog.xml,models,110,0,1,keep + enrich,,catalog.xml,,"110 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/writer/palmyra-x4,catalog.xml,models,127,0,4,keep + enrich,,catalog.xml,,"127 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/writer/palmyra-x5,catalog.xml,models,185,0,6,keep + enrich,,catalog.xml,,"185 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/x-ai/grok-4.20-0309-non-reasoning,catalog.xml,models,125,0,0,keep + enrich,,catalog.xml,,"125 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/x-ai/grok-4.3%3Abatch,catalog.xml,models,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/x-ai/grok-4.6%3Abatch,catalog.xml,models,145,0,0,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/x-ai/grok-4.7%3Abatch,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/xiaomi/mimo-v2.6-flash-mopd,catalog.xml,models,168,0,0,keep + enrich,,catalog.xml,,"168 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/xiaomi/mimo-v2.6-pro,catalog.xml,models,189,0,5,keep + enrich,,catalog.xml,,"189 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/xiaomi/mimo-v2.6-pro-ultraspeed,catalog.xml,models,164,0,4,keep + enrich,,catalog.xml,,"164 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-4.5,catalog.xml,models,181,0,2,keep + enrich,,catalog.xml,,"181 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-4.5v,catalog.xml,models,155,0,0,keep + enrich,,catalog.xml,,"155 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-4.6v,catalog.xml,models,150,0,1,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-4.7-flash,catalog.xml,models,171,0,4,keep + enrich,,catalog.xml,,"171 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5-turbo,catalog.xml,models,147,0,8,keep + enrich,,catalog.xml,,"147 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5.2%3Abatch,catalog.xml,models,154,0,0,keep + enrich,,catalog.xml,,"154 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5.3%3Abatch,catalog.xml,models,188,0,0,keep + enrich,,catalog.xml,,"188 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5.3-flashx,catalog.xml,models,193,0,25,keep + enrich,,catalog.xml,,"193 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5.3-prime,catalog.xml,models,156,0,11,keep + enrich,,catalog.xml,,"156 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5.4,catalog.xml,models,59,0,0,keep + enrich,,catalog.xml,,"59 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/models/z-ai/glm-5v-turbo,catalog.xml,models,153,0,14,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/aion-labs,catalog.xml,providers,187,0,1,keep + enrich,,catalog.xml,,"187 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/ambient,catalog.xml,providers,135,0,0,keep + enrich,,catalog.xml,,"135 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/antdigital,catalog.xml,providers,180,0,0,keep + enrich,,catalog.xml,,"180 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/cerebras,catalog.xml,providers,121,0,1,keep + enrich,,catalog.xml,,"121 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/decart,catalog.xml,providers,130,0,0,keep + enrich,,catalog.xml,,"130 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/deepseek,catalog.xml,providers,130,0,0,keep + enrich,,catalog.xml,,"130 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/doubleword,catalog.xml,providers,115,0,0,keep + enrich,,catalog.xml,,"115 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/friendli,catalog.xml,providers,151,0,0,keep + enrich,,catalog.xml,,"151 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/groq,catalog.xml,providers,191,0,1,keep + enrich,,catalog.xml,,"191 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/inceptron,catalog.xml,providers,186,0,0,keep + enrich,,catalog.xml,,"186 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/inferact-vllm,catalog.xml,providers,99,0,1,keep + enrich,,catalog.xml,,"99 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/io-net,catalog.xml,providers,181,0,3,keep + enrich,,catalog.xml,,"181 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/ionstream,catalog.xml,providers,144,0,0,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/krea,catalog.xml,providers,129,0,0,keep + enrich,,catalog.xml,,"129 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/kt,catalog.xml,providers,173,0,0,keep + enrich,,catalog.xml,,"173 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/liquid,catalog.xml,providers,139,0,0,keep + enrich,,catalog.xml,,"139 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/meta,catalog.xml,providers,193,0,0,keep + enrich,,catalog.xml,,"193 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/modelrun,catalog.xml,providers,195,0,2,keep + enrich,,catalog.xml,,"195 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/moonshotai,catalog.xml,providers,144,0,3,keep + enrich,,catalog.xml,,"144 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/near-ai,catalog.xml,providers,162,0,6,keep + enrich,,catalog.xml,,"162 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/nex-agi,catalog.xml,providers,150,0,6,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/nextbit,catalog.xml,providers,189,0,2,keep + enrich,,catalog.xml,,"189 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/nvidia,catalog.xml,providers,171,0,1,keep + enrich,,catalog.xml,,"171 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/open-inference,catalog.xml,providers,145,0,6,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/pareto-inference,catalog.xml,providers,133,0,0,keep + enrich,,catalog.xml,,"133 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/particle-ai,catalog.xml,providers,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/pearl-research,catalog.xml,providers,145,0,0,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/perceptron,catalog.xml,providers,121,0,0,keep + enrich,,catalog.xml,,"121 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/perplexity,catalog.xml,providers,148,0,0,keep + enrich,,catalog.xml,,"148 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/primalabs,catalog.xml,providers,153,0,0,keep + enrich,,catalog.xml,,"153 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/recursive,catalog.xml,providers,91,0,0,keep + enrich,,catalog.xml,,"91 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/river,catalog.xml,providers,166,0,0,keep + enrich,,catalog.xml,,"166 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/sakana,catalog.xml,providers,143,0,9,keep + enrich,,catalog.xml,,"143 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/sambanova,catalog.xml,providers,150,0,0,keep + enrich,,catalog.xml,,"150 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/scaledown,catalog.xml,providers,100,0,0,keep + enrich,,catalog.xml,,"100 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/seed,catalog.xml,providers,145,0,0,keep + enrich,,catalog.xml,,"145 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/stepfun,catalog.xml,providers,116,0,0,keep + enrich,,catalog.xml,,"116 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/tencent,catalog.xml,providers,167,0,15275,keep + enrich,,catalog.xml,,"167 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/tenstorrent,catalog.xml,providers,189,0,0,keep + enrich,,catalog.xml,,"189 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/upstage,catalog.xml,providers,142,0,0,keep + enrich,,catalog.xml,,"142 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/providers/xiaomi,catalog.xml,providers,140,0,0,keep + enrich,,catalog.xml,,"140 words of unique text. Add pricing table, context window, routing notes, FAQ."
+https://www.nautili.ai/blog,blog.xml,blog,731,0,468,keep,,content.xml,,
+https://www.nautili.ai/blog/claude-code-cost,blog.xml,blog,3561,0,0,keep,,content.xml,2026-11-08,
+https://www.nautili.ai/blog/claude-code-proxy,blog.xml,blog,4050,0,2,keep,,content.xml,2026-11-08,
+https://www.nautili.ai/blog/cursor-cost-per-developer,blog.xml,blog,3136,0,7,keep,,content.xml,2026-11-08,
+https://www.nautili.ai/blog/llm-governance,blog.xml,blog,4047,0,4,keep,,content.xml,2026-10-27,
+https://www.nautili.ai/blog/llm-observability,blog.xml,blog,3220,0,5,keep,,content.xml,2026-10-27,
+https://www.nautili.ai/blog/llm-routing-profiles,blog.xml,blog,4019,0,11,keep,,content.xml,2026-10-27,
+https://www.nautili.ai/blog/open-source-llm-gateways,blog.xml,blog,4473,0,1,keep,,content.xml,2026-11-08,
+https://www.nautili.ai/careers,pages.xml,company,373,2,33,keep,,pages.xml,,
+https://www.nautili.ai/careers/senior-product-designer,pages.xml,company,394,0,0,keep,,pages.xml,2026-08-24,
+https://www.nautili.ai/careers/senior-software-engineer-backend,pages.xml,company,272,0,0,keep,,pages.xml,2025-06-01,
+https://www.nautili.ai/careers/senior-software-engineer-full-stack,pages.xml,company,278,0,0,keep,,pages.xml,2025-06-01,
+https://www.nautili.ai/careers/solutions-engineer,pages.xml,company,278,0,0,keep,,pages.xml,2025-06-01,
+https://www.nautili.ai,pages.xml,core,1124,11,224,keep,,pages.xml,,
+https://www.nautili.ai/about-us,pages.xml,core,521,2,61,keep,,pages.xml,,
+https://www.nautili.ai/contact-us,pages.xml,core,101,0,7,keep,,pages.xml,,
+https://www.nautili.ai/download,pages.xml,core,175,1,27,keep,,pages.xml,,
+https://www.nautili.ai/harness,pages.xml,core,459,0,0,keep,,pages.xml,,
+https://www.nautili.ai/how-it-works,pages.xml,core,714,0,0,keep,,pages.xml,,
+https://www.nautili.ai/providers,pages.xml,core,1753,0,23,keep,,pages.xml,2026-11-30,
+https://www.nautili.ai/security,pages.xml,core,992,0,0,keep,,pages.xml,,
+https://www.nautili.ai/docs,pages.xml,docs,371,1,18,keep,,docs.xml,,
+https://www.nautili.ai/docs/api-reference,pages.xml,docs,98,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/api-reference/inference/createChatCompletion,pages.xml,docs,340,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/api-reference/inference/createMessage,pages.xml,docs,367,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/api-reference/inference/createResponse,pages.xml,docs,325,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/compare,pages.xml,docs,688,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/datasets,pages.xml,docs,1693,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/experiments,pages.xml,docs,1020,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/overview,pages.xml,docs,1055,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/trials,pages.xml,docs,1856,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/verdicts,pages.xml,docs,1105,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/evals/watches,pages.xml,docs,603,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/api-access,pages.xml,docs,823,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/coding-tools,pages.xml,docs,977,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/headers,pages.xml,docs,611,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/journey,pages.xml,docs,778,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/keys,pages.xml,docs,1165,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/management-api,pages.xml,docs,628,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/overview,pages.xml,docs,986,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/quickstart,pages.xml,docs,1052,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/sdks,pages.xml,docs,1016,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/self-hosting,pages.xml,docs,1578,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/gateway/surfaces,pages.xml,docs,1233,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/guardrails/content-rules,pages.xml,docs,1181,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/guardrails/governance-rules,pages.xml,docs,1514,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/guardrails/overview,pages.xml,docs,904,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/introduction/how-it-works,pages.xml,docs,938,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/introduction/install,pages.xml,docs,554,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/introduction/key-concepts,pages.xml,docs,1886,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/introduction/what-is-nautili,pages.xml,docs,787,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/routing/auto-mode,pages.xml,docs,597,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/routing/catalog,pages.xml,docs,1022,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/routing/fallbacks-and-providers,pages.xml,docs,981,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/routing/overview,pages.xml,docs,931,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/routing/request-override,pages.xml,docs,916,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/routing/routing-profiles,pages.xml,docs,1014,0,1,keep,,docs.xml,,
+https://www.nautili.ai/docs/spend/attribution,pages.xml,docs,1220,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/spend/efficiency,pages.xml,docs,932,0,0,keep,,docs.xml,,
+https://www.nautili.ai/docs/spend/overview,pages.xml,docs,1448,0,5,keep,,docs.xml,,
+https://www.nautili.ai/docs/spend/savings,pages.xml,docs,371,0,0,keep,,docs.xml,,
+https://www.nautili.ai/guides,pages.xml,guides,749,0,16,keep,,content.xml,,
+https://www.nautili.ai/guides/experiments-datasets-and-compare,pages.xml,guides,2717,0,0,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/gemini-cli-through-the-gateway,pages.xml,guides,2238,0,66,keep,,content.xml,2026-11-06,
+https://www.nautili.ai/guides/govern-llm-traffic-with-guardrails,pages.xml,guides,3341,0,0,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/keep-secrets-and-pii-out-of-prompts,pages.xml,guides,2706,0,0,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/keys-scopes-rotation-and-custody,pages.xml,guides,3272,0,0,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/nautili-desktop-app,pages.xml,guides,3141,0,3,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/nautili-gateway-quickstart,pages.xml,guides,1555,0,3,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/nautili-terminal-nt,pages.xml,guides,5463,0,7,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/reading-the-spend-screen,pages.xml,guides,2879,0,0,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/routing-profiles-fallbacks-and-overrides,pages.xml,guides,3280,0,2,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/self-host-the-gateway-with-helm,pages.xml,guides,4847,0,1,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/guides/your-first-model-trial,pages.xml,guides,3373,0,0,keep,,content.xml,2026-10-09,
+https://www.nautili.ai/models/amazon/nova-2-lite-v1,catalog.xml,models,288,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/amazon/nova-lite-v1,catalog.xml,models,242,0,19,keep,,catalog.xml,,
+https://www.nautili.ai/models/amazon/nova-micro-v1,catalog.xml,models,240,0,3,keep,,catalog.xml,,
+https://www.nautili.ai/models/amazon/nova-pro-v1,catalog.xml,models,239,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-fable-5,catalog.xml,models,318,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-fable-5.1,catalog.xml,models,295,0,7,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-fable-5.2,catalog.xml,models,221,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-haiku-4.5,catalog.xml,models,382,0,27,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-haiku-5.5,catalog.xml,models,414,0,10,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-opus-4.5,catalog.xml,models,365,0,5,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-opus-4.6,catalog.xml,models,388,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-opus-4.7,catalog.xml,models,413,0,65,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-opus-4.8,catalog.xml,models,428,0,3,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-opus-5,catalog.xml,models,403,0,19,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-opus-5.5,catalog.xml,models,429,0,265,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-sonnet-4.5,catalog.xml,models,390,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-sonnet-4.6,catalog.xml,models,414,0,27,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-sonnet-5,catalog.xml,models,385,0,3,keep,,catalog.xml,,
+https://www.nautili.ai/models/anthropic/claude-sonnet-5.5,catalog.xml,models,389,0,24,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-chat-v3.1,catalog.xml,models,202,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-v3.2,catalog.xml,models,251,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-v4-flash,catalog.xml,models,392,0,28,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-v4-flash-vision-exp,catalog.xml,models,204,0,21,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-v4-pro,catalog.xml,models,367,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-v4.1-flash,catalog.xml,models,887,0,8,keep,,catalog.xml,,
+https://www.nautili.ai/models/deepseek/deepseek-v4.1-flash-1017%3Abatch,catalog.xml,models,201,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-2.5-flash,catalog.xml,models,224,1,124,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-2.5-flash-lite,catalog.xml,models,226,0,23,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-2.5-pro,catalog.xml,models,221,1,557,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3-flash-preview,catalog.xml,models,283,0,38,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.1-flash-lite,catalog.xml,models,312,0,92,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.1-pro-preview,catalog.xml,models,307,2,113,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.5-flash,catalog.xml,models,306,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.5-flash-lite,catalog.xml,models,307,0,164,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.6-flash,catalog.xml,models,303,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.7-flash,catalog.xml,models,304,0,42,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-3.8-flash,catalog.xml,models,298,3,220,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-4-argon,catalog.xml,models,277,1,68,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-4-carbon,catalog.xml,models,257,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-4-hydrogen,catalog.xml,models,260,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemini-4-neon,catalog.xml,models,258,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemma-3-12b-it,catalog.xml,models,231,0,49,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemma-3-27b-it,catalog.xml,models,265,0,23,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemma-3-4b-it,catalog.xml,models,229,0,13,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemma-4-26b-a4b-it,catalog.xml,models,425,0,146,keep,,catalog.xml,,
+https://www.nautili.ai/models/google/gemma-4-31b-it,catalog.xml,models,439,0,20,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta-llama/llama-3.1-70b-instruct,catalog.xml,models,201,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta-llama/llama-3.1-8b-instruct,catalog.xml,models,260,0,106,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta-llama/llama-3.2-1b-instruct,catalog.xml,models,202,0,50,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta-llama/llama-3.2-3b-instruct,catalog.xml,models,221,0,71,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta-llama/llama-3.3-70b-instruct,catalog.xml,models,312,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta-llama/llama-4-scout,catalog.xml,models,247,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/meta/muse-spark-open,catalog.xml,models,217,0,51,keep,,catalog.xml,,
+https://www.nautili.ai/models/minimax/minimax-m3,catalog.xml,models,268,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/minimax/minimax-m3.1-flash,catalog.xml,models,361,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/mistralai/ministral-14b-2512,catalog.xml,models,207,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/mistralai/mistral-nemo,catalog.xml,models,238,0,5,keep,,catalog.xml,,
+https://www.nautili.ai/models/mistralai/mistral-small-2603,catalog.xml,models,201,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/mistralai/mistral-small-3.2-24b-instruct,catalog.xml,models,245,0,44,keep,,catalog.xml,,
+https://www.nautili.ai/models/mistralai/pixtral-large-2502,catalog.xml,models,211,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/moonshotai/kimi-k2.6,catalog.xml,models,399,0,3,keep,,catalog.xml,,
+https://www.nautili.ai/models/moonshotai/kimi-k2.7-code,catalog.xml,models,262,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/moonshotai/kimi-k3,catalog.xml,models,796,0,11,keep,,catalog.xml,,
+https://www.nautili.ai/models/moonshotai/kimi-k3.1-pro,catalog.xml,models,829,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/nvidia/nemotron-3-super-120b-a12b,catalog.xml,models,216,0,55,keep,,catalog.xml,,
+https://www.nautili.ai/models/nvidia/nemotron-3-ultra-550b-a55b,catalog.xml,models,282,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/nvidia/nemotron-3.5-lightning,catalog.xml,models,236,0,7,keep,,catalog.xml,,
+https://www.nautili.ai/models/nvidia/nemotron-3.5-super-vl,catalog.xml,models,350,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5-mini,catalog.xml,models,204,0,13,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5-nano,catalog.xml,models,202,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.1,catalog.xml,models,220,0,30,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.2,catalog.xml,models,220,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.4,catalog.xml,models,236,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.4-mini,catalog.xml,models,241,0,12,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.4-nano,catalog.xml,models,210,0,9,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.4-pro,catalog.xml,models,208,1,10,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.5,catalog.xml,models,238,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.6-luna,catalog.xml,models,268,0,5,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.6-luna-pro,catalog.xml,models,215,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.6-sol,catalog.xml,models,265,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.6-sol-pro,catalog.xml,models,213,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.6-terra,catalog.xml,models,243,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-5.6-terra-pro,catalog.xml,models,213,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6-astra,catalog.xml,models,259,0,69,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6-astra-pro,catalog.xml,models,225,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6-luna,catalog.xml,models,262,0,16,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6-luna-pro,catalog.xml,models,209,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6-sol,catalog.xml,models,243,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6-sol-pro,catalog.xml,models,207,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.1-sol,catalog.xml,models,264,0,18,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.1-sol-pro,catalog.xml,models,231,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.1-terra,catalog.xml,models,244,0,39,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.1-terra-pro,catalog.xml,models,213,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.2-astra,catalog.xml,models,246,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.2-astra-pro,catalog.xml,models,213,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.2-sol,catalog.xml,models,249,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-6.2-sol-pro,catalog.xml,models,213,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-oss-120b,catalog.xml,models,612,0,35,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-oss-20b,catalog.xml,models,365,0,19,keep,,catalog.xml,,
+https://www.nautili.ai/models/openai/gpt-oss-safeguard-20b,catalog.xml,models,204,0,14,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3-14b,catalog.xml,models,205,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3-235b-a22b-2507,catalog.xml,models,260,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3-32b,catalog.xml,models,243,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3-coder-30b-a3b-instruct,catalog.xml,models,206,0,3,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3-next-80b-a3b-instruct,catalog.xml,models,241,0,24,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3-vl-235b-a22b-instruct,catalog.xml,models,210,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.5-27b,catalog.xml,models,272,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.5-35b-a3b,catalog.xml,models,265,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.5-397b-a17b,catalog.xml,models,285,0,16,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.5-9b,catalog.xml,models,329,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.6-27b,catalog.xml,models,304,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.6-35b-a3b,catalog.xml,models,368,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.8-2.4t-a95b,catalog.xml,models,207,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/qwen/qwen3.8-27b,catalog.xml,models,636,0,3,keep,,catalog.xml,,
+https://www.nautili.ai/models/reflection/beam-1.0-501b-a23b,catalog.xml,models,225,0,18,keep,,catalog.xml,,
+https://www.nautili.ai/models/thinkingmachines/inkling-2-mini,catalog.xml,models,249,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/thinkingmachines/inkling-2-small,catalog.xml,models,279,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/x-ai/grok-4.20,catalog.xml,models,223,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/x-ai/grok-4.20-multi-agent,catalog.xml,models,216,0,50,keep,,catalog.xml,,
+https://www.nautili.ai/models/x-ai/grok-4.3,catalog.xml,models,223,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/x-ai/grok-4.5,catalog.xml,models,208,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/x-ai/grok-4.6,catalog.xml,models,284,0,16,keep,,catalog.xml,,
+https://www.nautili.ai/models/x-ai/grok-4.7,catalog.xml,models,316,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/xiaomi/mimo-v2.6-flash,catalog.xml,models,278,0,53,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-4.5-air,catalog.xml,models,201,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-4.6,catalog.xml,models,237,0,17,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-4.7,catalog.xml,models,300,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5,catalog.xml,models,270,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5.1,catalog.xml,models,288,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5.2,catalog.xml,models,739,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5.3,catalog.xml,models,1158,0,27,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5.3-flash,catalog.xml,models,982,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5.3-flash%3Abatch,catalog.xml,models,216,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/models/z-ai/glm-5.3-flashx-legal,catalog.xml,models,201,0,21,keep,,catalog.xml,,
+https://www.nautili.ai/compare,pages.xml,product,287,0,0,keep,,pages.xml,,
+https://www.nautili.ai/compare/openrouter,pages.xml,product,2215,0,0,keep,,pages.xml,,
+https://www.nautili.ai/compare/portkey,pages.xml,product,2067,0,0,keep,,pages.xml,,
+https://www.nautili.ai/features/spend-attribution,pages.xml,product,1453,0,0,keep,,pages.xml,,
+https://www.nautili.ai/integrations,pages.xml,product,446,0,3,keep,,pages.xml,,
+https://www.nautili.ai/integrations/claude-code,pages.xml,product,1330,0,0,keep,,pages.xml,,
+https://www.nautili.ai/pricing/inference,pages.xml,product,871,0,3,keep,,pages.xml,,
+https://www.nautili.ai/providers/akashml,catalog.xml,providers,217,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/alibaba,catalog.xml,providers,604,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/amazon-bedrock,catalog.xml,providers,1480,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/providers/anthropic,catalog.xml,providers,425,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/providers/azure,catalog.xml,providers,1015,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/providers/baidu,catalog.xml,providers,290,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/providers/baseten,catalog.xml,providers,304,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/chutes,catalog.xml,providers,239,0,15,keep,,catalog.xml,,
+https://www.nautili.ai/providers/claude-on-aws,catalog.xml,providers,288,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/providers/cloudflare,catalog.xml,providers,264,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/cohere,catalog.xml,providers,259,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/coreweave,catalog.xml,providers,450,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/crusoe,catalog.xml,providers,211,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/providers/darkbloom,catalog.xml,providers,293,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/providers/deepinfra,catalog.xml,providers,1274,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/providers/digitalocean,catalog.xml,providers,292,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/featherless,catalog.xml,providers,270,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/fireworks,catalog.xml,providers,304,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/google-ai-studio,catalog.xml,providers,635,0,108,keep,,catalog.xml,,
+https://www.nautili.ai/providers/google-vertex,catalog.xml,providers,978,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/inference-net,catalog.xml,providers,236,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/providers/makora,catalog.xml,providers,227,0,4,keep,,catalog.xml,,
+https://www.nautili.ai/providers/mancer,catalog.xml,providers,226,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/mistral,catalog.xml,providers,490,0,18,keep,,catalog.xml,,
+https://www.nautili.ai/providers/modal,catalog.xml,providers,240,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/morph,catalog.xml,providers,323,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/providers/nebius,catalog.xml,providers,385,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/providers/novita,catalog.xml,providers,322,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/openai,catalog.xml,providers,1325,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/parasail,catalog.xml,providers,678,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/primeintellect,catalog.xml,providers,295,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/reka,catalog.xml,providers,208,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/relace,catalog.xml,providers,296,0,2,keep,,catalog.xml,,
+https://www.nautili.ai/providers/sail-research,catalog.xml,providers,276,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/providers/siliconflow,catalog.xml,providers,635,0,6,keep,,catalog.xml,,
+https://www.nautili.ai/providers/streamlake,catalog.xml,providers,329,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/together,catalog.xml,providers,432,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/venice,catalog.xml,providers,586,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/providers/wafer,catalog.xml,providers,272,0,1,keep,,catalog.xml,,
+https://www.nautili.ai/providers/xai,catalog.xml,providers,270,0,0,keep,,catalog.xml,,
+https://www.nautili.ai/providers/z-ai,catalog.xml,providers,303,0,19,keep,,catalog.xml,,

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.nautili.ai/blog</loc></url>
+  <url><loc>https://www.nautili.ai/blog/claude-code-cost</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://www.nautili.ai/blog/claude-code-proxy</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://www.nautili.ai/blog/cursor-cost-per-developer</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://www.nautili.ai/blog/llm-governance</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://www.nautili.ai/blog/llm-observability</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://www.nautili.ai/blog/llm-routing-profiles</loc><lastmod>2026-10-27</lastmod></url>
+  <url><loc>https://www.nautili.ai/blog/open-source-llm-gateways</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides</loc></url>
+  <url><loc>https://www.nautili.ai/guides/experiments-datasets-and-compare</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/gemini-cli-through-the-gateway</loc><lastmod>2026-11-06</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/govern-llm-traffic-with-guardrails</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/keep-secrets-and-pii-out-of-prompts</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/keys-scopes-rotation-and-custody</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/nautili-desktop-app</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/nautili-gateway-quickstart</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/nautili-terminal-nt</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/reading-the-spend-screen</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/routing-profiles-fallbacks-and-overrides</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/self-host-the-gateway-with-helm</loc><lastmod>2026-10-09</lastmod></url>
+  <url><loc>https://www.nautili.ai/guides/your-first-model-trial</loc><lastmod>2026-10-09</lastmod></url>
+</urlset>
