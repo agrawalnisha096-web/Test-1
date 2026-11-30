@@ -1,0 +1,578 @@
+#!/usr/bin/env python3
+"""Build the Mosta Group site prototype: every page from one set of templates.
+Run:  python3 site/src/build.py   ->  site/dist/
+Placeholders in [square brackets] render as yellow tags so gaps stay visible.
+"""
+import json, os, re, shutil, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(HERE, '..', 'dist')
+SITE = 'https://mostagroup.com'
+PREVIEW = True            # adds noindex to every page while this is a preview
+PHONE = None              # e.g. '07 3000 0000'; None shows a placeholder
+PHONE_TEL = None          # e.g. '+61730000000'
+EMAIL = None              # e.g. 'hello@mostagroup.com'
+REPLY = '[one business day]'
+
+# ---------------------------------------------------------------- navigation
+SOLUTIONS = [
+  ('solutions/grow-without-hiring', 'Grow without hiring more admin', 'Every time we grow, we hire more admin'),
+  ('solutions/faster-month-end', 'Faster month-end', 'Our month-end takes too long'),
+  ('solutions/multi-site-visibility', 'Multi-site visibility', 'We can’t see across our sites'),
+  ('solutions/ai-that-pays-back', 'AI that pays back', 'We use AI, but nothing has changed'),
+  ('solutions/where-to-start-with-ai', 'Where to start with AI', 'We don’t know where to start'),
+  ('solutions/spreadsheet-risk', 'Spreadsheet risk', 'Too much depends on one person'),
+]
+SERVICES = [
+  ('services/ai-consulting', 'AI consulting', 'Where AI pays back, and a plan'),
+  ('services/ai-implementation', 'AI implementation', 'Assistants and agents in real work'),
+  ('services/process-automation', 'Process automation', 'The work between your systems'),
+]
+USECASES = [
+  ('use-cases/accounts-payable-automation', 'Accounts payable automation', 'Invoices from inbox to Xero'),
+  ('use-cases/xero-automation', 'Xero automation and dashboards', 'Live numbers from your own data'),
+  ('use-cases/ai-document-processing', 'AI document processing', 'Stop typing what’s written down'),
+  ('use-cases/ai-customer-service', 'AI customer-service assistant', 'Answers in your own words'),
+]
+LOCATIONS = [
+  ('ai-consultant-brisbane', 'Brisbane'),
+  ('ai-consultant-sydney', 'Sydney'),
+  ('ai-consultant-melbourne', 'Melbourne'),
+]
+
+LOGO = ('<svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" '
+        'x1="0" y1="64" x2="64" y2="0"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#19C8E8"/></linearGradient></defs>'
+        '<circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6" stroke-dasharray="140 40"/>'
+        '<path d="M53.6 16.2 51.6 6.6 44.2 15.9Z" fill="url(#lg)"/><path d="M21 43V22l11 11 11-11v21" fill="none" stroke="currentColor" '
+        'stroke-width="5.5" stroke-linejoin="round"/></svg>')
+
+def ph(text):
+    """Wrap [placeholders] so they are visible."""
+    return re.sub(r'\[([^\]]+)\]', r'<span class="placeholder">[\1]</span>', text)
+
+def phone_link(root, loc, cls=''):
+    if PHONE:
+        return f'<a href="tel:{PHONE_TEL}" data-loc="{loc}" class="{cls}">{PHONE}</a>'
+    return f'<a href="{root}contact/" class="{cls}">[Phone number]</a>'
+
+# ---------------------------------------------------------------- shell
+def menu(root, items, label):
+    lis = ''.join(f'<li><a href="{root}{s}/">{t}<small>{d}</small></a></li>' for s, t, d in items)
+    return (f'<li><button type="button" class="top" aria-expanded="false">{label}'
+            f'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+            f'</button><ul class="menu">{lis}</ul></li>')
+
+def header(root):
+    call = PHONE or '[Phone number]'
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<div class="topbar"><div class="wrap"><span>Founded by the team behind Qubik, business advisers since 2007</span><span>Call {phone_link(root, 'topbar')}</span></div></div>
+<header class="header"><div class="wrap">
+<a class="logo" href="{root}" aria-label="Mosta Group home">{LOGO}<span><b>Mosta</b><span>Group</span></span></a>
+<nav class="nav" aria-label="Main"><ul>
+{menu(root, SOLUTIONS, 'Solutions')}
+{menu(root, SERVICES, 'Services')}
+{menu(root, USECASES, 'What we automate')}
+<li><a class="top" href="{root}ai-readiness-scorecard/">AI scorecard</a></li>
+<li><a class="top" href="{root}contact/">Contact</a></li>
+</ul><a class="btn btn-primary" href="{root}free-review/">Free 30-min review</a></nav>
+<a class="btn btn-primary header-cta" href="{root}free-review/">Free 30-min review</a>
+<button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="#16264D" stroke-width="2"/></svg></button>
+</div></header>'''
+
+def footer(root):
+    col = lambda items: ''.join(f'<li><a href="{root}{s}/">{t}</a></li>' for s, t, *_ in items)
+    contact = f'Call {phone_link(root, "footer")}<br>{EMAIL or "[Email]"}<br>[Street address], Brisbane QLD'
+    mcall = f'<a class="btn btn-ghost" href="tel:{PHONE_TEL}" data-loc="mobile-bar">Call</a>' if PHONE else f'<a class="btn btn-ghost" href="{root}contact/">Call</a>'
+    return f'''<footer class="footer"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="{root}" style="color:#fff">{LOGO}<span><b>Mosta</b><span>Group</span></span></a>
+<p style="margin-top:14px;max-width:24em">AI and automation consulting from business advisers. Founded by the team behind Qubik.</p>
+<p style="margin-top:14px">{ph(contact)}</p></div>
+<div><h3>Solutions</h3><ul>{col(SOLUTIONS)}</ul></div>
+<div><h3>Services</h3><ul>{col(SERVICES)}</ul><h3 style="margin-top:20px">What we automate</h3><ul>{col(USECASES)}</ul></div>
+<div><h3>Locations</h3><ul>{''.join(f'<li><a href="{root}{s}/">AI consultant {c}</a></li>' for s, c in LOCATIONS)}</ul></div>
+<div><h3>Get started</h3><ul><li><a href="{root}free-review/">Free 30-minute review</a></li><li><a href="{root}ai-readiness-scorecard/">AI readiness scorecard</a></li><li><a href="{root}contact/">Contact</a></li><li><a href="{root}privacy/">Privacy</a></li></ul></div>
+</div>
+<div class="legal"><span>&copy; 2026 Mosta Group, a Mosta International company. ABN [ABN].</span><span>Brisbane, Australia &middot; Working Australia-wide</span></div>
+</div></footer>
+<div class="mbar">{mcall}<a class="btn btn-primary" href="{root}free-review/">Free review</a></div>'''
+
+def page(slug, title, desc, body, crumbs=None, schema=None, noindex=False, draft=None):
+    depth = slug.count('/') + 1 if slug else 0
+    root = '../' * depth
+    url = f'{SITE}/{slug}/' if slug else f'{SITE}/'
+    robots = '<meta name="robots" content="noindex,nofollow">' if (noindex or PREVIEW) else ''
+    graphs = [{'@type': 'Organization', '@id': f'{SITE}/#org', 'name': 'Mosta Group', 'url': f'{SITE}/',
+               'parentOrganization': {'@type': 'Organization', 'name': 'Mosta International'}}]
+    if crumbs:
+        items = [{'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{SITE}/'}]
+        for i, (n, s) in enumerate(crumbs, 2):
+            items.append({'@type': 'ListItem', 'position': i, 'name': n, 'item': f'{SITE}/{s}/'})
+        graphs.append({'@type': 'BreadcrumbList', 'itemListElement': items})
+    graphs += schema or []
+    crumb_html = ''
+    if crumbs:
+        lis = f'<li><a href="{root}">Home</a></li>' + ''.join(
+            (f'<li><a href="{root}{s}/">{n}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{n}</li>')
+            for i, (n, s) in enumerate(crumbs))
+        crumb_html = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
+    flag = f'<div class="draft-flag">{ph(draft)}</div>' if draft else ''
+    doc = f'''<!doctype html>
+<html lang="en-AU" data-root="{root}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+{robots}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mosta Group">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}">
+<meta name="theme-color" content="#16264D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{root}assets/site.css">
+<script type="application/ld+json">{json.dumps({'@context': 'https://schema.org', '@graph': graphs})}</script>
+<!-- Google Tag Manager goes here at launch -->
+</head>
+<body>
+{flag}{header(root)}
+{crumb_html}
+<main id="main">
+{body.replace('{root}', root)}
+</main>
+{footer(root)}
+<script src="{root}assets/site.js" defer></script>
+</body>
+</html>'''
+    out = os.path.join(DIST, slug, 'index.html') if slug else os.path.join(DIST, 'index.html')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, 'w').write(doc)
+    return slug
+
+# ---------------------------------------------------------------- blocks
+def form_card(loc, title='Book your free 30-minute review', problem='', company=False, button='Book my free review'):
+    comp = '<label class="field" for="co-{l}">Company <span class="opt">(optional)</span><input id="co-{l}" name="company" autocomplete="organization"></label>'.format(l=loc) if company else ''
+    return f'''<form class="form-card lead-form" id="form-{loc}" data-loc="{loc}" data-problem="{html.escape(problem)}" novalidate>
+<h2>{title}</h2>
+<label class="field" for="job-{loc}">The job you&rsquo;d like gone<textarea id="job-{loc}" name="job" rows="2" placeholder="e.g. We re-key every supplier invoice into Xero"></textarea></label>
+<div class="fields-2"><label class="field" for="name-{loc}">Your name<input id="name-{loc}" name="name" autocomplete="name"></label>
+<label class="field" for="contact-{loc}">Email or mobile<input id="contact-{loc}" name="contact" autocomplete="email" inputmode="email"></label></div>
+{comp}
+<p class="form-error" role="alert" hidden></p>
+<button class="btn btn-primary" type="submit">{button}</button>
+<p class="note">{ph('A business adviser replies within ' + REPLY + '. No sales pitch.')}</p>
+</form>'''
+
+def strip():
+    return '''<section class="strip" aria-label="Why Mosta Group"><div class="wrap">
+<div><strong>Since 2007</strong>advising Australian businesses</div>
+<div><strong>Xero partner</strong>since 2013</div>
+<div><strong>Vendor-neutral</strong>we don&rsquo;t sell software</div>
+<div><strong>Prove it first</strong>one process, fixed price</div>
+</div></section>'''
+
+def symptoms(title, items):
+    return f'<section class="band"><div class="wrap"><div class="head"><h2>{title}</h2></div><ul class="symptoms">{"".join(f"<li>{ph(i)}</li>" for i in items)}</ul></div></section>'
+
+def compare(title, rows, note=''):
+    r = ''.join(f'<div class="row"><div class="cell">{a}</div><div class="cell">{b}</div></div>' for a, b in rows)
+    n = f'<p class="muted" style="margin-top:14px;font-size:15px">{note}</p>' if note else ''
+    return f'''<section class="band soft"><div class="wrap"><div class="head"><h2>{title}</h2></div>
+<div class="compare" role="table" aria-label="Today compared with Mosta Group"><div class="row th"><div class="cell">Today</div><div class="cell">With Mosta Group</div></div>{r}</div>{n}</div></section>'''
+
+def cards(title, items, intro='', soft=False):
+    c = ''.join((f'<a class="card" href="{{root}}{i[2]}/"><h3>{i[0]}</h3><p>{ph(i[1])}</p><span class="more">Learn more &rarr;</span></a>' if len(i) > 2
+                 else f'<div class="card"><h3>{i[0]}</h3><p>{ph(i[1])}</p></div>') for i in items)
+    it = f'<p class="lead">{intro}</p>' if intro else ''
+    return f'<section class="band{" soft" if soft else ""}"><div class="wrap"><div class="head"><h2>{title}</h2>{it}</div><div class="cards">{c}</div></div></section>'
+
+def flow(title, steps, intro=''):
+    lis = ''.join(f'<li class="{"hl" if s[2] else ""}"><div class="box">{s[0]}</div><p class="who">{s[1]}</p></li>' for s in steps)
+    it = f'<p class="lead">{intro}</p>' if intro else ''
+    return f'<section class="band"><div class="wrap"><div class="head"><h2>{title}</h2>{it}</div><ol class="flow" style="--n:{len(steps)}" aria-label="Process steps">{lis}</ol></div></section>'
+
+def how():
+    return '''<section class="band soft"><div class="wrap"><div class="head"><h2>See it working before you commit</h2><p class="lead">Three steps, and you decide after each one.</p></div>
+<div class="steps">
+<div class="step"><span class="tag">Free &middot; 30 minutes</span><h3>Review</h3><p>We name the three jobs worth automating first, and roughly what each would save.</p></div>
+<div class="step"><span class="tag">Fixed price &middot; weeks, not months</span><h3>Prove</h3><p>We build one of them on your real systems, so you see the result before anything bigger.</p></div>
+<div class="step"><span class="tag">At your pace</span><h3>Roll out</h3><p>We extend what works, train your team and look after it once it&rsquo;s live.</p></div>
+</div></div></section>'''
+
+def proof():
+    return f'''<section class="band"><div class="wrap"><div class="proof">
+<div><h2 style="font-size:clamp(22px,2.4vw,30px)">{ph('[Client result headline, e.g. "Month-end cut from 12 days to 4"]')}</h2>
+<p class="lead" style="margin-top:12px">{ph('[Two lines on the client, the problem and what changed. Comes from the case study questionnaire.]')}</p></div>
+<blockquote style="margin:0;border-left:3px solid var(--blue);padding-left:18px;font-size:18px;font-weight:500">{ph('[Client quote]')}<footer class="muted" style="font-size:14px;margin-top:8px">{ph('[Name, role, company]')}</footer></blockquote>
+</div></div></section>'''
+
+def faq_block(faqs, title='Questions people ask before they call'):
+    d = ''.join(f'<details><summary>{q}</summary><p>{ph(a)}</p></details>' for q, a in faqs)
+    return f'''<section class="band"><div class="wrap two-col"><div class="head"><h2>{title}</h2><p class="lead">Straight answers. Anything else, ask us in the review.</p></div>
+<div class="faq">{d}</div></div></section>'''
+
+def faq_schema(faqs):
+    clean = lambda s: re.sub(r'[\[\]]', '', s)
+    return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': clean(a)}} for q, a in faqs]}
+
+def cta(loc, problem='', title='Tell us the job you&rsquo;d like gone.'):
+    return f'''<section class="band navy" id="review"><div class="wrap cta-grid">
+<div style="display:flex;flex-direction:column;gap:16px"><h2 style="font-size:clamp(28px,3.4vw,44px)">{title}</h2>
+<p class="lead">One line is enough. {ph('We&rsquo;ll come back within ' + REPLY + ' with a time for your free review.')}</p>
+<p class="lead">Prefer to talk? Call {phone_link('{root}', loc + '-cta')}</p></div>
+{form_card(loc + '-cta', problem=problem)}
+</div></section>'''
+
+def related(items):
+    a = ''.join(f'<a href="{{root}}{s}/">{t}</a>' for s, t in items)
+    return f'<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:20px;margin-bottom:14px">Related</h2><div class="related">{a}</div></div></section>'
+
+def hero(h1, sub, loc, problem='', extra=''):
+    return f'''<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><h1>{h1}</h1><p class="lead">{sub}</p>
+<div class="btn-row"><a class="btn btn-primary" href="#form-{loc}">Book my free review</a><a class="btn btn-ghost" href="#how">How it works</a></div>
+<div class="trust"><span>Business advisers since 2007</span><span>Xero partner since 2013</span><span>Australia-wide</span></div>{extra}</div>
+{form_card(loc, problem=problem)}
+</div></section>'''
+
+def service_schema(name, desc, slug, area='Australia'):
+    return {'@type': 'Service', 'name': name, 'description': desc, 'url': f'{SITE}/{slug}/', 'provider': {'@id': f'{SITE}/#org'},
+            'areaServed': {'@type': 'Country' if area == 'Australia' else 'City', 'name': area}}
+
+# ---------------------------------------------------------------- landing template
+def landing(p):
+    loc = p['slug'].split('/')[-1]
+    body = hero(p['h1'], p['sub'], loc, p.get('problem', ''))
+    body += strip()
+    body += symptoms(p.get('sym_title', 'Sound familiar?'), p['symptoms'])
+    if p.get('compare'):
+        body += compare(p.get('compare_title', 'What changes'), p['compare'], p.get('compare_note', ''))
+    if p.get('flow'):
+        body += flow(p['flow_title'], p['flow'], p.get('flow_intro', ''))
+    if p.get('what'):
+        body += cards(p.get('what_title', 'What you get'), p['what'], p.get('what_intro', ''), soft=not p.get('compare'))
+    if p.get('local'):
+        body += p['local']
+    body += '<div id="how"></div>' + how()
+    body += proof()
+    body += faq_block(p['faqs'])
+    body += cta(loc, p.get('problem', ''))
+    body += related(p['related'])
+    schema = [faq_schema(p['faqs'])] + p.get('schema', [])
+    return page(p['slug'], p['title'], p['desc'], body, p['crumbs'], schema, noindex=p.get('noindex', False), draft=p.get('draft'))
+
+# ---------------------------------------------------------------- content: services
+SHARED_FAQ_COST = ('What does it cost?', 'The review is free. After it, each piece of work is a fixed price agreed up front: [price range].')
+SERVICE_PAGES = [
+ dict(slug='services/ai-consulting', crumbs=[('Services', 'services'), ('AI consulting', 'services/ai-consulting')],
+  title='AI Consulting for Australian Businesses | Mosta Group',
+  desc='AI consultants who start with your business case. Find where AI pays back, where it doesn’t, and the first safe step. Free 30-minute review.',
+  h1='AI consulting that starts with your business case',
+  sub='Find where AI pays back in your business, and where it doesn’t, before you spend on tools. Independent advice from business advisers, not a software vendor.',
+  problem='AI consulting',
+  symptoms=['Vendors keep pitching tools, but nobody has looked at how your business makes money', 'Staff already use AI tools, with no rules about your data', 'The board wants an AI plan and you don’t have time to write one', 'You’ve tried AI and can’t point to a result'],
+  compare=[('Vendor demos, no business case', 'Uses ranked by payback, effort and risk'), ('Staff using AI with no rules', 'A clear, safe AI policy'), ('“We should do something with AI”', 'A 90-day plan with owners and costs')],
+  what_title='What you get', what=[('AI opportunity review', 'Your processes ranked by payback, effort and risk.'), ('A plan your board can approve', 'Priorities, costs, owners and a timeline.'), ('AI policy', 'What staff can use, with which data, and who signs off.'), ('Vendor-neutral advice', 'We recommend what fits, including “not yet”.')],
+  faqs=[('How is this different from an AI agency?', 'Agencies build. We advise first, from running the numbers for businesses since 2007, then build only what pays back.'), ('How long does it take?', 'The review is 30 minutes. A full AI plan typically takes [X weeks].'), SHARED_FAQ_COST, ('Do you sell software?', 'No. We’re independent of vendors, so our advice isn’t tied to a product.'), ('Is our data safe?', 'We explain exactly where your data goes before anything is used, and set rules your team can follow.')],
+  related=[('solutions/where-to-start-with-ai', 'Where to start with AI'), ('solutions/ai-that-pays-back', 'AI that pays back'), ('services/ai-implementation', 'AI implementation'), ('ai-readiness-scorecard', 'AI readiness scorecard')],
+  schema=[service_schema('AI consulting', 'AI strategy and consulting for Australian businesses.', 'services/ai-consulting')]),
+ dict(slug='services/ai-implementation', crumbs=[('Services', 'services'), ('AI implementation', 'services/ai-implementation')],
+  title='AI Implementation Services | AI Agents for Business | Mosta Group',
+  desc='AI assistants and agents built into your real workflows, on the systems you already use. See one working before you commit. Free 30-minute review.',
+  h1='AI built into the way your team already works',
+  sub='Assistants and agents that do real work on your data, inside the systems you already use, with a person checking what matters.',
+  problem='AI implementation',
+  symptoms=['You’ve bought AI licences, but the work looks the same', 'Pilots that impressed in a demo never reached daily use', 'Your data sits in Xero, your CRM and spreadsheets, and AI can’t see it', 'Nobody owns keeping it running'],
+  compare=[('Licences bought, work unchanged', 'AI doing a defined job, every day'), ('Demo that never shipped', 'Live on your systems in weeks'), ('Nobody checks the output', 'A person approves anything that matters')],
+  what_title='What we build', what=[('Document AI', 'Invoices, forms and contracts read and entered for you.', 'use-cases/ai-document-processing'), ('Customer-service assistants', 'Answers from your own knowledge base, handed to a person when needed.', 'use-cases/ai-customer-service'), ('Internal assistants', 'Find policies, prices and past jobs in seconds.'), ('Admin agents', 'Multi-step work done for you: check, enter, chase, report.')],
+  faqs=[('Which AI do you use?', 'The right model for the job from the major providers, set up so your data isn’t used to train public models.'), ('Will it work with our systems?', 'We build on what you have, such as Xero and [confirm other systems].'), ('What if the AI gets it wrong?', 'We design checks: a person approves anything that matters until the accuracy is proven.'), ('Who maintains it?', 'We do, on a support plan, or we train your team to.'), SHARED_FAQ_COST],
+  related=[('services/ai-consulting', 'AI consulting'), ('use-cases/ai-document-processing', 'AI document processing'), ('solutions/ai-that-pays-back', 'AI that pays back')],
+  schema=[service_schema('AI implementation', 'AI assistants and agents built into business workflows.', 'services/ai-implementation')]),
+ dict(slug='services/process-automation', crumbs=[('Services', 'services'), ('Process automation', 'services/process-automation')],
+  title='Business Process Automation Consultants | Mosta Group',
+  desc='Business process automation for Australian businesses of 10 to 1,000+ staff. Built on the systems you already use. Free 30-minute review.',
+  h1='Business process automation, built on the systems you already use',
+  sub='We take the repetitive work between your systems and make it run itself, so your team can do the work only people can do.',
+  problem='Process automation',
+  symptoms=['Data typed into two or three systems', 'Approvals chased by email', 'Reports rebuilt by hand every week', 'New hires needed just to keep up with admin'],
+  compare=[('Entered three times', 'Entered once, synced everywhere'), ('Chased by email', 'Routed and reminded automatically'), ('Rebuilt every Monday', 'Updates itself every morning')],
+  what_title='What we automate', what=[('Orders and invoicing', 'From order to invoice without re-keying.'), ('Accounts payable', 'Supplier invoices to Xero, approved and paid.', 'use-cases/accounts-payable-automation'), ('Approvals', 'The right person, reminded, with a record.'), ('Reporting and dashboards', 'Live numbers instead of Monday spreadsheets.', 'use-cases/xero-automation'), ('Onboarding', 'New customers or staff set up in every system at once.'), ('Reminders and follow-ups', 'Nothing waits on someone remembering.')],
+  faqs=[('Do we need new software?', 'Usually not. We connect the systems you already have.'), ('How fast is the first automation?', 'A first automation typically runs within [X weeks].'), SHARED_FAQ_COST, ('Will staff lose their jobs?', 'Our clients use the time saved to grow without hiring, not to cut people.')],
+  related=[('solutions/grow-without-hiring', 'Grow without hiring'), ('use-cases/accounts-payable-automation', 'Accounts payable automation'), ('use-cases/xero-automation', 'Xero automation')],
+  schema=[service_schema('Business process automation', 'Process automation built on existing business systems.', 'services/process-automation')]),
+]
+
+# ---------------------------------------------------------------- content: use cases
+UC_PAGES = [
+ dict(slug='use-cases/accounts-payable-automation', crumbs=[('What we automate', 'use-cases'), ('Accounts payable automation', 'use-cases/accounts-payable-automation')],
+  title='Accounts Payable Automation for Xero | Mosta Group',
+  desc='Supplier invoices read, coded, approved and posted to Xero automatically, with a person checking what matters. Free 30-minute review.',
+  h1='Supplier invoices, from inbox to Xero, without the keying', problem='Accounts payable automation',
+  sub='AI reads and codes every supplier invoice, the right person approves it, and it lands in Xero ready to pay, with a full record of who did what.',
+  symptoms=['Invoices keyed in by hand from PDFs and emails', 'Approvals lost in inboxes', 'Duplicate or wrong amounts found after payment', 'AP slows down month-end'],
+  flow_title='How an invoice moves', flow_intro='The person in the loop is where it matters: approval.',
+  flow=[('Invoice arrives', 'Email inbox or upload', False), ('Read and coded', 'AI extracts supplier, amounts, GST, account', False), ('Approved', 'Right person, reminded automatically', True), ('Posted to Xero', 'With the PDF attached', False), ('Paid and reported', 'In the next pay run and dashboard', False)],
+  what_title='What changes', what=[('No keying', 'Supplier, amounts, GST and coding read for you.'), ('Approvals that don’t stall', 'Routed by amount or department, with reminders.'), ('Fewer errors', 'Duplicates and unusual amounts flagged before payment.'), ('Audit trail', 'Every step recorded for your accountant and auditor.')],
+  faqs=[('Does it replace our AP software?', 'Often there’s no new platform: it works with Xero and your inbox. [Confirm approach].'), ('What about invoices that don’t read cleanly?', 'Anything the AI isn’t sure about goes to a person to check.'), SHARED_FAQ_COST],
+  related=[('solutions/faster-month-end', 'Faster month-end'), ('use-cases/ai-document-processing', 'AI document processing'), ('services/process-automation', 'Process automation')]),
+ dict(slug='use-cases/xero-automation', crumbs=[('What we automate', 'use-cases'), ('Xero automation and dashboards', 'use-cases/xero-automation')],
+  title='Xero Automation and Live Dashboards | Mosta Group',
+  desc='Connect Xero to the rest of your business and get live dashboards from your own data. From a Xero partner since 2013. Free 30-minute review.',
+  h1='Get more out of Xero, automatically', problem='Xero automation',
+  sub='Connect Xero to your sales, job and stock systems, automate the reconciling, and see live numbers every morning. From a Xero partner since 2013.',
+  symptoms=['Data copied between Xero and other systems', 'Reports exported to spreadsheets every week', 'Reconciliations eat days each month', 'No single view of profit and cash'],
+  flow_title='From scattered data to live numbers',
+  flow=[('Your systems', 'Sales, jobs, stock, payroll', False), ('Synced to Xero', 'No re-keying', False), ('Reconciled', 'Matched automatically, exceptions flagged', False), ('Live dashboard', 'Profit, cash and KPIs each morning', True), ('Alerts', 'When a number moves', False)],
+  what_title='What we build', what=[('Integrations', 'Xero connected to your CRM, job or stock system.'), ('Live dashboards', 'Profit, cash flow and KPIs from your own data.'), ('Automated reconciliation', 'Bank and account matching, with exceptions to review.')],
+  faqs=[('Do you replace our accountant?', 'No. We work alongside your accountant or bookkeeper.'), ('Which systems can connect to Xero?', 'Most modern systems. We confirm yours in the free review.'), SHARED_FAQ_COST],
+  related=[('solutions/faster-month-end', 'Faster month-end'), ('solutions/multi-site-visibility', 'Multi-site visibility'), ('use-cases/accounts-payable-automation', 'Accounts payable automation')]),
+ dict(slug='use-cases/ai-document-processing', crumbs=[('What we automate', 'use-cases'), ('AI document processing', 'use-cases/ai-document-processing')],
+  title='AI Document Processing and Data Entry | Mosta Group',
+  desc='AI that reads invoices, forms, contracts and emails and enters the data for you, with a person checking what matters. Free 30-minute review.',
+  h1='Stop typing what&rsquo;s already written down', problem='AI document processing',
+  sub='AI reads your invoices, forms, contracts and emails and enters the data where it belongs. Anything unclear goes to a person first.',
+  symptoms=['Staff retyping details from PDFs and emails', 'Forms entered days after they arrive', 'Typos that cause rework downstream', 'Backlogs every time volume spikes'],
+  flow_title='How a document is handled',
+  flow=[('Document arrives', 'Email, upload or scan', False), ('AI reads it', 'Fields extracted', False), ('Confidence check', 'Unclear items go to a person', True), ('Data entered', 'Into the right system', False), ('Logged', 'Original kept and linked', False)],
+  what_title='Documents we handle', what=[('Invoices and receipts', 'Into Xero or your AP process.'), ('Application and intake forms', 'Into your CRM or practice system.'), ('Contracts and quotes', 'Key terms and dates captured.'), ('Order emails', 'Turned into orders without retyping.')],
+  faqs=[('How accurate is it?', 'Accuracy is measured on your own documents; anything below the confidence threshold is checked by a person.'), ('Where is our data processed?', 'We explain the setup before anything is built, and keep data in your accounts where possible.'), SHARED_FAQ_COST],
+  related=[('services/ai-implementation', 'AI implementation'), ('use-cases/accounts-payable-automation', 'Accounts payable automation'), ('solutions/grow-without-hiring', 'Grow without hiring')]),
+ dict(slug='use-cases/ai-customer-service', crumbs=[('What we automate', 'use-cases'), ('AI customer-service assistant', 'use-cases/ai-customer-service')],
+  title='AI Customer Service Assistant for Your Business | Mosta Group',
+  desc='An AI assistant that answers customers from your own policies, prices and past answers, and hands over to your team when it should.',
+  h1='Answer customers instantly, in your own words', problem='AI customer service',
+  sub='An assistant that answers common questions from your own content, books or updates requests, and hands over to your team with the full context.',
+  symptoms=['The same questions answered all day', 'Customers waiting overnight for simple answers', 'Staff pulled off real work to reply', 'Answers vary depending on who replies'],
+  flow_title='How a customer question is handled',
+  flow=[('Customer asks', 'Website, email or chat', False), ('AI answers', 'Only from your approved content', False), ('Books or updates', 'In your system', False), ('Hands over', 'To a person, with full context', True), ('Logged', 'Every conversation kept', False)],
+  what_title='Safeguards built in', what=[('Approved content only', 'It answers from what you’ve approved, nothing else.'), ('No guessing', 'Prices and policy questions it can’t answer go to a person.'), ('Every conversation logged', 'Reviewed weekly to improve answers.')],
+  faqs=[('Will customers know it’s AI?', 'Yes. We recommend being clear about it, and making a person easy to reach.'), ('What if it gives a wrong answer?', 'It only uses approved content, and we review conversations to catch and fix gaps.'), SHARED_FAQ_COST],
+  related=[('services/ai-implementation', 'AI implementation'), ('solutions/grow-without-hiring', 'Grow without hiring')]),
+]
+
+# ---------------------------------------------------------------- content: problems (v2, pending Dominic)
+DRAFT_PROBLEM = 'Draft: wording pending Dominic’s review'
+PROBLEMS = [
+ dict(id='hiring', slug='solutions/grow-without-hiring', chip='Every time we grow, we hire more admin', who='Owners and CEOs',
+  big='Revenue’s up. So is headcount. Margin isn’t.', cause='Work moves between your systems by hand, so every new customer adds hours of keying, chasing and checking.',
+  before=['New orders typed into three systems', 'Approvals chased by email', 'Weekly report rebuilt in Excel'], after=['Entered once, synced everywhere', 'Approvals routed and reminded automatically', 'Report updates itself every morning'],
+  first='the three jobs costing you the most hours, and a price for fixing the first one.',
+  title='Automate Admin Work and Grow Without Hiring | Mosta Group', desc='Revenue’s up, so is headcount, margin isn’t. We automate the admin that grows with every customer. Free 30-minute review.',
+  symptoms=['Every growth plan starts with another admin hire', 'You’re back in the detail, approving and checking', 'Good people are tired of repetitive work', 'Mistakes creep in when volume spikes'],
+  faqs=[('Will this replace my staff?', 'It frees them for the work only people can do, so growth doesn’t need a new hire each time.'), ('Where do you start?', 'With the job your team complains about most.'), SHARED_FAQ_COST],
+  related=[('services/process-automation', 'Process automation'), ('solutions/spreadsheet-risk', 'Spreadsheet risk'), ('use-cases/ai-document-processing', 'AI document processing')]),
+ dict(id='monthend', slug='solutions/faster-month-end', chip='Our month-end takes too long', who='CFOs and finance managers',
+  big='Close the month in days, not weeks.', cause='Finance waits on other teams, then copies data between the bank, Xero and spreadsheets, so every close waits on manual work.',
+  before=['Supplier invoices keyed in by hand', 'Bank lines matched one by one', 'Board pack built in spreadsheets'], after=['Read and coded by AI, checked by a person', 'Matched automatically, exceptions flagged', 'Live dashboard from your own Xero data'],
+  first='a walk-through of your close by people who have run accounts since 2007, with the steps to cut first.',
+  title='Month-End Close Automation for Finance Teams | Mosta Group', desc='Close the month in days, not weeks. Automate invoice coding, bank matching and reporting on Xero and the systems you use. Free 30-minute review.',
+  symptoms=['You wait on other teams before you can close', 'Supplier invoices are keyed in by hand', 'Bank lines are matched one by one', 'The board pack is rebuilt in spreadsheets every month'],
+  note='Benchmark: the average month-end close takes about six business days, and chasing other teams is the most common hold-up (<a href="https://www.venasolutions.com/blog/month-end-close-benchmarks-survey" rel="nofollow noopener">Vena survey</a>).',
+  faqs=[('Do we have to change accounting software?', 'No. We work with Xero and [confirm other systems].'), ('Will our auditors accept it?', 'Every automated step leaves a record, and a person approves what matters.'), ('How much time can we save?', 'It depends on your volumes; we estimate it in the free review.'), SHARED_FAQ_COST],
+  related=[('use-cases/accounts-payable-automation', 'Accounts payable automation'), ('use-cases/xero-automation', 'Xero automation'), ('services/process-automation', 'Process automation')]),
+ dict(id='sites', slug='solutions/multi-site-visibility', chip='I can’t see what’s happening across our sites', who='COOs of multi-site businesses',
+  big='See every site, every day.', cause='Each location runs its own spreadsheets and habits, so problems show up at month-end, when they’re expensive.',
+  before=['Rosters and timesheets in different formats', 'Site reports emailed in weekly', 'Compliance checks on paper'], after=['One standard process across every site', 'A live view of every site, every day', 'Checks logged and chased automatically'],
+  first='the one process to standardise first across your sites, and what a live view would show you.',
+  title='Multi-Site Reporting and Automation | Mosta Group', desc='See every site, every day. One way of working and one live view across all your locations. Free 30-minute review.',
+  symptoms=['Site reports arrive weekly, in different formats', 'Rosters, timesheets and stock live in different places', 'Compliance checks are on paper, or not done', 'You find problems at month-end'],
+  faqs=[('Do all sites need the same software?', 'Not always. We standardise the process and connect what each site uses where we can.'), ('How do we start?', 'With one process across all sites, usually reporting or rosters.'), SHARED_FAQ_COST],
+  related=[('use-cases/xero-automation', 'Xero dashboards'), ('services/process-automation', 'Process automation')]),
+ dict(id='aipay', slug='solutions/ai-that-pays-back', chip='We use AI, but nothing has really changed', who='CEOs and boards',
+  big='Your team uses ChatGPT. Your P&amp;L hasn’t noticed.', cause='AI is used here and there, with no business case, no change to how the work is done, and no rules about your data.',
+  before=['Licences bought, work looks the same', 'Everyone using a different tool', 'No way to show what AI has saved'], after=['AI built into the processes that pay back', 'One safe, agreed way of using AI', 'A measured result you can show the board'],
+  first='where AI is and isn’t paying back today, and the first change that would show a result.',
+  title='Get Real Results From AI in Your Business | Mosta Group', desc='Your team uses ChatGPT. Your P&L hasn’t noticed. We build AI into real work, with a payback you can show the board. Free 30-minute review.',
+  symptoms=['AI licences bought, but the work looks the same', 'Everyone uses a different tool, with your data, and no rules', 'You can’t say what AI has saved the business', 'Pilots stall after the demo'],
+  note='Research on Australian businesses finds the gap is putting AI to work, not awareness of it (<a href="https://www.rmit.edu.au/news/media-releases-and-expert-comments/2026/oct/ai-businesses" rel="nofollow noopener">RMIT, Oct 2026</a>).',
+  faqs=[('Do we need new AI tools?', 'Often not. Most gains come from building the tools you have into how work is done.'), ('How do we measure the result?', 'We agree the measure before we build: hours, days or errors, tracked after go-live.'), SHARED_FAQ_COST],
+  related=[('services/ai-implementation', 'AI implementation'), ('services/ai-consulting', 'AI consulting'), ('solutions/where-to-start-with-ai', 'Where to start with AI')]),
+ dict(id='aistart', slug='solutions/where-to-start-with-ai', chip='We don’t know where to start with AI', who='Owners and CEOs',
+  big='Find out where AI pays back in your business.', cause='Too many tools, too much hype, and every adviser seems to be selling one product.',
+  before=['Vendor demos with no business case', 'Worry about privacy and getting it wrong', 'A board asking for a plan'], after=['Uses ranked by payback, not hype', 'A clear policy for safe AI use', 'A plan your board can approve'],
+  first='where AI pays back in your business, where it doesn’t, and the first safe step.',
+  title='Where to Start With AI: A Practical First Step | Mosta Group', desc='Not sure where AI fits in your business? We find where it pays back and the first safe step. Vendor-neutral. Free 30-minute review.',
+  symptoms=['You don’t want to fall behind, or waste money finding out', 'Every adviser seems to be selling one tool', 'You’re worried about privacy and getting it wrong', 'Nobody internally has time to own it'],
+  note='About a third of Australian businesses not yet using AI say they don’t know where to start (<a href="https://www.deloitte.com/au/en/about/press-room/ai-edge-small-business-increased-smb-ai-adoption-can-add-44-billion-australias-economy-251125.html" rel="nofollow noopener">Deloitte, 2025</a>).',
+  faqs=[('Is the scorecard enough to start?', 'It shows where you stand in three minutes. The free review turns that into a first step.'), ('Will you push a particular tool?', 'No. We don’t sell software.'), SHARED_FAQ_COST],
+  related=[('ai-readiness-scorecard', 'AI readiness scorecard'), ('services/ai-consulting', 'AI consulting')]),
+ dict(id='spreadsheets', slug='solutions/spreadsheet-risk', chip='Too much depends on one person’s spreadsheets', who='Owners and finance leads',
+  big='Your business shouldn’t stop when one person is on leave.', cause='Critical processes live in fragile spreadsheets and one person’s head, so one resignation or one formula error can stop billing, payroll or reporting.',
+  before=['Key reports built by one person', 'Formulas nobody else understands', 'Errors found after they cost money'], after=['The process documented and automated', 'Data in one reliable system', 'Checks that catch errors first'],
+  first='which spreadsheet is your biggest risk, and how to take it off one person’s shoulders.',
+  title='Replace Risky Spreadsheets With Automation | Mosta Group', desc='If one person left tomorrow, would billing, payroll or reporting stop? We document, automate and check the processes that live in spreadsheets.',
+  symptoms=['One person builds the key reports', 'Formulas nobody else understands', 'Errors found after they cost money', 'Holidays planned around one person'],
+  faqs=[('Do we have to stop using Excel?', 'No. We move the risky parts into reliable systems and keep spreadsheets where they help.'), ('Where do you start?', 'With the spreadsheet that would hurt most if it broke tomorrow.'), SHARED_FAQ_COST],
+  related=[('solutions/grow-without-hiring', 'Grow without hiring'), ('use-cases/xero-automation', 'Xero automation')]),
+]
+
+def build_problem(p):
+    loc = p['id']
+    body = hero(p['big'], f"{p['cause']} We fix that, starting with one process.", loc, p['chip'])
+    body += strip() + symptoms('Sound familiar?', p['symptoms'])
+    body += compare('What changes', list(zip(p['before'], p['after'])), p.get('note', ''))
+    body += f'<section class="band"><div class="wrap"><div class="head"><h2>Your free review</h2><p class="lead">In 30 minutes you get {p["first"]}</p></div><a class="btn btn-primary" href="#form-{loc}">Book my free review</a></div></section>'
+    body += '<div id="how"></div>' + how() + proof() + faq_block(p['faqs']) + cta(loc, p['chip']) + related(p['related'])
+    crumbs = [('Solutions', 'solutions'), (dict((s, t) for s, t, _ in SOLUTIONS)[p['slug']], p['slug'])]
+    return page(p['slug'], p['title'], p['desc'], body, crumbs, [faq_schema(p['faqs'])], draft=DRAFT_PROBLEM)
+
+# ---------------------------------------------------------------- content: locations
+def local_block(city, how_items, mix, meet=None):
+    h = ''.join(f'<div class="card"><h3>{t}</h3><p>{ph(d)}</p></div>' for t, d in how_items)
+    m = f'<p class="lead" style="margin-top:14px">{ph(meet)}</p>' if meet else ''
+    return f'''<section class="band soft"><div class="wrap"><div class="head"><h2>How we work with {city} businesses</h2>{m}</div><div class="cards">{h}</div>
+<p class="lead" style="margin-top:24px"><strong>Where we help most in {city}:</strong> {ph(mix)}</p></div></section>'''
+
+def services_cards():
+    return cards('What we do', [(t, d, s) for s, t, d in SERVICES])
+
+LOC_PAGES = [
+ dict(slug='ai-consultant-brisbane', crumbs=[('AI consultant Brisbane', 'ai-consultant-brisbane')],
+  title='AI Consultant Brisbane | AI and Automation Consulting | Mosta Group',
+  desc='Brisbane AI and automation consultants, founded by the team behind Qubik. Business advisers since 2007. Meet in person or online. Free 30-minute review.',
+  h1='AI and automation consultants in Brisbane', problem='Brisbane enquiry',
+  sub='We’re Brisbane-based business advisers who build AI and automation. The team behind Mosta Group has worked with Queensland businesses since 2007, so we start with how your business makes money, then build what pays back.',
+  symptoms=['Growth that keeps needing more admin staff', 'Month-end that takes weeks', 'AI tools bought, but nothing has really changed', 'Key processes living in one person’s spreadsheets'], sym_title='What Brisbane businesses bring to us',
+  local=local_block('Brisbane', [('Meet in person', 'Reviews at your office anywhere in [South East Queensland], at ours, or online.'), ('A named adviser', 'One person who knows your business, not a ticket queue.'), ('Local since 2007', 'The team behind Qubik, Brisbane business advisers since 2007.')], '[local industry mix, e.g. professional services, construction, healthcare, multi-site operators].', meet='Our team is based at [street address], Brisbane.'),
+  faqs=[('Can we meet face to face?', 'Yes, at your office anywhere in [South East Queensland], or at ours in [suburb].'), ('Do you only work with Brisbane businesses?', 'No, we work across Australia, but Brisbane is home.'), ('Are you connected to Qubik?', 'Yes. Mosta Group was founded by the team behind Qubik, Brisbane business advisers since 2007.'), SHARED_FAQ_COST],
+  related=[('services/ai-consulting', 'AI consulting'), ('services/process-automation', 'Process automation'), ('services/ai-implementation', 'AI implementation')],
+  schema=[{'@type': 'ProfessionalService', 'name': 'Mosta Group', 'url': f'{SITE}/ai-consultant-brisbane/', 'areaServed': {'@type': 'City', 'name': 'Brisbane'}, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Brisbane', 'addressRegion': 'QLD', 'addressCountry': 'AU'}}]),
+ dict(slug='ai-consultant-sydney', crumbs=[('AI consultant Sydney', 'ai-consultant-sydney')], noindex=True,
+  draft='Draft, not for publishing until on-site visits in Sydney are confirmed',
+  title='AI Consultant Sydney | AI and Automation Consulting | Mosta Group',
+  desc='AI and automation consulting for Sydney businesses of 10 to 1,000+ staff. Business advisers since 2007, vendor-neutral. Free 30-minute review.',
+  h1='AI and automation consulting for Sydney businesses', problem='Sydney enquiry',
+  sub='Sydney businesses aren’t short of AI vendors. What’s harder to find is someone neutral who starts with your numbers. We’re business advisers, working with Sydney businesses online and on-site.',
+  symptoms=['Vendor pitches with no business case behind them', 'Admin that grows with every new customer', 'Finance waiting on other teams every month-end', 'No single view across sites or systems'], sym_title='What Sydney businesses bring to us',
+  local=local_block('Sydney', [('Free review by video', 'At a time that suits Sydney hours. Queensland doesn’t use daylight saving, so in summer we plan around the one-hour difference.'), ('On-site when it matters', 'Workshops in Sydney for discovery and go-live [confirm].'), ('Day-to-day online', 'Delivery online, with a named adviser.')], '[local mix, e.g. professional services firms, multi-site healthcare, construction and trades].'),
+  faqs=[('Do we need to be in Brisbane to work with you?', 'No. Most work is done online, with on-site visits for key workshops [confirm].'), ('Why not a Sydney AI agency?', 'Choose whoever starts with your business case. We’re advisers first, and we don’t sell software.'), ('How quickly can you start?', 'Usually within [X weeks] of the review.'), SHARED_FAQ_COST],
+  related=[('services/ai-consulting', 'AI consulting'), ('services/process-automation', 'Process automation'), ('ai-consultant-brisbane', 'Brisbane')],
+  schema=[{'@type': 'ProfessionalService', 'name': 'Mosta Group', 'url': f'{SITE}/ai-consultant-sydney/', 'areaServed': {'@type': 'City', 'name': 'Sydney'}}]),
+ dict(slug='ai-consultant-melbourne', crumbs=[('AI consultant Melbourne', 'ai-consultant-melbourne')], noindex=True,
+  draft='Draft, not for publishing until on-site visits in Melbourne are confirmed',
+  title='AI Consultant Melbourne | AI and Automation Consulting | Mosta Group',
+  desc='AI and automation consulting for Melbourne businesses. Find where AI pays back, built on the systems you use. Business advisers since 2007. Free review.',
+  h1='AI and automation consulting for Melbourne businesses', problem='Melbourne enquiry',
+  sub='Melbourne businesses want proof before they commit, and so do we. We start with one process, show it working on your systems, and only then talk about more.',
+  symptoms=['AI pilots that never reached daily use', 'Reporting rebuilt by hand every week', 'Data spread across Xero, a CRM and spreadsheets', 'Growth held back by admin'], sym_title='What Melbourne businesses bring to us',
+  local=local_block('Melbourne', [('Free review by video', 'On Melbourne time.'), ('A fixed-price pilot', 'One process, so you see the result before anything bigger.'), ('On-site visits', 'For workshops and go-live [confirm].')], '[local mix, e.g. manufacturing and distribution, multi-site services, professional services].'),
+  faqs=[('Can you work with our IT provider?', 'Yes, we work alongside existing IT and accounting firms.'), ('What systems do you work with?', 'Xero and [confirm other systems].'), ('What does a pilot cost?', 'A fixed price agreed after the free review: [price range].')],
+  related=[('services/ai-implementation', 'AI implementation'), ('services/process-automation', 'Process automation'), ('ai-consultant-brisbane', 'Brisbane')],
+  schema=[{'@type': 'ProfessionalService', 'name': 'Mosta Group', 'url': f'{SITE}/ai-consultant-melbourne/', 'areaServed': {'@type': 'City', 'name': 'Melbourne'}}]),
+]
+
+# ---------------------------------------------------------------- other pages
+def build_home():
+    data = [dict(id=p['id'], chip=p['chip'], who=p['who'], big=html.unescape(p['big']), cause=p['cause'], before=p['before'], after=p['after'], first=p['first'], url=p['slug'] + '/') for p in PROBLEMS]
+    chips = ''.join(f'<button type="button" class="chip" data-id="{p["id"]}" aria-pressed="false">{p["chip"]}<span aria-hidden="true">&rarr;</span></button>' for p in PROBLEMS)
+    body = f'''<section class="hero band soft" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap">
+<div class="head"><h1>Which of these sounds like your business?</h1><p class="lead">Pick one. We&rsquo;ll show you what we&rsquo;d change, and how to start without risk.</p></div>
+<div class="picker"><div class="chips">{chips}</div>
+<article class="pcard" aria-live="polite"><p class="who" data-k="who"></p><p class="big" data-k="big"></p><p class="lead" data-k="cause"></p>
+<div class="compare"><div class="row th"><div class="cell">Today</div><div class="cell">With Mosta Group</div></div><div id="pick-rows"></div></div>
+<div class="next"><p style="flex:1 1 260px"><strong>Your free review:</strong> <span data-k="first"></span></p><a id="pick-link" class="btn btn-primary" href="#">Fix this first</a></div></article></div>
+</div></section>
+<script type="application/json" id="picker-data">{json.dumps(data)}</script>
+{strip()}
+<section class="band"><div class="wrap two-col"><div class="head"><h2>Business advisers first. Then we build the AI.</h2></div>
+<p class="lead">Most AI firms start with a tool and look for a problem. We have advised Australian businesses on their numbers and operations since 2007, so we start with your business case and only build what pays back.</p></div></section>
+{cards('What we do', [(t, d, s) for s, t, d in SERVICES], soft=True)}
+{cards('What we automate', [(t, d, s) for s, t, d in USECASES])}
+<div id="how"></div>{how()}{proof()}
+{faq_block([('What will it cost?', 'The review is free. The first build is a fixed price agreed up front, sized to pay for itself.'), ('Will it work with our systems?', 'We build on what you already use, such as Xero and [confirm other systems], rather than asking you to switch.'), ('Is our data safe?', 'Your data stays in your systems and accounts. We explain exactly where it goes before anything is built.'), ('Will my team accept it?', 'We automate the work people dislike, involve them from the start and train them when it goes live.'), ('Aren&rsquo;t you an accounting firm?', 'Our founders are. That&rsquo;s the point: we understand how your business makes money before we touch the technology.')])}
+{cta('home')}'''
+    faqs = [('What will it cost?', 'The review is free. The first build is a fixed price agreed up front.')]
+    return page('', 'AI and Automation Consulting for Australian Businesses | Mosta Group',
+                'Business advisers who build AI and automation. Find the jobs your team repeats and fix them on the systems you already use. Free 30-minute review.',
+                body, schema=[{'@type': 'WebSite', 'name': 'Mosta Group', 'url': f'{SITE}/'}], draft='Home page: wording pending Dominic’s review')
+
+def build_index(slug, title, desc, h1, lead, items, crumb):
+    c = cards(h1, [(t, d, s) for s, t, d in items], lead)
+    body = c.replace('<h2>', '<h1>', 1).replace('</h2>', '</h1>', 1) + how() + cta(slug.replace('/', '-'))
+    return page(slug, title, desc, body, [(crumb, slug)])
+
+def build_free_review():
+    body = f'''<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><h1>Your free 30-minute review</h1><p class="lead">Not a sales demo. A working session with a business adviser about one process that frustrates you.</p>
+<h2 style="font-size:22px;margin-top:8px">What you get</h2>
+<ul class="symptoms" style="grid-template-columns:minmax(0,1fr)"><li>The three jobs in your business most worth automating first</li><li>A rough estimate of the hours or days each would save</li><li>Whether AI is the right tool, or simple automation is enough</li><li>A fixed price for fixing the first one, if you want it</li></ul>
+<p class="muted">For businesses with 10 to 1,000+ staff, where growth now runs through manual work.</p></div>
+{form_card('free-review', 'Book your free review', company=True)}
+</div></section>
+{strip()}
+<section class="band soft"><div class="wrap"><div class="head"><h2>What happens next</h2></div><div class="steps">
+<div class="step"><span class="tag">Within {ph(REPLY)}</span><h3>We read your note</h3><p>A business adviser reads what you sent, not a call centre.</p></div>
+<div class="step"><span class="tag">30 minutes</span><h3>We talk it through</h3><p>Video or phone, at a time that suits you.</p></div>
+<div class="step"><span class="tag">After the call</span><h3>You get a one-page summary</h3><p>The three jobs, the likely saving, and the next step.</p></div></div></div></section>
+{faq_block([('Is it really free?', 'Yes. No obligation and no pressure.'), ('Who will I talk to?', 'A business adviser from the team behind Qubik, not a salesperson.'), ('Do I need to prepare?', 'No. Bring one process that frustrates you.'), ('What if AI isn&rsquo;t the answer?', 'We&rsquo;ll say so. Sometimes a simpler fix is better.')])}'''
+    return page('free-review', 'Free 30-Minute AI and Automation Review | Mosta Group',
+                'Tell us the job your team repeats. In 30 minutes we’ll name the three processes worth automating first and what each could save.',
+                body, [('Free review', 'free-review')], [faq_schema([('Is it really free?', 'Yes. No obligation and no pressure.')])])
+
+def build_thank_you():
+    body = f'''<section class="band"><div class="wrap" style="max-width:760px">
+<h1>Thanks. We&rsquo;ve got it.</h1>
+<p class="lead" style="margin-top:16px">{ph('A business adviser will be in touch within ' + REPLY + ' to book your free review.')}</p>
+<div class="card" style="margin-top:28px"><h2 style="font-size:22px">Want to lock in a time now?</h2><p>{ph('[Calendar booking embed]')}</p></div>
+<h2 style="font-size:22px;margin-top:36px">While you wait</h2>
+<div class="related" style="margin-top:12px"><a href="{{root}}ai-readiness-scorecard/">Take the AI readiness scorecard</a><a href="{{root}}solutions/">See the problems we solve</a></div>
+</div></section>
+<!-- Conversion tags fire here at launch: Google Ads lead (enhanced conversions from sessionStorage mg_lead), GA4 generate_lead, LinkedIn and Meta lead events. -->'''
+    return page('thank-you', 'Thank You | Mosta Group', 'Thanks for getting in touch with Mosta Group.', body, noindex=True)
+
+def build_contact():
+    body = f'''<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><h1>Talk to us</h1><p class="lead">Tell us about the job you&rsquo;d like gone, or just ask a question.</p>
+<div class="cards" style="grid-template-columns:minmax(0,1fr)">
+<div class="card"><h3>Call</h3><p>{phone_link('{root}', 'contact')} &middot; {ph('[Hours] AEST')}</p></div>
+<div class="card"><h3>Email</h3><p>{ph(EMAIL or '[Email]')}</p></div>
+<div class="card"><h3>Visit</h3><p>{ph('[Street address], Brisbane QLD')}</p></div></div></div>
+{form_card('contact', 'Send us a message', company=True, button='Send')}
+</div></section>'''
+    return page('contact', 'Contact Mosta Group | AI and Automation Consulting', 'Call, email or send us a message. Business advisers who build AI and automation, based in Brisbane.', body, [('Contact', 'contact')])
+
+def build_scorecard():
+    qs = ['Our key processes are written down', 'Our data lives in one main system, not many spreadsheets', 'We know which repetitive tasks take the most time', 'We have a policy on how staff can use AI', 'Someone in leadership owns AI and automation', 'Our systems are connected (for example Xero to our CRM)', 'Our regular reports build themselves', 'Staff use AI tools in their daily work', 'We have a budget set aside for AI or automation', 'We can point to a measured result from AI so far']
+    fs = ''.join(f'''<div class="q"><fieldset><legend>{i + 1}. {q}</legend><div class="opts">
+<label><input type="radio" name="q{i}" value="0"> Not yet</label><label><input type="radio" name="q{i}" value="1"> Partly</label><label><input type="radio" name="q{i}" value="2"> Yes</label></div></fieldset></div>''' for i, q in enumerate(qs))
+    body = f'''<section class="band" style="padding-top:28px"><div class="wrap">
+<div class="head"><h1>How ready is your business for AI?</h1><p class="lead">Ten questions, three minutes. Your score updates as you go, and you&rsquo;ll see the first step that would pay back.</p></div>
+<div class="hero-grid"><form id="quiz" class="quiz" onsubmit="return false">{fs}</form>
+<aside class="result" aria-live="polite"><p class="muted" style="font-size:14px">Your score (<span id="answered">0</span> of 10 answered)</p>
+<p class="score"><span id="score">0</span><span style="font-size:24px;color:var(--muted)"> / 20</span></p><div class="meter"><i id="meter"></i></div>
+<h2 id="band" style="font-size:22px"></h2><p id="band-text" class="muted"></p>
+<a class="btn btn-primary" href="#form-scorecard-cta">Talk through my score</a></aside></div></div></section>
+{cta('scorecard', 'Scorecard', 'Want a second opinion on your score?')}'''
+    return page('ai-readiness-scorecard', 'AI Readiness Scorecard for Businesses | Free, 3 Minutes',
+                'Ten questions, three minutes. See how ready your business is for AI and automation, and the first step that would pay back.',
+                body, [('AI readiness scorecard', 'ai-readiness-scorecard')])
+
+def build_privacy():
+    secs = ['What we collect: form details, cookies, ad click identifiers', 'Why we collect it', 'Where it is stored (CRM, email)', 'Who we share it with (Google, LinkedIn and Meta, for measuring ads)', 'How long we keep it', 'How to access or correct your details', 'How to contact us']
+    body = f'<section class="band"><div class="wrap prose"><h1>Privacy policy</h1><p class="lead" style="margin:16px 0 24px">{ph("[To be written or checked by Mosta International’s adviser, under the Australian Privacy Principles.]")}</p>' + ''.join(f'<h2>{s}</h2><p>{ph("[Text]")}</p>' for s in secs) + '</div></section>'
+    return page('privacy', 'Privacy Policy | Mosta Group', 'How Mosta Group collects and uses personal information.', body, [('Privacy', 'privacy')], noindex=True, draft='Draft structure: text to come from Mosta International’s adviser')
+
+def build_404():
+    body = '<section class="band"><div class="wrap" style="max-width:760px"><h1>That page has moved</h1><p class="lead" style="margin:16px 0 24px">Try one of these instead.</p><div class="related"><a href="{root}solutions/">Problems we solve</a><a href="{root}services/">Services</a><a href="{root}free-review/">Free 30-minute review</a></div></div></section>'
+    out = page('404', 'Page Not Found | Mosta Group', 'This page has moved.', body, noindex=True)
+    return out
+
+# ---------------------------------------------------------------- build
+def main():
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(os.path.join(DIST, 'assets'))
+    for f in ('site.css', 'site.js'):
+        shutil.copy(os.path.join(HERE, 'assets', f), os.path.join(DIST, 'assets', f))
+    built = [build_home(),
+             build_index('solutions', 'Business Problems We Solve With AI and Automation | Mosta Group', 'Start with the problem, not the technology. Six problems we solve for Australian businesses with AI and automation.', 'Start with the problem, not the technology', 'Pick the one that sounds most like your business.', [(s, t, d) for s, t, d in SOLUTIONS], 'Solutions'),
+             build_index('services', 'AI Consulting, Implementation and Automation Services | Mosta Group', 'AI consulting, AI implementation and business process automation from business advisers.', 'Services', 'Advice first, then we build only what pays back.', SERVICES, 'Services'),
+             build_index('use-cases', 'What We Automate With AI | Mosta Group', 'Accounts payable, Xero dashboards, document processing and customer service: the work we automate most.', 'What we automate', 'The jobs we’re asked to take off people’s desks most often.', USECASES, 'What we automate')]
+    built += [build_problem(p) for p in PROBLEMS]
+    built += [landing(p) for p in SERVICE_PAGES + UC_PAGES + LOC_PAGES]
+    built += [build_free_review(), build_thank_you(), build_contact(), build_scorecard(), build_privacy(), build_404()]
+    print(f'Built {len(built)} pages into {os.path.normpath(DIST)}')
+
+if __name__ == '__main__':
+    main()
