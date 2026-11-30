@@ -145,6 +145,9 @@ def page(slug, title, desc, body, crumbs=None, schema=None, noindex=False, draft
 <script src="{root}assets/site.js" defer></script>
 </body>
 </html>'''
+    if os.environ.get('FILE_PREVIEW'):
+        doc = re.sub(r'href="((?:\.\./)*)"', lambda m: f'href="{m.group(1)}index.html"', doc)
+        doc = re.sub(r'href="((?:\.\./)*[A-Za-z0-9][^":#]*/)"', r'href="\1index.html"', doc)
     out = os.path.join(DIST, slug, 'index.html') if slug else os.path.join(DIST, 'index.html')
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w').write(doc)

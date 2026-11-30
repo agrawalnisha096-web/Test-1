@@ -2,6 +2,7 @@
 (function () {
   window.dataLayer = window.dataLayer || [];
   var ROOT = document.documentElement.getAttribute('data-root') || '';
+  var IDX = location.protocol === 'file:' ? 'index.html' : '';
 
   /* Mobile menu */
   var header = document.querySelector('.header');
@@ -62,7 +63,7 @@
       try { sessionStorage.setItem('mg_lead', JSON.stringify(lead)); } catch (e2) {}
       window.dataLayer.push({ event: 'generate_lead', form_location: form.getAttribute('data-loc') || 'page', problem: data.problem });
       /* Prototype: no server yet. In WordPress the form plugin posts the data, then redirects here. */
-      location.href = ROOT + 'thank-you/';
+      location.href = ROOT + 'thank-you/' + IDX;
     });
   });
 
@@ -82,7 +83,7 @@
         var c2 = document.createElement('div'); c2.className = 'cell'; c2.textContent = d.after[i];
         row.appendChild(c1); row.appendChild(c2); rows.appendChild(row);
       });
-      var link = document.getElementById('pick-link'); link.href = ROOT + d.url;
+      var link = document.getElementById('pick-link'); link.href = ROOT + d.url + IDX;
       document.querySelectorAll('form.lead-form').forEach(function (f) { f.setAttribute('data-problem', d.chip); });
     };
     chips.forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-id')); }); });
