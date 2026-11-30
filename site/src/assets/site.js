@@ -67,6 +67,31 @@
     });
   });
 
+
+  /* Dashboard tabs */
+  document.querySelectorAll('[data-tabs]').forEach(function (box) {
+    var btns = box.querySelectorAll('.tabs button'), panes = box.querySelectorAll('.shot');
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x, j) { x.setAttribute('aria-selected', i === j ? 'true' : 'false'); });
+        panes.forEach(function (p, j) { p.hidden = i !== j; });
+      });
+    });
+  });
+
+  /* Cost of manual work calculator */
+  document.querySelectorAll('[data-calc]').forEach(function (c) {
+    var f = function (n) { return Math.round(n).toLocaleString('en-AU'); };
+    var run = function () {
+      var p = +c.querySelector('[name=people]').value || 0, h = +c.querySelector('[name=hours]').value || 0, r = +c.querySelector('[name=rate]').value || 0;
+      var hrs = p * h * 46, cost = hrs * r;
+      c.querySelector('[data-o=cost]').textContent = 'A$' + f(cost);
+      c.querySelector('[data-o=hrs]').textContent = f(hrs) + ' hours a year, about ' + (hrs / (38 * 46)).toFixed(1) + ' of a full-time role';
+      c.querySelector('[data-o=ten]').textContent = 'A$' + f(cost / 10);
+    };
+    c.addEventListener('input', run); run();
+  });
+
   /* Home problem picker */
   var picker = document.getElementById('picker-data');
   if (picker) {
