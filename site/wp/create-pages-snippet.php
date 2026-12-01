@@ -9,6 +9,7 @@
 $mosta_create_pages = function () {
     if (!current_user_can('edit_pages')) { return; }
     @set_time_limit(300);
+    wp_cache_flush(); // Object Cache Pro: clear stale page lookups before checking what exists
     $GLOBALS['mosta_log'] = ['Started ' . gmdate('c')];
     $save = function () { update_option('mosta_pages_result', implode("\n", $GLOBALS['mosta_log']), false); };
     register_shutdown_function(function () use ($save) {
