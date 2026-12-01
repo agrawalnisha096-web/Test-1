@@ -99,7 +99,7 @@ def footer(root):
 <div class="cols">
 <div><a class="logo" href="{root}" style="color:#fff">{LOGO}<span><b>Mosta</b><span>Group</span> <b class="ai">AI</b></span></a>
 <p style="margin-top:14px;max-width:24em">AI and automation consulting from business advisers. Founded by the team behind Qubik.</p>
-<p style="margin-top:14px">{ph(contact)}</p></div>
+<p style="margin-top:14px">{contact if WP else ph(contact)}</p></div>
 <div><h3>Solutions</h3><ul>{col(SOLUTIONS)}</ul></div>
 <div><h3>Services</h3><ul>{col(SERVICES)}</ul><h3 style="margin-top:20px">What we automate</h3><ul>{col(USECASES)}</ul></div>
 <div><h3>Locations</h3><ul>{''.join(f'<li><a href="{root}{s}/">AI consultant {c}</a></li>' for s, c in LOCATIONS)}</ul></div>
