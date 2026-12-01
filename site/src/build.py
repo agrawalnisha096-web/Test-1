@@ -13,6 +13,9 @@ PHONE = None              # e.g. '07 3000 0000'; None shows a placeholder
 PHONE_TEL = None          # e.g. '+61730000000'
 EMAIL = None              # e.g. 'hello@mostagroup.com'
 REPLY = '[one business day]'
+WP = bool(os.environ.get('WP'))   # build WordPress theme parts + page content instead of static pages
+WP_ASSETS = '/wp-content/themes/mosta/'
+MANIFEST = []
 
 # ---------------------------------------------------------------- navigation
 SOLUTIONS = [
@@ -50,6 +53,8 @@ def ph(text):
     return re.sub(r'\[([^\]]+)\]', r'<span class="placeholder">[\1]</span>', text)
 
 def phone_link(root, loc, cls=''):
+    if WP:
+        return f'[mosta_phone loc="{loc}"]'
     if PHONE:
         return f'<a href="tel:{PHONE_TEL}" data-loc="{loc}" class="{cls}">{PHONE}</a>'
     return f'<a href="{root}contact/" class="{cls}">[Phone number]</a>'
@@ -81,7 +86,11 @@ def header(root):
 def footer(root):
     col = lambda items: ''.join(f'<li><a href="{root}{s}/">{t}</a></li>' for s, t, *_ in items)
     contact = f'Call {phone_link(root, "footer")}<br>{EMAIL or "[Email]"}<br>[Street address], Brisbane QLD'
+    if WP:
+        contact = f'Call {phone_link(root, "footer")}<br>[mosta_email]<br>[mosta_address]'
     mcall = f'<a class="btn btn-ghost" href="tel:{PHONE_TEL}" data-loc="mobile-bar">Call</a>' if PHONE else f'<a class="btn btn-ghost" href="{root}contact/">Call</a>'
+    if WP:
+        mcall = '[mosta_call_button]'
     return f'''<footer class="footer"><div class="wrap">
 <div class="cols">
 <div><a class="logo" href="{root}" style="color:#fff">{LOGO}<span><b>Mosta</b><span>Group</span></span></a>
@@ -116,6 +125,8 @@ def page(slug, title, desc, body, crumbs=None, schema=None, noindex=False, draft
             for i, (n, s) in enumerate(crumbs))
         crumb_html = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
     flag = f'<div class="draft-flag">{ph(draft)}</div>' if draft else ''
+    if WP:
+        return wp_page(slug, title, desc, body, crumbs, graphs, noindex, flag)
     doc = f'''<!doctype html>
 <html lang="en-AU" data-root="{root}">
 <head>
@@ -154,6 +165,50 @@ def page(slug, title, desc, body, crumbs=None, schema=None, noindex=False, draft
     open(out, 'w').write(doc)
     return slug
 
+
+def wp_links(text):
+    return text.replace('{root}assets/', WP_ASSETS + 'assets/').replace('{root}', '/')
+
+def wp_page(slug, title, desc, body, crumbs, graphs, noindex, flag):
+    import hashlib
+    crumb_html = ''
+    if crumbs:
+        lis = '<li><a href="/">Home</a></li>' + ''.join(
+            (f'<li><a href="/{s}/">{n}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{n}</li>')
+            for i, (n, s) in enumerate(crumbs))
+        crumb_html = f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{lis}</ol></nav>'
+    ld = '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graphs}) + '</script>'
+    content = '<!-- wp:html -->\n' + wp_links(flag + crumb_html + body) + '\n' + ld + '\n<!-- /wp:html -->\n'
+    key = slug or 'home'
+    parts = key.split('/')
+    name = (crumbs[-1][0] if crumbs else ('Home' if not slug else slug)).replace('&rsquo;', '\u2019').replace('&amp;', '&')
+    fn = key.replace('/', '__') + '.html'
+    os.makedirs(os.path.join(DIST, 'pages'), exist_ok=True)
+    open(os.path.join(DIST, 'pages', fn), 'w').write(content)
+    MANIFEST.append({'key': key, 'slug': parts[-1], 'parent': '/'.join(parts[:-1]), 'title': html.unescape(name), 'seo_title': title,
+                     'description': desc, 'noindex': bool(noindex), 'file': 'pages/' + fn,
+                     'sha256': hashlib.sha256(content.encode()).hexdigest(), 'depth': len(parts)})
+    return slug
+
+def wp_theme_parts():
+    """header.php and footer.php for the Mosta theme, from the same markup as the static site."""
+    sc = lambda t: re.sub(r'\[(mosta_[a-z_]+)([^\]]*)\]', lambda m: "<?php echo do_shortcode('[" + m.group(1) + m.group(2).replace("'", "\\'") + "]'); ?>", t)
+    head = '''<!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo('charset'); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+''' + sc(wp_links(header('{root}'))) + '\n<main id="main">\n'
+    foot = '</main>\n' + sc(wp_links(footer('{root}'))) + '\n<?php wp_footer(); ?>\n</body>\n</html>\n'
+    tdir = os.path.join(DIST, 'theme', 'mosta')
+    os.makedirs(tdir, exist_ok=True)
+    open(os.path.join(tdir, 'header.php'), 'w').write(head)
+    open(os.path.join(tdir, 'footer.php'), 'w').write(foot)
+
 # ---------------------------------------------------------------- blocks
 def form_card(loc, title='Book your free 30-minute review', problem='', company=False, button='Book my free review'):
     comp = '<label class="field" for="co-{l}">Company <span class="opt">(optional)</span><input id="co-{l}" name="company" autocomplete="organization"></label>'.format(l=loc) if company else ''
@@ -163,6 +218,7 @@ def form_card(loc, title='Book your free 30-minute review', problem='', company=
 <div class="fields-2"><label class="field" for="name-{loc}">Your name<input id="name-{loc}" name="name" autocomplete="name"></label>
 <label class="field" for="contact-{loc}">Email or mobile<input id="contact-{loc}" name="contact" autocomplete="email" inputmode="email"></label></div>
 {comp}
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <p class="form-error" role="alert" hidden></p>
 <button class="btn btn-primary" type="submit">{button}</button>
 <p class="note">{ph('A business adviser replies within ' + REPLY + '. No sales pitch.')}</p>
@@ -786,8 +842,8 @@ def build_contact():
 <div class="hero-copy"><h1>Talk to us</h1><p class="lead">Tell us about the job you&rsquo;d like gone, or just ask a question.</p>
 <div class="cards" style="grid-template-columns:minmax(0,1fr)">
 <div class="card"><h3>Call</h3><p>{phone_link('{root}', 'contact')} &middot; {ph('[Hours] AEST')}</p></div>
-<div class="card"><h3>Email</h3><p>{ph(EMAIL or '[Email]')}</p></div>
-<div class="card"><h3>Visit</h3><p>{ph('[Street address], Brisbane QLD')}</p></div></div></div>
+<div class="card"><h3>Email</h3><p>{'[mosta_email]' if WP else ph(EMAIL or '[Email]')}</p></div>
+<div class="card"><h3>Visit</h3><p>{'[mosta_address]' if WP else ph('[Street address], Brisbane QLD')}</p></div></div></div>
 {form_card('contact', 'Send us a message', company=True, button='Send')}
 </div></section>'''
     return page('contact', 'Contact Mosta Group | AI and Automation Consulting', 'Call, email or send us a message. Business advisers who build AI and automation, based in Brisbane.', body, [('Contact', 'contact')])
@@ -823,6 +879,9 @@ def build_404():
 
 # ---------------------------------------------------------------- build
 def main():
+    global DIST
+    if WP:
+        DIST = os.path.join(HERE, '..', 'wp', 'build')
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     os.makedirs(os.path.join(DIST, 'assets'))
@@ -835,7 +894,11 @@ def main():
              build_index('use-cases', 'What We Automate With AI | Mosta Group', 'Accounts payable, Xero dashboards, document processing and customer service: the work we automate most.', 'What we automate', 'The jobs we’re asked to take off people’s desks most often.', USECASES, 'What we automate')]
     built += [build_problem(p) for p in PROBLEMS]
     built += [landing(p) for p in SERVICE_PAGES + UC_PAGES + LOC_PAGES]
-    built += [build_about(), build_free_review(), build_thank_you(), build_contact(), build_scorecard(), build_privacy(), build_404()]
+    built += [build_about(), build_free_review(), build_thank_you(), build_contact(), build_scorecard(), build_privacy()] + ([] if WP else [build_404()])
+    if WP:
+        wp_theme_parts()
+        MANIFEST.sort(key=lambda m: (m['depth'], m['key']))
+        open(os.path.join(DIST, 'pages.json'), 'w').write(json.dumps(MANIFEST, indent=1))
     print(f'Built {len(built)} pages into {os.path.normpath(DIST)}')
 
 if __name__ == '__main__':

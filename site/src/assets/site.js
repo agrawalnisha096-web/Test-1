@@ -61,9 +61,24 @@
       var c = contact ? contact.value.trim() : '';
       var lead = { email: /@/.test(c) ? c : '', phone: /@/.test(c) ? '' : c, id: 'mg-' + Date.now() };
       try { sessionStorage.setItem('mg_lead', JSON.stringify(lead)); } catch (e2) {}
-      window.dataLayer.push({ event: 'generate_lead', form_location: form.getAttribute('data-loc') || 'page', problem: data.problem });
-      /* Prototype: no server yet. In WordPress the form plugin posts the data, then redirects here. */
-      location.href = ROOT + 'thank-you/' + IDX;
+      var M = window.MOSTA || null;
+      var done = function () {
+        window.dataLayer.push({ event: 'generate_lead', form_location: form.getAttribute('data-loc') || 'page', problem: data.problem });
+        location.href = M ? M.thankYou : ROOT + 'thank-you/' + IDX;
+      };
+      if (!M || !M.leadUrl) { done(); return; }
+      var payload = {};
+      new FormData(form).forEach(function (v, k) { payload[k] = v; });
+      Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+      payload.loc = form.getAttribute('data-loc') || '';
+      var btn = form.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+      fetch(M.leadUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), credentials: 'same-origin' })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.message || 'failed'); }); })
+        .then(done)
+        .catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = 'Try again'; }
+          if (err) { err.textContent = 'Sorry, that didn\u2019t send. Please try again, or call us.'; err.hidden = false; }
+        });
     });
   });
 
