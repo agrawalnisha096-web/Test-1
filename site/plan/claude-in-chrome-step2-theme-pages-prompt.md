@@ -26,7 +26,7 @@ You're working in the mostagroup.com WordPress admin. The "Mosta Group" theme sh
    Run in the browser console (or by Claude in Chrome) on any mostagroup.com/wp-admin page while logged in as an Administrator.
    Every file is fetched from jsDelivr pinned to one commit and checked against its SHA-256 before anything is saved. */
 (async () => {
-  const COMMIT = '98f9afe6bb4b7153be5e1492e49545981625cd2d';
+  const COMMIT = '349fec64807834db8c3514fa87365c74decce967';
   const BASE = `https://cdn.jsdelivr.net/gh/agrawalnisha096-web/Test-1@${COMMIT}/site/wp/build/`;
   const sha256 = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
   const nonce = (await (await fetch('/wp-admin/admin-ajax.php?action=rest-nonce', { credentials: 'same-origin' })).text()).trim();
