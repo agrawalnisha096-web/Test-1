@@ -19,7 +19,7 @@ $mosta_create_pages = function () {
             $save();
         }
     });
-    $base = 'https://cdn.jsdelivr.net/gh/agrawalnisha096-web/Test-1@349fec64807834db8c3514fa87365c74decce967/site/wp/build/';
+    $base = 'https://cdn.jsdelivr.net/gh/agrawalnisha096-web/Test-1@8ac72a92b4c196eb2640e6ce38613ec5c038374f/site/wp/build/';
     try {
         $res  = wp_remote_get($base . 'pages.json', ['timeout' => 30]);
         $list = is_wp_error($res) ? null : json_decode(wp_remote_retrieve_body($res), true);
