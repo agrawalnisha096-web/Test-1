@@ -41,11 +41,9 @@ LOCATIONS = [
   ('ai-consultant-melbourne', 'Melbourne'),
 ]
 
-LOGO = ('<svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" '
+LOGO = ('<svg width="34" height="34" viewBox="8 8 48 48" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" '
         'x1="0" y1="64" x2="64" y2="0"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#19C8E8"/></linearGradient></defs>'
-        '<circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6" stroke-dasharray="140 40"/>'
-        '<path d="M53.6 16.2 51.6 6.6 44.2 15.9Z" fill="url(#lg)"/><path d="M21 43V22l11 11 11-11v21" fill="none" stroke="currentColor" '
-        'stroke-width="5.5" stroke-linejoin="round"/></svg>')
+        '<path d="M8 56V8h12l18 26-6 9-12-17v30Z" fill="currentColor"/><path d="M56 56V8H44L26 34l6 9 12-17v30Z" fill="url(#lg)" opacity=".92"/></svg>')
 
 def ph(text):
     """Wrap [placeholders] so they are visible."""
@@ -130,6 +128,8 @@ def page(slug, title, desc, body, crumbs=None, schema=None, noindex=False, draft
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mosta Group">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}">
 <meta name="theme-color" content="#16264D">
+<link rel="icon" href="{root}assets/img/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon-180.png">
+<meta property="og:image" content="{SITE}/wp-content/themes/mosta/assets/img/mosta-social-share-1200x630.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/site.css">
