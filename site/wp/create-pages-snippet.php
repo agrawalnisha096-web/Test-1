@@ -4,8 +4,10 @@
  * creates or updates each page (found by its full path, so re-runs update instead of duplicating),
  * sets the SEO fields, and sets Home as the front page.
  * Progress and any error (including a fatal one) are saved to the option "mosta_pages_result" as it goes.
+ * Runs only after WordPress has fully loaded (v1 crashed by running too early).
  */
-if (current_user_can('edit_pages')) {
+$mosta_create_pages = function () {
+    if (!current_user_can('edit_pages')) { return; }
     @set_time_limit(300);
     $GLOBALS['mosta_log'] = ['Started ' . gmdate('c')];
     $save = function () { update_option('mosta_pages_result', implode("\n", $GLOBALS['mosta_log']), false); };
@@ -64,4 +66,6 @@ if (current_user_can('edit_pages')) {
         $GLOBALS['mosta_log'][] = 'EXCEPTION ' . $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')';
     }
     $save();
-}
+};
+// Wait until WordPress has fully loaded (post types, rewrite rules) before creating pages.
+if (did_action('wp_loaded')) { $mosta_create_pages(); } else { add_action('wp_loaded', $mosta_create_pages, 99); }
