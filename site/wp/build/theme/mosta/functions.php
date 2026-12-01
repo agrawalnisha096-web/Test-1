@@ -1,6 +1,6 @@
 <?php
 /**
- * Mosta Group theme.
+ * Mosta Group AI theme.
  * Lightweight classic theme: our own header, footer, styles and scripts; pages hold their content in one Custom HTML block.
  * Also: SEO title/description/noindex per page, a lead endpoint that stores every enquiry and emails it,
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
@@ -61,7 +61,7 @@ add_action('wp_head', function () {
     if ($desc) {
         echo '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
     }
-    echo '<meta property="og:type" content="website"><meta property="og:site_name" content="Mosta Group">' . "\n";
+    echo '<meta property="og:type" content="website"><meta property="og:site_name" content="Mosta Group AI">' . "\n";
     echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
     if ($desc) {
         echo '<meta property="og:description" content="' . esc_attr($desc) . '">' . "\n";
@@ -120,14 +120,14 @@ add_action('init', function () {
     }, 10, 2);
 });
 
-/* ---------- Settings: Settings → Mosta Group ---------- */
+/* ---------- Settings: Settings → Mosta Group AI ---------- */
 function mosta_opt($k, $default = '') {
     $o = get_option('mosta_settings', []);
     return isset($o[$k]) && '' !== $o[$k] ? $o[$k] : $default;
 }
 
 add_action('admin_menu', function () {
-    add_options_page('Mosta Group', 'Mosta Group', 'manage_options', 'mosta', 'mosta_settings_page');
+    add_options_page('Mosta Group AI', 'Mosta Group AI', 'manage_options', 'mosta', 'mosta_settings_page');
 });
 
 add_action('admin_init', function () {
@@ -154,7 +154,7 @@ function mosta_settings_page() {
         'address'    => ['Street address', 'Shown in the footer and on the contact page.'],
         'gtm_id'     => ['Google Tag Manager ID', 'e.g. GTM-ABC1234. Leave blank until tracking is ready.'],
     ];
-    echo '<div class="wrap"><h1>Mosta Group settings</h1><form method="post" action="options.php">';
+    echo '<div class="wrap"><h1>Mosta Group AI settings</h1><form method="post" action="options.php">';
     settings_fields('mosta');
     echo '<table class="form-table" role="presentation">';
     foreach ($fields as $k => $f) {
@@ -248,7 +248,7 @@ function mosta_handle_lead(WP_REST_Request $req) {
     $mailed = false;
     if ($to) {
         $headers = $email ? ['Reply-To: ' . $f['name'] . ' <' . $email . '>'] : [];
-        $mailed = wp_mail(array_map('trim', explode(',', $to)), 'New Mosta Group enquiry: ' . $f['name'], $body, $headers);
+        $mailed = wp_mail(array_map('trim', explode(',', $to)), 'New Mosta Group AI enquiry: ' . $f['name'], $body, $headers);
     }
     $hook = mosta_opt('webhook');
     if ($hook) {
