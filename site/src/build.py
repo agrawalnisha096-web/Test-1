@@ -12,9 +12,13 @@ PREVIEW = True            # adds noindex to every page while this is a preview
 PHONE = None              # e.g. '07 3000 0000'; None shows a placeholder
 PHONE_TEL = None          # e.g. '+61730000000'
 EMAIL = None              # e.g. 'hello@mostagroup.com'
-REPLY = '[one business day]'
+REPLY = 'one business day'
 WP = bool(os.environ.get('WP'))   # build WordPress theme parts + page content instead of static pages
 WP_ASSETS = '/wp-content/themes/mosta/'
+# Images added after the theme was installed are served from jsDelivr (pinned commit) until the next theme update.
+IMG_CDN = 'https://cdn.jsdelivr.net/gh/agrawalnisha096-web/Test-1@' + os.environ.get('IMG_COMMIT', 'qubik') + '/site/src/assets/img/'
+NEW_IMGS = ['case-aviation-dashboard.webp']
+CASE_SLUG = 'case-studies/aviation-ground-services'
 MANIFEST = []
 
 # ---------------------------------------------------------------- navigation
@@ -167,6 +171,8 @@ def page(slug, title, desc, body, crumbs=None, schema=None, noindex=False, draft
 
 
 def wp_links(text):
+    for f in NEW_IMGS:
+        text = text.replace('{root}assets/img/' + f, IMG_CDN + f)
     return text.replace('{root}assets/', WP_ASSETS + 'assets/').replace('{root}', '/')
 
 def wp_page(slug, title, desc, body, crumbs, graphs, noindex, flag):
@@ -311,8 +317,8 @@ def testimonials(title='What clients say about the team behind Mosta Group AI'):
 <a class="quote video" href="{YOUTUBE}" rel="noopener" target="_blank"><blockquote>&ldquo;Qubik isn&rsquo;t just an accounting firm, it&rsquo;s really more like a partner in your business. I think their added value is something that doesn&rsquo;t exist in other accounting firms.&rdquo;</blockquote>
 <cite><b>Adiel Ben Karmona</b>Owner and head chef, Pilpel</cite><span class="play"><i><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></i>Watch Adiel&rsquo;s video</span></a>
 <div class="quote"><blockquote>&ldquo;Dom has saved us more money than we&rsquo;ve spent!&rdquo;</blockquote><cite><b>Mike Wikes</b>Man Group</cite></div>
-<div class="quote pending"><p class="eyebrow-line">Case study</p><blockquote>{ph('[Client result headline, e.g. "Month-end cut from 12 days to 4"]')}</blockquote><cite>{ph('[Client, industry, size. From the case study questionnaire.]')}</cite></div>
-</div><p class="quotes-note">{ph('[Confirm Adiel and Mike are happy to be quoted on the Mosta Group AI site.]')}</p></div></section>'''
+<a class="quote" href="{{root}}{CASE_SLUG}/" style="text-decoration:none;border-top:3px solid var(--blue)"><p class="eyebrow-line">Case study &middot; Aviation</p><blockquote>Profit for every site, every fortnight, plus a six-week forecast the CEO couldn&rsquo;t see before.</blockquote><cite><b>National aviation ground services business</b>About 600 staff, Australia-wide</cite><span style="margin-top:auto;font-weight:700;color:var(--blue)">Read the case study &rarr;</span></a>
+</div></div></section>'''
 
 def founder(title='Business advisers first. Then we build the AI.'):
     return f'''<section class="band"><div class="wrap">
@@ -321,9 +327,8 @@ def founder(title='Business advisers first. Then we build the AI.'):
 <p>That&rsquo;s because we&rsquo;ve spent almost two decades inside Australian businesses as their advisers, closing their books, building their reporting and sitting in their planning meetings. Mosta Group AI is that same team, focused on AI and automation.</p></div>
 <div class="stats"><div class="stat"><strong>2007</strong><span>advising Australian businesses since</span></div><div class="stat"><strong>2013</strong><span>Xero partner since</span></div><div class="stat"><strong>10 to 1,000+</strong><span>staff in the businesses we work with</span></div></div></div>
 <div class="founder"><img src="{{root}}assets/img/dominic-guinea.jpg" alt="Dominic Guinea" width="120" height="120" loading="lazy">
-<div><blockquote>&ldquo;{ph('Having spent years helping business owners navigate challenges and unlock opportunities, I believe AI and automation will redefine what growing businesses can achieve: turning information into insight, repetitive work into automation, and people&rsquo;s time into better work.')}&rdquo;</blockquote>
-<cite><b style="color:var(--navy)">Dominic Guinea</b>, Founder, Mosta Group AI &middot; Founder and CEO, Qubik</cite>
-<p class="muted" style="font-size:13px;margin-top:8px">{ph('[Dominic to confirm the wording of his quote.]')}</p></div></div></div></div></section>'''
+<div><blockquote>&ldquo;We&rsquo;re entering an extraordinary new era where AI and automation will fundamentally redefine what businesses can achieve. Having spent years helping business owners navigate challenges and unlock opportunities, I want ambitious, growing businesses to be the ones who benefit.&rdquo;</blockquote>
+<cite><b style="color:var(--navy)">Dominic Guinea</b>, Founder, Mosta Group AI &middot; Founder and CEO, Qubik</cite></div></div></div></div></section>'''
 
 AI_USES = [
  ('Paperwork and documents', 'Invoices, orders and forms typed in by hand.', 'AI reads them, enters the details and checks them. Only exceptions reach a person.'),
@@ -409,7 +414,7 @@ def calculator(soft=True):
 
 INDS = [('healthcare', 'Healthcare'), ('hospitality', 'Hospitality'), ('logistics', 'Logistics'), ('retail', 'Retail'), ('facilities', 'Facilities services'), ('mining', 'Mining and civil'), ('aviation', 'Aviation'), ('earlylearning', 'Early learning')]
 def industries(soft=False):
-    f = ''.join(f'<figure><img src="{{root}}assets/img/sector-{k}.webp" alt="{n} dashboard example, sample data" width="1400" height="875" loading="lazy"><figcaption>{n}</figcaption></figure>' for k, n in INDS)
+    f = ''.join(f'<figure><img src="{{root}}assets/img/{"case-aviation-dashboard" if k == "aviation" else "sector-" + k}.webp" alt="{n} dashboard example, sample data" width="1400" height="875" loading="lazy"><figcaption>{n}</figcaption></figure>' for k, n in INDS)
     return f'''<section class="band{' soft' if soft else ''}"><div class="wrap"><div class="head"><h2>Made for multi-site and growing businesses</h2>
 <p class="lead">The same approach works in any industry with sites, jobs, shifts or contracts. Examples of dashboards we&rsquo;ve built, shown with sample data.</p></div><div class="inds">{f}</div></div></section>'''
 
@@ -872,6 +877,70 @@ def build_privacy():
     body = f'<section class="band"><div class="wrap prose"><h1>Privacy policy</h1><p class="lead" style="margin:16px 0 24px">{ph("[To be written or checked by Mosta International’s adviser, under the Australian Privacy Principles.]")}</p>' + ''.join(f'<h2>{s}</h2><p>{ph("[Text]")}</p>' for s in secs) + '</div></section>'
     return page('privacy', 'Privacy Policy | Mosta Group AI', 'How Mosta Group AI collects and uses personal information.', body, [('Privacy', 'privacy')], noindex=True, draft='Draft structure: text to come from Mosta International’s adviser')
 
+# ---------------------------------------------------------------- case study (client not named, at their request)
+def build_case_study():
+    facts = [('Industry', 'Aviation ground services'), ('Size', 'About 600 staff'), ('Where', 'Airports across Australia'), ('Client since', '2012, with the team behind Mosta Group AI'),
+             ('Worked with', 'CEO, CFO, operations manager and IT'), ('Stage 1', 'Scoping and working prototype, about 3 weeks, fixed fee')]
+    fx = ''.join(f'<div class="stat"><strong style="font-size:17px">{v}</strong><span>{k}</span></div>' for k, v in facts)
+    does = [('Profit by site', 'A full P&amp;L for every site and the group: revenue by customer, actual labour cost from payroll, five equipment cost lines and allocated overheads. Ranked, with one-click drill-down.'),
+            ('Fortnights, not months', 'Reports on the 26-fortnight pay and billing cycle the business actually runs on, or 13 four-week periods, with the trailing 12 months always shown.'),
+            ('Six-week revenue forecast', 'Built bottom-up from locked customer schedules and contracted rates, with the labour each schedule needs, so forecast profit is visible per site before the work happens.'),
+            ('Roster check', 'The roster each schedule requires, compared with the roster actually published, site by site and costed in dollars. Over-rostering burns margin; under-rostering risks service.'),
+            ('Ties back to the books', 'Fortnightly results are re-cut to calendar months and reconciled to NetSuite&rsquo;s closed monthly P&amp;L every month, with every timing difference explained.'),
+            ('Alerts and sign-off', 'Margin breaches, roster variances and stale data feeds are pushed to the CEO, with thresholds he can change. Each fortnight stays in draft until it&rsquo;s signed off.')]
+    dc = ''.join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in does)
+    tl = [('Weeks 1&ndash;3', 'Stage 1: scoping and prototype', 'Working sessions with finance, operations and IT. Prototype refined with the CEO until it showed exactly what would be built. Fixed-price build proposal. Complete.'),
+          ('About 6&ndash;7 weeks', 'Stage 2: build', 'Planned at 10&ndash;11 weeks. Because the hard questions were settled in design, the build is scheduled at roughly half that. Run in parallel with existing reports before go-live.'),
+          ('Next', 'Roll out', 'Senior managers, then site managers who see only their own site. Access is built in from day one, so it&rsquo;s a permissions change, not a rebuild.')]
+    tc = ''.join(f'<div class="step"><span class="tag">{a}</span><h3>{b}</h3><p>{c}</p></div>' for a, b, c in tl)
+    body = f"""<section class="band" style="padding-top:28px"><div class="wrap split" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:18px"><p class="eyebrow-line">Case study &middot; Aviation ground services</p>
+<h1>One view of profit, site by site and fortnight by fortnight</h1>
+<p class="lead">A national aviation ground services business could only see last month&rsquo;s numbers, by calendar month, for the whole company. We designed a dashboard that shows profit for every site, every fortnight, with a six-week forecast and a roster check, built on the systems it already had.</p>
+<p style="font-size:14px;color:var(--muted)">Stage 1 (scoping and prototype) complete &middot; Stage 2 build under way &middot; The client asked not to be named.</p>
+<div class="btn-row"><a class="btn btn-primary" href="#form-case-study-cta">Book a free review</a><a class="btn btn-ghost" href="#what">What we built</a></div></div>
+<figure style="margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(22,38,77,.10)"><img src="{{root}}assets/img/case-aviation-dashboard.webp" alt="Profitability dashboard overview: profit, margin and profit by site, shown with sample data" width="1400" height="875" style="display:block;width:100%;height:auto"><figcaption style="padding:8px 12px;font-size:13px;color:var(--muted);background:#fff">From the prototype, shown with sample data and generic site names.</figcaption></figure>
+</div></section>
+<section class="band soft"><div class="wrap"><div class="stats">{fx}</div></div></section>
+<section class="band"><div class="wrap split" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:16px"><h2>The problem</h2>
+<div class="prose-lead"><p>The business runs ground services at airports across Australia for major airlines. Revenue is captured in an aviation billing system, staff are rostered in one system and paid fortnightly through another, and everything consolidates into NetSuite. Forward schedules lived in a spreadsheet.</p>
+<p>The only regular reporting was historical, out of NetSuite, by calendar month, while billing and payroll run fortnightly. Nothing brought the threads together at the level where the business is won or lost: the individual site, in the individual fortnight. And there was no forward view at all.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:16px"><blockquote style="margin:0;border-left:3px solid var(--blue);padding-left:18px;font-size:19px;font-weight:500;line-height:1.5;color:var(--navy)">&ldquo;Our systems can&rsquo;t be customised and they don&rsquo;t talk to each other, so it takes significant amounts of duplicate processing and manual data. We don&rsquo;t have information in a timely manner, and we incur significant unnecessary cost.&rdquo;<footer class="muted" style="font-size:14px;margin-top:8px">How the leadership team described it</footer></blockquote>
+<h3 style="margin-top:8px">What it was costing, by the business&rsquo;s own estimate</h3>
+<ul class="ticks"><li>A full-time data processing role, about A$80,000 a year</li><li>Three full days every month for two or three senior people to produce revenue figures, about A$50,000 a year</li><li>No reliable forecast of revenue and labour, so cost slippage was found late, worth far more than both of the above</li></ul>
+<p style="color:var(--text)">They had tried to fix it before. The software providers said the systems couldn&rsquo;t do it.</p></div></div></section>
+<section class="band soft"><div class="wrap split" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:16px"><h2>The hard part, and how we solved it</h2>
+<div class="prose-lead"><p>The plan depended on each software provider offering an API. When we checked, one didn&rsquo;t, and couldn&rsquo;t be customised. So we redesigned: that system now produces a set of scheduled reports every day, which are collected and loaded automatically, while the others connect through their APIs.</p>
+<p>The other big decision was to design around business outcomes, not data. We worked through the dashboard with the CEO, CFO and operations before anything was built, so each number answers a question someone actually asks. Most of the usual implementation problems were solved on paper.</p></div></div>
+<div style="display:flex;flex-direction:column;gap:16px"><h3>What we found that nobody had asked for</h3>
+<p style="color:var(--text)">Looking across the systems, we found data the business already had but wasn&rsquo;t using. It now feeds the dashboard, showing revenue trends across periods and against prior years for the first time.</p>
+<h3>How the team reacted</h3>
+<p style="color:var(--text)">Seeing the working prototype, with their own structure and sample numbers, the team &ldquo;absolutely loved&rdquo; it. Because they could challenge a real screen instead of imagining one, the design was agreed quickly.</p></div></div></section>
+<section class="band" id="what"><div class="wrap"><div class="head"><h2>What the dashboard does</h2><p class="lead">Built first for the CEO, with access by role so it can be rolled out without a rebuild.</p></div><div class="cards">{dc}</div></div></section>
+<section class="band soft"><div class="wrap split" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:16px"><h2>Safe by design</h2>
+<ul class="ticks"><li>Read-only connections: nothing in the existing billing, rostering, payroll or NetSuite flows changes</li><li>Data held in a secure cloud platform in an Australian region</li><li>Single sign-on with multi-factor authentication</li><li>Row-level security, so a site manager will only ever see their own site</li><li>People stay in the loop: figures are checked and signed off before each fortnight is published, and checks take very little time</li><li>Every data feed is monitored, so stale data raises an alert instead of quietly showing old numbers</li></ul></div>
+<div style="display:flex;flex-direction:column;gap:16px"><h2>What it&rsquo;s built to change</h2>
+<ul class="ticks"><li>Month-end revenue reporting about three days faster, without senior staff building it by hand</li><li>The full-time data processing role freed for better work</li><li>Profit, labour and rostering problems seen six weeks ahead instead of after month-end</li><li>One version of the numbers, reconciled to the books every month</li></ul>
+<p style="font-size:14px;color:var(--muted)">Targets agreed in design. We&rsquo;ll add the measured results here after go-live.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><h2>How the project runs</h2><p class="lead">A working prototype first, then a fixed price against the agreed design.</p></div><div class="steps">{tc}</div></div></section>
+{testimonials('More from clients of the team behind Mosta Group AI')}
+{cta('case-study', 'Case study', 'Want the same view of your business?')}"""
+    schema = [{'@type': 'Article', 'headline': 'One view of profit, site by site and fortnight by fortnight', 'about': 'Profitability dashboard and automation for a national aviation ground services business',
+               'author': {'@id': f'{SITE}/#org'}, 'publisher': {'@id': f'{SITE}/#org'}, 'datePublished': '2026-12-01', 'url': f'{SITE}/{CASE_SLUG}/'}]
+    return page(CASE_SLUG, 'Aviation Profitability Dashboard Case Study | Mosta Group AI',
+                'How a 600-person aviation ground services business got profit by site and fortnight, a six-week forecast and a roster check, on the systems it already had.',
+                body, [('Case studies', 'case-studies'), ('Aviation ground services', CASE_SLUG)], schema=schema)
+
+def build_case_index():
+    body = f"""<section class="band" style="padding-top:28px"><div class="wrap"><div class="head"><h1>Case studies</h1><p class="lead">Real projects, with the client&rsquo;s permission. Some clients prefer not to be named.</p></div>
+<div class="cards"><a class="card" href="{{root}}{CASE_SLUG}/" style="text-decoration:none"><p class="eyebrow-line">Aviation ground services &middot; about 600 staff</p><h3>One view of profit, site by site and fortnight by fortnight</h3><p>Profit for every site, every fortnight, a six-week forecast and a roster check, on the systems the business already had.</p><span style="font-weight:700;color:var(--blue)">Read the case study &rarr;</span></a></div></div></section>
+{testimonials()}
+{cta('case-studies', 'Case studies')}"""
+    return page('case-studies', 'AI and Automation Case Studies | Mosta Group AI', 'Projects from the team behind Mosta Group AI: dashboards, automation and AI built on the systems clients already use.', body, [('Case studies', 'case-studies')])
+
 def build_404():
     body = '<section class="band"><div class="wrap" style="max-width:760px"><h1>That page has moved</h1><p class="lead" style="margin:16px 0 24px">Try one of these instead.</p><div class="related"><a href="{root}solutions/">Problems we solve</a><a href="{root}services/">Services</a><a href="{root}free-review/">Free 30-minute review</a></div></div></section>'
     out = page('404', 'Page Not Found | Mosta Group AI', 'This page has moved.', body, noindex=True)
@@ -894,7 +963,7 @@ def main():
              build_index('use-cases', 'What We Automate With AI | Mosta Group AI', 'Accounts payable, Xero dashboards, document processing and customer service: the work we automate most.', 'What we automate', 'The jobs we’re asked to take off people’s desks most often.', USECASES, 'What we automate')]
     built += [build_problem(p) for p in PROBLEMS]
     built += [landing(p) for p in SERVICE_PAGES + UC_PAGES + LOC_PAGES]
-    built += [build_about(), build_free_review(), build_thank_you(), build_contact(), build_scorecard(), build_privacy()] + ([] if WP else [build_404()])
+    built += [build_about(), build_free_review(), build_thank_you(), build_contact(), build_scorecard(), build_privacy(), build_case_index(), build_case_study()] + ([] if WP else [build_404()])
     if WP:
         wp_theme_parts()
         MANIFEST.sort(key=lambda m: (m['depth'], m['key']))
