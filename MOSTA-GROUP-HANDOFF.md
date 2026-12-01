@@ -1,4 +1,6 @@
 # Handoff: Qubik ads → Mosta Group (as of 27 Nov 2026)
+> **Update 1 Dec 2026:** the brand name is now **Mosta Group AI** (domain stays mostagroup.com). Logo option E (two-strand M) chosen, wordmark "MostaGroup AI" with "AI" in electric blue: `brand/logo/`. Website, theme, email signature and Dominic's docs updated. Site build status: `site/plan/01-build-order.md`.
+
 
 Read this first, then `google-ads/SESSION-HANDOFF.md` for full technical detail of the Qubik setup. Branch: `qubik`. The repo is **public**: never commit secrets (above all the CRM webhook URL).
 
