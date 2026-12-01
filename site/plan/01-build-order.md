@@ -56,3 +56,11 @@ Every page has title, meta description and one H1 · test lead from every form r
 3. **Form**: handled by the theme (sends to email and, later, the CRM webhook, whose URL is stored in WordPress settings, never in this repo). Email delivery needs mostagroup.com mail set up (no MX records yet) or an SMTP plugin.
 4. **Plugins**: Rank Math (titles, descriptions, sitemap), a tag manager for GTM, cookie consent, Microsoft Clarity. Added in step 3.
 5. Coming soon stays on until the launch checklist passes.
+
+## Status 1 Dec 2026 (evening)
+- Theme "Mosta Group AI" installed and active (installed by Vinay via a one-time Code Snippets snippet; plugin since removed).
+- All 27 pages created from commit 349fec6 (IDs 11, 19–44), Home set as front page, SEO fields set, Sydney/Melbourne/Privacy/Thank-you noindex.
+- Checked by Claude in Chrome: design, mobile menu and bottom bar, child pages, no duplicates (old About copies in Bin), Coming Soon still on for visitors.
+- Sitemap 404 is expected while "Discourage search engines" is ticked.
+- Still to do: Settings → Mosta Group AI values, form test (Leads entry), bin the old "Privacy Policy" draft, then tracking (GTM, GA4, Ads conversions, Clarity, consent) and launch checklist.
+- Lesson: Code Snippets "run once" can execute before WordPress finishes loading; with Object Cache Pro this caused stale lookups and duplicates. Snippets must wait for wp_loaded and flush the cache.
