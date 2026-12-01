@@ -64,3 +64,8 @@ Every page has title, meta description and one H1 · test lead from every form r
 - Sitemap 404 is expected while "Discourage search engines" is ticked.
 - Still to do: Settings → Mosta Group AI values, form test (Leads entry), bin the old "Privacy Policy" draft, then tracking (GTM, GA4, Ads conversions, Clarity, consent) and launch checklist.
 - Lesson: Code Snippets "run once" can execute before WordPress finishes loading; with Object Cache Pro this caused stale lookups and duplicates. Snippets must wait for wp_loaded and flush the cache.
+
+## Update 1 Dec 2026 (later)
+- Case study added: /case-studies/ and /case-studies/aviation-ground-services/ (client not named; results written as targets until Stage 2 goes live). Aviation dashboard image replaced with an anonymised one (served from jsDelivr until the next theme update).
+- Pages updated from commit 8ac72a9 by running site/wp/deploy-pages.js in the browser console (Code Snippets failed with "No route was found"). Result: 27 updated, 2 created.
+- Before launch: Dominic to read the case study; Adiel and Mike to OK their quotes.
