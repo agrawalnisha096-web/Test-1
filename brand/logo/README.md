@@ -1,4 +1,4 @@
-# Mosta Group logo (option E, two-strand M), final files
+# Mosta Group AI logo (option E, two-strand M), final files
 
 Chosen 1 Dec 2026. Wordmark: Montserrat Bold "Mosta" + Regular "Group", converted to outlines (no font needed).
 Colours: navy #16264D; strand gradient electric blue #2F5BFF to cyan #19C8E8.

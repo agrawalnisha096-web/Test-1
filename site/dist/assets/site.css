@@ -332,3 +332,5 @@ a.card .more{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:600;f
 .calc .out a.btn{color:var(--navy)}
 @media (max-width:860px){.phone{max-width:220px}}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.logo .ai{color:var(--blue);font-weight:700}
+.footer .logo .ai{color:#6F95FF}
