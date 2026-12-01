@@ -107,27 +107,17 @@
     c.addEventListener('input', run); run();
   });
 
-  /* Home problem picker */
-  var picker = document.getElementById('picker-data');
-  if (picker) {
-    var items = JSON.parse(picker.textContent), chips = document.querySelectorAll('.chip');
+  /* Home problem picker: all six cards are in the HTML; this only switches which one shows */
+  var chips = document.querySelectorAll('.chip');
+  if (chips.length) {
     var show = function (id) {
-      var d = items.filter(function (x) { return x.id === id; })[0]; if (!d) return;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-id') === id ? 'true' : 'false'); });
-      document.querySelectorAll('[data-k]').forEach(function (el) { var k = el.getAttribute('data-k'); if (d[k] !== undefined) el.textContent = d[k]; });
-      var rows = document.getElementById('pick-rows');
-      rows.innerHTML = '';
-      d.before.forEach(function (b, i) {
-        var row = document.createElement('div'); row.className = 'row';
-        var c1 = document.createElement('div'); c1.className = 'cell'; c1.textContent = b;
-        var c2 = document.createElement('div'); c2.className = 'cell'; c2.textContent = d.after[i];
-        row.appendChild(c1); row.appendChild(c2); rows.appendChild(row);
+      document.querySelectorAll('.pcard').forEach(function (p) {
+        var on = p.id === 'pc-' + id; p.hidden = !on;
+        if (on) document.querySelectorAll('form.lead-form').forEach(function (f) { f.setAttribute('data-problem', p.getAttribute('data-problem')); });
       });
-      var link = document.getElementById('pick-link'); link.href = ROOT + d.url + IDX;
-      document.querySelectorAll('form.lead-form').forEach(function (f) { f.setAttribute('data-problem', d.chip); });
     };
     chips.forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-id')); }); });
-    show(items[0].id);
   }
 
   /* Scorecard */

@@ -402,8 +402,8 @@ def calculator(soft=True):
 <label class="field" for="c-people">People doing manual reporting or admin<input id="c-people" name="people" type="number" min="0" value="3" inputmode="numeric"></label>
 <label class="field" for="c-hours">Hours a week each, on average<input id="c-hours" name="hours" type="number" min="0" value="10" inputmode="numeric"></label>
 <label class="field" for="c-rate">Hourly cost per person (A$, including super and on-costs)<input id="c-rate" name="rate" type="number" min="0" value="55" inputmode="numeric"></label></div>
-<div class="out"><p>A year on manual work</p><strong data-o="cost">A$0</strong><p data-o="hrs"></p>
-<p>Every 10% of that work handed to a system is worth <b data-o="ten" style="color:#fff"></b> a year, and gives your people that time back.</p>
+<div class="out"><p>A year on manual work</p><strong data-o="cost">A$75,900</strong><p data-o="hrs">1,380 hours a year, about 0.8 of a full-time role</p>
+<p>Every 10% of that work handed to a system is worth <b data-o="ten" style="color:#fff">A$7,590</b> a year, and gives your people that time back.</p>
 <a class="btn btn-white" href="#review" style="margin-top:8px;align-self:flex-start">Talk through my numbers</a>
 <p style="font-size:13px">Based on 46 working weeks and a 38-hour week. An estimate to start the conversation, not a quote.</p></div></div></div></section>'''
 
@@ -744,7 +744,10 @@ for _p in LOC_PAGES:
 # ---------------------------------------------------------------- other pages
 def build_home():
     data = [dict(id=p['id'], chip=p['chip'], who=p['who'], big=html.unescape(p['big']), cause=p['cause'], before=p['before'], after=p['after'], first=p['first'], url=p['slug'] + '/') for p in PROBLEMS]
-    chips = ''.join(f'<button type="button" class="chip" data-id="{p["id"]}" aria-pressed="false">{p["chip"]}<span aria-hidden="true">&rarr;</span></button>' for p in PROBLEMS)
+    chips = ''.join(f'<button type="button" class="chip" data-id="{p["id"]}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="pc-{p["id"]}">{p["chip"]}<span aria-hidden="true">&rarr;</span></button>' for i, p in enumerate(PROBLEMS))
+    cards_html = ''.join(f'''<article class="pcard" id="pc-{p['id']}" data-problem="{html.escape(p['chip'])}"{'' if i == 0 else ' hidden'}><p class="who">{p['who']}</p><p class="big">{p['big']}</p><p class="lead">{p['cause']}</p>
+<div class="compare"><div class="row th"><div class="cell">Today</div><div class="cell">With Mosta Group</div></div>{''.join(f'<div class="row"><div class="cell">{a}</div><div class="cell">{b}</div></div>' for a, b in zip(p['before'], p['after']))}</div>
+<div class="next"><p style="flex:1 1 260px"><strong>Your free review:</strong> {p['first']}</p><a class="btn btn-primary" href="{{root}}{p['slug']}/">See how we fix it</a></div></article>''' for i, p in enumerate(PROBLEMS))
     svc = [(t, d, s) for s, t, d in SERVICES]
     svc_long = {'AI consulting': 'Find where AI pays back in your business, where it doesn&rsquo;t, and a plan your board can approve.',
                 'AI implementation': 'Assistants and agents built into real work: documents, enquiries, reports, alerts.',
@@ -755,11 +758,8 @@ def build_home():
     body = f'''<section class="hero band soft" style="padding-top:clamp(36px,5vw,64px)"><div class="wrap">
 <div class="head"><h1>Which of these sounds like your business?</h1><p class="lead">AI and automation consulting from business advisers. Pick the one that sounds most like you, and we&rsquo;ll show you what we&rsquo;d change and how to start without risk.</p></div>
 <div class="picker"><div class="chips">{chips}</div>
-<article class="pcard" aria-live="polite"><p class="who" data-k="who"></p><p class="big" data-k="big"></p><p class="lead" data-k="cause"></p>
-<div class="compare"><div class="row th"><div class="cell">Today</div><div class="cell">With Mosta Group</div></div><div id="pick-rows"></div></div>
-<div class="next"><p style="flex:1 1 260px"><strong>Your free review:</strong> <span data-k="first"></span></p><a id="pick-link" class="btn btn-primary" href="#">See how we fix it</a></div></article></div>
+<div aria-live="polite">{cards_html}</div></div>
 </div></section>
-<script type="application/json" id="picker-data">{json.dumps(data)}</script>
 {strip()}
 {testimonials()}
 {intro('AI and automation, from people who understand how businesses make money', ['Mosta Group helps established Australian businesses, from 10 to over 1,000 staff, take repetitive work off their people and see their numbers clearly. We find where AI and automation will pay back, build it into the systems you already use, and look after it once it&rsquo;s live.', 'We&rsquo;re the team behind Qubik, business advisers since 2007 and a Xero partner since 2013. That background changes the order we work in: business case first, technology second, and a working prototype before you commit to anything.'], ['Owners and CEOs whose growth now runs through manual work', 'CFOs who want numbers early, reconciled and live', 'Operations leaders running several sites'])}
@@ -857,7 +857,7 @@ def build_scorecard():
 <div class="hero-grid"><form id="quiz" class="quiz" onsubmit="return false">{fs}</form>
 <aside class="result" aria-live="polite"><p class="muted" style="font-size:14px">Your score (<span id="answered">0</span> of 10 answered)</p>
 <p class="score"><span id="score">0</span><span style="font-size:24px;color:var(--muted)"> / 20</span></p><div class="meter"><i id="meter"></i></div>
-<h2 id="band" style="font-size:22px"></h2><p id="band-text" class="muted"></p>
+<h2 id="band" style="font-size:22px">Answer the questions to see your result</h2><p id="band-text" class="muted"></p>
 <a class="btn btn-primary" href="#form-scorecard-cta">Talk through my score</a></aside></div></div></section>
 {intro('What the scorecard measures', ['AI pays back fastest in businesses that have three things in place: processes that are written down, data in systems rather than spreadsheets, and someone who owns the change. The ten questions check those foundations, plus how far you&rsquo;ve already got with AI.', 'A low score isn&rsquo;t bad news. It tells you which foundations to fix first, which is usually cheaper and faster than people expect.'], soft=True)}
 {ai_uses()}

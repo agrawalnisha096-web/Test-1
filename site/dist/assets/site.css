@@ -331,3 +331,4 @@ a.card .more{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:600;f
 @media (max-width:860px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .calc .out a.btn{color:var(--navy)}
 @media (max-width:860px){.phone{max-width:220px}}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}

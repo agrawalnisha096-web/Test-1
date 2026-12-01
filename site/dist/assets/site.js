@@ -61,9 +61,24 @@
       var c = contact ? contact.value.trim() : '';
       var lead = { email: /@/.test(c) ? c : '', phone: /@/.test(c) ? '' : c, id: 'mg-' + Date.now() };
       try { sessionStorage.setItem('mg_lead', JSON.stringify(lead)); } catch (e2) {}
-      window.dataLayer.push({ event: 'generate_lead', form_location: form.getAttribute('data-loc') || 'page', problem: data.problem });
-      /* Prototype: no server yet. In WordPress the form plugin posts the data, then redirects here. */
-      location.href = ROOT + 'thank-you/' + IDX;
+      var M = window.MOSTA || null;
+      var done = function () {
+        window.dataLayer.push({ event: 'generate_lead', form_location: form.getAttribute('data-loc') || 'page', problem: data.problem });
+        location.href = M ? M.thankYou : ROOT + 'thank-you/' + IDX;
+      };
+      if (!M || !M.leadUrl) { done(); return; }
+      var payload = {};
+      new FormData(form).forEach(function (v, k) { payload[k] = v; });
+      Object.keys(data).forEach(function (k) { payload[k] = data[k]; });
+      payload.loc = form.getAttribute('data-loc') || '';
+      var btn = form.querySelector('button[type=submit]'); if (btn) { btn.disabled = true; btn.textContent = 'Sending\u2026'; }
+      fetch(M.leadUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), credentials: 'same-origin' })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.message || 'failed'); }); })
+        .then(done)
+        .catch(function () {
+          if (btn) { btn.disabled = false; btn.textContent = 'Try again'; }
+          if (err) { err.textContent = 'Sorry, that didn\u2019t send. Please try again, or call us.'; err.hidden = false; }
+        });
     });
   });
 
@@ -92,27 +107,17 @@
     c.addEventListener('input', run); run();
   });
 
-  /* Home problem picker */
-  var picker = document.getElementById('picker-data');
-  if (picker) {
-    var items = JSON.parse(picker.textContent), chips = document.querySelectorAll('.chip');
+  /* Home problem picker: all six cards are in the HTML; this only switches which one shows */
+  var chips = document.querySelectorAll('.chip');
+  if (chips.length) {
     var show = function (id) {
-      var d = items.filter(function (x) { return x.id === id; })[0]; if (!d) return;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-id') === id ? 'true' : 'false'); });
-      document.querySelectorAll('[data-k]').forEach(function (el) { var k = el.getAttribute('data-k'); if (d[k] !== undefined) el.textContent = d[k]; });
-      var rows = document.getElementById('pick-rows');
-      rows.innerHTML = '';
-      d.before.forEach(function (b, i) {
-        var row = document.createElement('div'); row.className = 'row';
-        var c1 = document.createElement('div'); c1.className = 'cell'; c1.textContent = b;
-        var c2 = document.createElement('div'); c2.className = 'cell'; c2.textContent = d.after[i];
-        row.appendChild(c1); row.appendChild(c2); rows.appendChild(row);
+      document.querySelectorAll('.pcard').forEach(function (p) {
+        var on = p.id === 'pc-' + id; p.hidden = !on;
+        if (on) document.querySelectorAll('form.lead-form').forEach(function (f) { f.setAttribute('data-problem', p.getAttribute('data-problem')); });
       });
-      var link = document.getElementById('pick-link'); link.href = ROOT + d.url + IDX;
-      document.querySelectorAll('form.lead-form').forEach(function (f) { f.setAttribute('data-problem', d.chip); });
     };
     chips.forEach(function (c) { c.addEventListener('click', function () { show(c.getAttribute('data-id')); }); });
-    show(items[0].id);
   }
 
   /* Scorecard */

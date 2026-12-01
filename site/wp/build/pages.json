@@ -56,7 +56,7 @@
   "description": "Ten questions, three minutes. See how ready your business is for AI and automation, and the first step that would pay back.",
   "noindex": false,
   "file": "pages/ai-readiness-scorecard.html",
-  "sha256": "8dfb9b756252e5bc0eecd25771124053ae0697c6aba898ecad971f167e484cf0",
+  "sha256": "37ec541c3ca46f996b10357e995f86f33574409110dc1cee528fb5e8008e05e9",
   "depth": 1
  },
  {
@@ -92,7 +92,7 @@
   "description": "Business advisers who build AI and automation. Find the jobs your team repeats, fix them on the systems you already use, and see your numbers live. Free 30-minute review.",
   "noindex": false,
   "file": "pages/home.html",
-  "sha256": "4c38fdb7f7523bee82712cd0cee3a87ccb740eceb095ad614c4c0fda587496e5",
+  "sha256": "40ef3a6eac2d6c3a773e0e180c6894db2f7945ea89b93de729fa0971c54202f2",
   "depth": 1
  },
  {
@@ -200,7 +200,7 @@
   "description": "Business process automation for Australian businesses of 10 to 1,000+ staff. Built on the systems you already use. Free 30-minute review.",
   "noindex": false,
   "file": "pages/services__process-automation.html",
-  "sha256": "7ddba3a3b92865a2bd6d5610723a70c48879e618d25fae37a059f535059b1295",
+  "sha256": "b12590ed0c783cf1fcc5c4a065a75f24c5dc82edcfac87dcf84f6aadc48bf23d",
   "depth": 2
  },
  {
@@ -236,7 +236,7 @@
   "description": "Revenue\u2019s up, so is headcount, margin isn\u2019t. We automate the admin that grows with every customer. Free 30-minute review.",
   "noindex": false,
   "file": "pages/solutions__grow-without-hiring.html",
-  "sha256": "1ea06110a88ab3041da05ee62bf2f332d03ad0ebfefcefc007472294aee8a789",
+  "sha256": "fb2a153021d41f33aebe16d81f07d40026b482ce52c5e2e62dd4397d6c8323e6",
   "depth": 2
  },
  {
@@ -284,7 +284,7 @@
   "description": "Supplier invoices read, coded, approved and posted to Xero automatically, with a person checking what matters. Free 30-minute review.",
   "noindex": false,
   "file": "pages/use-cases__accounts-payable-automation.html",
-  "sha256": "3b29c847c1a962bb121102a7757241ece1913140e22846a89f9994b02507a01e",
+  "sha256": "11abf0683be8e301c2717ab4c1d863f5a238c2878637bdc7e401d040be393f93",
   "depth": 2
  },
  {
@@ -308,7 +308,7 @@
   "description": "AI that reads invoices, forms, contracts and emails and enters the data for you, with a person checking what matters. Free 30-minute review.",
   "noindex": false,
   "file": "pages/use-cases__ai-document-processing.html",
-  "sha256": "bd037715af2ed487b6797dc59022cecb8bf9be650f13de5f0c57b4d1f4e66e74",
+  "sha256": "1ca2b1062a1fa2f513e153788d67381a385149f4f1dfca6272a8b2eb89c92e46",
   "depth": 2
  },
  {
