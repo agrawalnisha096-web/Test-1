@@ -1,17 +1,18 @@
 <!-- wp:html -->
-<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free review</li></ol></nav><section class="hero"><div class="wrap hero-grid">
+<nav class="crumbs wrap" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Free review</li></ol></nav><section class="hero"><div class="wrap hero-grid fr">
 <div class="hero-copy"><h1>Your free 30-minute review</h1><p class="lead">Not a sales demo. A working session with a business adviser about one process that frustrates you.</p>
 <h2 style="font-size:22px;margin-top:8px">What you get</h2>
-<ul class="symptoms" style="grid-template-columns:minmax(0,1fr)"><li>The three jobs in your business most worth automating first</li><li>A rough estimate of the hours or days each would save</li><li>Whether AI is the right tool, or simple automation is enough</li><li>A fixed price for fixing the first one, if you want it</li></ul>
+<ul class="ticks"><li>The three jobs in your business most worth automating first</li><li>A rough estimate of the hours or days each would save</li><li>Whether AI is the right tool, or simple automation is enough</li><li>A fixed price for fixing the first one, if you want it</li></ul>
 <p class="muted">For businesses with 10 to 1,000+ staff, where growth now runs through manual work.</p></div>
-<form class="form-card lead-form" id="form-free-review" data-loc="free-review" data-problem="" novalidate>
+<form class="form-card lead-form" id="form-free-review" data-loc="free-review" data-problem="" method="post" action="/wp-admin/admin-post.php" novalidate>
 <h2>Book your free review</h2>
-<label class="field" for="job-free-review">The job you&rsquo;d like gone<textarea id="job-free-review" name="job" rows="2" placeholder="e.g. We re-key every supplier invoice into Xero"></textarea></label>
-<div class="fields-2"><label class="field" for="name-free-review">Your name<input id="name-free-review" name="name" autocomplete="name"></label>
-<label class="field" for="contact-free-review">Email or mobile<input id="contact-free-review" name="contact" autocomplete="email" inputmode="email"></label></div>
+<input type="hidden" name="action" value="mosta_lead"><input type="hidden" name="loc" value="free-review"><input type="hidden" name="problem" value="">
+<label class="field" for="job-free-review">The job you&rsquo;d like gone<textarea id="job-free-review" name="job" rows="2" required aria-describedby="err-free-review" placeholder="e.g. We re-key every supplier invoice into Xero"></textarea></label>
+<div class="fields-2"><label class="field" for="name-free-review">Your name<input id="name-free-review" name="name" autocomplete="name" required aria-describedby="err-free-review"></label>
+<label class="field" for="contact-free-review">Email or mobile<input id="contact-free-review" name="contact" type="text" autocomplete="email" required aria-describedby="err-free-review"></label></div>
 <label class="field" for="co-free-review">Company <span class="opt">(optional)</span><input id="co-free-review" name="company" autocomplete="organization"></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<p class="form-error" role="alert" hidden></p>
+<p class="form-error" id="err-free-review" role="alert" hidden></p>
 <button class="btn btn-primary" type="submit">Book my free review</button>
 <p class="note">A business adviser replies within one business day. No sales pitch.</p>
 </form>
@@ -19,7 +20,7 @@
 <section class="strip" aria-label="Why Mosta Group AI"><div class="wrap">
 <div><strong>Since 2007</strong>advising Australian businesses</div>
 <div><strong>Xero partner</strong>since 2013</div>
-<div><strong>Vendor-neutral</strong>we don&rsquo;t sell software</div>
+<div><strong>Vendor&#8209;neutral</strong>we don&rsquo;t sell software</div>
 <div><strong>Prove it first</strong>one process, fixed price</div>
 </div></section>
 <section class="band soft"><div class="wrap"><div class="head"><h2>What happens next</h2></div><div class="steps">
@@ -27,22 +28,47 @@
 <div class="step"><span class="tag">30 minutes</span><h3>We talk it through</h3><p>Video or phone, at a time that suits you.</p></div>
 <div class="step"><span class="tag">After the call</span><h3>You get a one-page summary</h3><p>The three jobs, the likely saving, and the next step.</p></div></div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><h2>What clients say about the team behind Mosta Group AI</h2>
-<p class="lead">Mosta Group AI is run by the team behind Qubik, business advisers to Australian businesses since 2007. These are Qubik clients.</p></div>
+<p class="lead">Clients of Qubik, the same team, advising Australian businesses since 2007.</p></div>
 <div class="quotes">
-<a class="quote video" href="https://www.youtube.com/watch?v=T25_tW_BumY" rel="noopener" target="_blank"><blockquote>&ldquo;Qubik isn&rsquo;t just an accounting firm, it&rsquo;s really more like a partner in your business. I think their added value is something that doesn&rsquo;t exist in other accounting firms.&rdquo;</blockquote>
+<a class="quote video" href="https://www.youtube.com/watch?v=T25_tW_BumY" rel="noopener" target="_blank" aria-label="Watch Adiel Ben Karmona&rsquo;s video testimonial on YouTube (opens in a new tab)"><blockquote>&ldquo;Qubik isn&rsquo;t just an accounting firm, it&rsquo;s really more like a partner in your business. I think their added value is something that doesn&rsquo;t exist in other accounting firms.&rdquo;</blockquote>
 <cite><b>Adiel Ben Karmona</b>Owner and head chef, Pilpel</cite><span class="play"><i><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg></i>Watch Adiel&rsquo;s video</span></a>
 <div class="quote"><blockquote>&ldquo;Dom has saved us more money than we&rsquo;ve spent!&rdquo;</blockquote><cite><b>Mike Wikes</b>Man Group</cite></div>
 <a class="quote" href="/case-studies/aviation-ground-services/" style="text-decoration:none;border-top:3px solid var(--blue)"><p class="eyebrow-line">Case study &middot; Aviation</p><blockquote>Profit for every site, every fortnight, plus a six-week forecast the CEO couldn&rsquo;t see before.</blockquote><cite><b>National aviation ground services business</b>About 600 staff, Australia-wide</cite><span style="margin-top:auto;font-weight:700;color:var(--blue)">Read the case study &rarr;</span></a>
 </div></div></section>
+<section class="band soft" id="pricing"><div class="wrap"><div class="head"><h2>How we work, and how pricing works</h2>
+<p class="lead">We don&rsquo;t sell packages. We agree the design with you first, then price the build against it, so the price you sign is for exactly what you approved.</p></div>
+<div class="model">
+<div class="stage"><span class="tag">Step 1 &middot; Free</span><h3>30-minute review</h3><p>We learn how your business runs and point out the two or three places AI or automation would pay back first.</p><span class="price">Free, no obligation</span></div>
+<div class="stage"><span class="tag">Step 2 &middot; Typically 2 to 3 weeks</span><h3>Scoping and prototype</h3><p>We map your processes and systems and show you a working prototype, so you can see it and shape it before deciding.</p><span class="price">Fixed fee, agreed upfront</span></div>
+<div class="stage"><span class="tag">Step 3</span><h3>Build</h3><p>We build it into your systems to the agreed design, tested on your real work before go-live.</p><span class="price">Fixed price, staged, or monthly</span></div>
+<div class="stage"><span class="tag">Step 4 &middot; Optional</span><h3>Support and grow</h3><p>We keep it running as your business changes, and add the next improvement when you&rsquo;re ready.</p><span class="price">Monthly</span></div></div>
+<div class="split" style="margin-top:28px;align-items:start"><div><h3 style="margin-bottom:12px">What affects the cost</h3><ul class="ticks"><li>How many processes, systems and data sources are involved</li><li>How many sites, entities and dashboards</li><li>How much automation and alerting you want</li></ul></div>
+<div><h3 style="margin-bottom:12px">How we keep it low-risk</h3><ul class="ticks"><li>You see a working prototype before the build</li><li>We start with what pays back fastest</li><li>Your existing systems stay exactly as they are</li><li>You keep the findings from scoping, whatever you decide</li></ul></div></div></div></section>
 <section class="band"><div class="wrap">
 <div class="split" style="align-items:start"><div style="display:flex;flex-direction:column;gap:16px"><h2>Who you&rsquo;ll talk to</h2>
-<div class="prose-lead"><p>Most AI firms start with the technology and look for somewhere to use it. We start with your business: where time and margin leak, which numbers you can&rsquo;t see, and where AI or automation will actually pay back.</p>
-<p>That&rsquo;s because we&rsquo;ve spent almost two decades inside Australian businesses as their advisers, closing their books, building their reporting and sitting in their planning meetings. Mosta Group AI is that same team, focused on AI and automation.</p></div>
+<div class="prose-lead"><p>Most AI firms start with the technology. We start where your time and margin leak, because we&rsquo;ve spent almost two decades inside Australian businesses as their advisers. Mosta Group AI is that same team, focused on AI and automation.</p></div>
 <div class="stats"><div class="stat"><strong>2007</strong><span>advising Australian businesses since</span></div><div class="stat"><strong>2013</strong><span>Xero partner since</span></div><div class="stat"><strong>10 to 1,000+</strong><span>staff in the businesses we work with</span></div></div></div>
 <div class="founder"><img src="/wp-content/themes/mosta/assets/img/dominic-guinea.jpg" alt="Dominic Guinea" width="120" height="120" loading="lazy">
-<div><blockquote>&ldquo;We&rsquo;re entering an extraordinary new era where AI and automation will fundamentally redefine what businesses can achieve. Having spent years helping business owners navigate challenges and unlock opportunities, I want ambitious, growing businesses to be the ones who benefit.&rdquo;</blockquote>
-<cite><b style="color:var(--navy)">Dominic Guinea</b>, Founder, Mosta Group AI &middot; Founder and CEO, Qubik</cite></div></div></div></div></section>
+<div><p class="fname">Dominic Guinea</p><p class="muted" style="font-size:15px">Founder, Mosta Group AI &middot; Founder and CEO, Qubik</p>
+<p style="margin-top:10px;color:var(--text)">Dominic works directly with clients on every review and scoping project. He has led Qubik&rsquo;s automation and dashboard work, including profitability reporting for multi-site businesses.</p></div></div></div></div></section>
 <section class="band"><div class="wrap two-col"><div class="head"><h2>Questions people ask before they call</h2><p class="lead">Straight answers. Anything else, ask us in the review.</p></div>
 <div class="faq"><details><summary>Is it really free?</summary><p>Yes. No obligation and no pressure.</p></details><details><summary>Who will I talk to?</summary><p>A business adviser from the team behind Qubik, not a salesperson.</p></details><details><summary>Do I need to prepare?</summary><p>No. Bring one process that frustrates you.</p></details><details><summary>What if AI isn&rsquo;t the answer?</summary><p>We&rsquo;ll say so. Sometimes a simpler fix is better.</p></details></div></div></section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mostagroup.com/#org", "name": "Mosta Group AI", "url": "https://mostagroup.com/", "parentOrganization": {"@type": "Organization", "name": "Mosta International"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mostagroup.com/"}, {"@type": "ListItem", "position": 2, "name": "Free review", "item": "https://mostagroup.com/free-review/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No obligation and no pressure."}}]}]}</script>
+<section class="band navy" id="review"><div class="wrap cta-grid">
+<div style="display:flex;flex-direction:column;gap:16px"><h2 style="font-size:clamp(28px,3.4vw,44px)">Ready? One line is enough.</h2>
+<p class="lead">One line is enough. We&rsquo;ll come back within one business day with a time for your free review.</p>
+<p class="lead">Prefer to talk? Call [mosta_phone loc="free-review-end-cta"]</p></div>
+<form class="form-card lead-form" id="form-free-review-end-cta" data-loc="free-review-end-cta" data-problem="" method="post" action="/wp-admin/admin-post.php" novalidate>
+<h2>Book your free 30-minute review</h2>
+<input type="hidden" name="action" value="mosta_lead"><input type="hidden" name="loc" value="free-review-end-cta"><input type="hidden" name="problem" value="">
+<label class="field" for="job-free-review-end-cta">The job you&rsquo;d like gone<textarea id="job-free-review-end-cta" name="job" rows="2" required aria-describedby="err-free-review-end-cta" placeholder="e.g. We re-key every supplier invoice into Xero"></textarea></label>
+<div class="fields-2"><label class="field" for="name-free-review-end-cta">Your name<input id="name-free-review-end-cta" name="name" autocomplete="name" required aria-describedby="err-free-review-end-cta"></label>
+<label class="field" for="contact-free-review-end-cta">Email or mobile<input id="contact-free-review-end-cta" name="contact" type="text" autocomplete="email" required aria-describedby="err-free-review-end-cta"></label></div>
+
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<p class="form-error" id="err-free-review-end-cta" role="alert" hidden></p>
+<button class="btn btn-primary" type="submit">Book my free review</button>
+<p class="note">A business adviser replies within one business day. No sales pitch.</p>
+</form>
+</div></section>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mostagroup.com/#org", "name": "Mosta Group AI", "url": "https://mostagroup.com/", "logo": "https://mostagroup.com/wp-content/themes/mosta/assets/img/apple-touch-icon-180.png", "telephone": "+61732058938", "address": {"@type": "PostalAddress", "streetAddress": "10 Eagle Street", "addressLocality": "Brisbane", "addressRegion": "QLD", "postalCode": "4000", "addressCountry": "AU"}, "parentOrganization": {"@type": "Organization", "name": "Mosta International"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mostagroup.com/"}, {"@type": "ListItem", "position": 2, "name": "Free review", "item": "https://mostagroup.com/free-review/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No obligation and no pressure."}}]}]}</script>
 <!-- /wp:html -->

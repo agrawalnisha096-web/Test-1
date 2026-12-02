@@ -5,17 +5,18 @@
 <div class="card"><h3>Call</h3><p>[mosta_phone loc="contact"] &middot; Monday to Friday, 8:30am to 5pm AEST</p></div>
 <div class="card"><h3>Email</h3><p>[mosta_email]</p></div>
 <div class="card"><h3>Visit</h3><p>[mosta_address]</p></div></div></div>
-<form class="form-card lead-form" id="form-contact" data-loc="contact" data-problem="" novalidate>
+<form class="form-card lead-form" id="form-contact" data-loc="contact" data-problem="" method="post" action="/wp-admin/admin-post.php" novalidate>
 <h2>Send us a message</h2>
-<label class="field" for="job-contact">The job you&rsquo;d like gone<textarea id="job-contact" name="job" rows="2" placeholder="e.g. We re-key every supplier invoice into Xero"></textarea></label>
-<div class="fields-2"><label class="field" for="name-contact">Your name<input id="name-contact" name="name" autocomplete="name"></label>
-<label class="field" for="contact-contact">Email or mobile<input id="contact-contact" name="contact" autocomplete="email" inputmode="email"></label></div>
+<input type="hidden" name="action" value="mosta_lead"><input type="hidden" name="loc" value="contact"><input type="hidden" name="problem" value="">
+<label class="field" for="job-contact">The job you&rsquo;d like gone<textarea id="job-contact" name="job" rows="2" required aria-describedby="err-contact" placeholder="e.g. We re-key every supplier invoice into Xero"></textarea></label>
+<div class="fields-2"><label class="field" for="name-contact">Your name<input id="name-contact" name="name" autocomplete="name" required aria-describedby="err-contact"></label>
+<label class="field" for="contact-contact">Email or mobile<input id="contact-contact" name="contact" type="text" autocomplete="email" required aria-describedby="err-contact"></label></div>
 <label class="field" for="co-contact">Company <span class="opt">(optional)</span><input id="co-contact" name="company" autocomplete="organization"></label>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-<p class="form-error" role="alert" hidden></p>
+<p class="form-error" id="err-contact" role="alert" hidden></p>
 <button class="btn btn-primary" type="submit">Send</button>
 <p class="note">A business adviser replies within one business day. No sales pitch.</p>
 </form>
 </div></section>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mostagroup.com/#org", "name": "Mosta Group AI", "url": "https://mostagroup.com/", "parentOrganization": {"@type": "Organization", "name": "Mosta International"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mostagroup.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://mostagroup.com/contact/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mostagroup.com/#org", "name": "Mosta Group AI", "url": "https://mostagroup.com/", "logo": "https://mostagroup.com/wp-content/themes/mosta/assets/img/apple-touch-icon-180.png", "telephone": "+61732058938", "address": {"@type": "PostalAddress", "streetAddress": "10 Eagle Street", "addressLocality": "Brisbane", "addressRegion": "QLD", "postalCode": "4000", "addressCountry": "AU"}, "parentOrganization": {"@type": "Organization", "name": "Mosta International"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mostagroup.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://mostagroup.com/contact/"}]}]}</script>
 <!-- /wp:html -->

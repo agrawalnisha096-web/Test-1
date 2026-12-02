@@ -1,5 +1,6 @@
 /* Mosta Group site script: menu, attribution capture, forms, tracking hooks, home picker, scorecard. */
 (function () {
+  document.documentElement.classList.add('js');
   window.dataLayer = window.dataLayer || [];
   var ROOT = document.documentElement.getAttribute('data-root') || '';
   var IDX = location.protocol === 'file:' ? 'index.html' : '';
@@ -11,8 +12,30 @@
     burger.addEventListener('click', function () {
       var open = header.classList.toggle('open');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
   }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (header && burger && header.classList.contains('open')) {
+      header.classList.remove('open');
+      burger.setAttribute('aria-expanded', 'false');
+      burger.setAttribute('aria-label', 'Open menu');
+      burger.focus();
+    }
+    document.querySelectorAll('.nav li.open').forEach(function (li) {
+      li.classList.remove('open');
+      var b = li.querySelector('button'); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* Pages that shouldn't push the review (thank-you) */
+  if (document.querySelector('[data-no-cta]')) document.body.classList.add('no-cta');
+
+  /* Mobile bar: go to the form on this page instead of leaving it */
+  var mcta = document.querySelector('[data-mbar-cta]');
+  var firstForm = document.querySelector('main form.lead-form');
+  if (mcta && firstForm) { mcta.setAttribute('href', '#' + firstForm.id); mcta.textContent = 'Book free review'; }
   document.querySelectorAll('.nav button.top').forEach(function (b) {
     b.addEventListener('click', function () {
       var li = b.parentElement, open = li.classList.toggle('open');
@@ -42,14 +65,15 @@
       e.preventDefault();
       var err = form.querySelector('.form-error');
       var job = form.querySelector('[name=job]'), name = form.querySelector('[name=name]'), contact = form.querySelector('[name=contact]');
-      var msg = '';
-      if (job && !job.value.trim()) msg = 'Tell us the job, one line is enough.';
-      else if (name && !name.value.trim()) msg = 'Please add your name.';
+      var msg = '', bad = null;
+      [job, name, contact].forEach(function (f) { if (f) f.removeAttribute('aria-invalid'); });
+      if (job && !job.value.trim()) { msg = 'Tell us the job, one line is enough.'; bad = job; }
+      else if (name && !name.value.trim()) { msg = 'Please add your name.'; bad = name; }
       else if (contact) {
         var v = contact.value.trim(), isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), digits = v.replace(/[^\d+]/g, '');
-        if (!isEmail && digits.length < 8) msg = 'Please add an email address or a mobile number.';
+        if (!isEmail && digits.length < 8) { msg = 'Please add an email address or a mobile number.'; bad = contact; }
       }
-      if (msg) { if (err) { err.textContent = msg; err.hidden = false; } return; }
+      if (msg) { if (err) { err.textContent = msg; err.hidden = false; } if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); } return; }
       if (err) err.hidden = true;
       var data = { page: location.pathname, problem: form.getAttribute('data-problem') || '' };
       KEYS.concat(['landing_page']).forEach(function (k) { if (store[k]) data[k] = store[k]; });
@@ -86,10 +110,17 @@
   /* Dashboard tabs */
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var btns = box.querySelectorAll('.tabs button'), panes = box.querySelectorAll('.shot');
+    var pick = function (i, focus) {
+      btns.forEach(function (x, j) { x.setAttribute('aria-selected', i === j ? 'true' : 'false'); x.tabIndex = i === j ? 0 : -1; });
+      panes.forEach(function (p, j) { p.hidden = i !== j; });
+      if (focus) btns[i].focus();
+    };
     btns.forEach(function (b, i) {
-      b.addEventListener('click', function () {
-        btns.forEach(function (x, j) { x.setAttribute('aria-selected', i === j ? 'true' : 'false'); });
-        panes.forEach(function (p, j) { p.hidden = i !== j; });
+      b.addEventListener('click', function () { pick(i); });
+      b.addEventListener('keydown', function (e) {
+        var n = btns.length, k = e.key;
+        var t = k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (t >= 0) { e.preventDefault(); pick(t, true); }
       });
     });
   });

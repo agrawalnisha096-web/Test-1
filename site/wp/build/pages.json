@@ -8,7 +8,7 @@
   "description": "Mosta Group AI was founded by the team behind Qubik, advising Australian businesses since 2007. Meet the people who will work on your business.",
   "noindex": false,
   "file": "pages/about.html",
-  "sha256": "0a75bfd681b8584e6dc9fc947663039ae0387ca50581cafe719175febd9c2599",
+  "sha256": "40fc41ad1940563a74350736b32475f12c8f32dc66ba53a2c88ab9073e3d6743",
   "depth": 1
  },
  {
@@ -20,7 +20,7 @@
   "description": "Brisbane AI and automation consultants, founded by the team behind Qubik. Business advisers since 2007. Meet in person or online. Free 30-minute review.",
   "noindex": false,
   "file": "pages/ai-consultant-brisbane.html",
-  "sha256": "a4bc735debffc17beab83fb2c6eeb701c5c535de4392fdbb0c4a1799a3ca856d",
+  "sha256": "7b524e978ea7f45f3c975ce1a9cc730a6d1a67c45ce7f0c1635afd28afb28086",
   "depth": 1
  },
  {
@@ -32,7 +32,7 @@
   "description": "AI and automation consulting for Melbourne businesses. Find where AI pays back, built on the systems you use. Business advisers since 2007. Free review.",
   "noindex": true,
   "file": "pages/ai-consultant-melbourne.html",
-  "sha256": "44cfd3e7dd1a41dd70cb22075a67e2113e2adf036c7fdf242bf03402e37581b5",
+  "sha256": "0c1e7eb6a63cc3f8678b5853ab567ec37222c87032efa50fa9779ee22c701869",
   "depth": 1
  },
  {
@@ -44,7 +44,7 @@
   "description": "AI and automation consulting for Sydney businesses of 10 to 1,000+ staff. Business advisers since 2007, vendor-neutral. Free 30-minute review.",
   "noindex": true,
   "file": "pages/ai-consultant-sydney.html",
-  "sha256": "11e44b23e37ebb870e1d42ba9161b106d17be7b0f1c9d5f79ffd196ec11fd897",
+  "sha256": "813a3b99f9f4a073f7922e6dafdbbc593e13f22ec5786409b2c8cd203c9766a3",
   "depth": 1
  },
  {
@@ -52,11 +52,11 @@
   "slug": "ai-readiness-scorecard",
   "parent": "",
   "title": "AI readiness scorecard",
-  "seo_title": "AI Readiness Scorecard for Businesses | Free, 3 Minutes",
+  "seo_title": "AI Readiness Scorecard | Free, 3 Minutes | Mosta Group AI",
   "description": "Ten questions, three minutes. See how ready your business is for AI and automation, and the first step that would pay back.",
   "noindex": false,
   "file": "pages/ai-readiness-scorecard.html",
-  "sha256": "84fedb0ae41555564b97eb259f4f0e7ea31c9b06ad1f4f6c8b2da56f7bd0596e",
+  "sha256": "c3b5cbc4e351e86b97ccd1bb38ecf055d8c98d0501918e0dfc62ab6db1b55657",
   "depth": 1
  },
  {
@@ -68,7 +68,7 @@
   "description": "Projects from the team behind Mosta Group AI: dashboards, automation and AI built on the systems clients already use.",
   "noindex": false,
   "file": "pages/case-studies.html",
-  "sha256": "420b39e41be10530e8f7f1835838556be73269fe84d42787f62d70d5c8477c74",
+  "sha256": "b4a90e584fdeac8f54b27ed41781f40d44d4d90dd45c74675e7f9683f7a6d803",
   "depth": 1
  },
  {
@@ -80,7 +80,7 @@
   "description": "Call, email or send us a message. Business advisers who build AI and automation, based in Brisbane.",
   "noindex": false,
   "file": "pages/contact.html",
-  "sha256": "4dbc6a1cf53b704d14903e3e4e75beb9369a5d39fa591493cdd6927d8a47c056",
+  "sha256": "de4d8158ca0a84a72f0667bdd0d8b0d9e63d6a60e498afaf35d379dad2037484",
   "depth": 1
  },
  {
@@ -92,7 +92,7 @@
   "description": "Tell us the job your team repeats. In 30 minutes we\u2019ll name the three processes worth automating first and what each could save.",
   "noindex": false,
   "file": "pages/free-review.html",
-  "sha256": "66f996f6a2e8e289a4b48c592f467f0c39a068f875164a8756732a0c2c30df9b",
+  "sha256": "d82ad5904e0eac0727c2088caf9f619f6475f3bfd687fc76103fee8e93749c2e",
   "depth": 1
  },
  {
@@ -101,10 +101,10 @@
   "parent": "",
   "title": "Home",
   "seo_title": "AI & Automation Consulting Australia | Mosta Group AI",
-  "description": "Business advisers who build AI and automation. Find the jobs your team repeats, fix them on the systems you already use, and see your numbers live. Free 30-minute review.",
+  "description": "Business advisers who build AI and automation on the systems you already use. Less manual work, live numbers. Free 30-minute review.",
   "noindex": false,
   "file": "pages/home.html",
-  "sha256": "95df9e1fd9d21e8d5a192aca2d30ba57ac97700f55681b227b1beb2a7a86e91f",
+  "sha256": "db95fd92a7edada7d319f54a50bd959a728744e856da1663d591f8330e7fe6e6",
   "depth": 1
  },
  {
@@ -116,7 +116,7 @@
   "description": "How Mosta Group AI collects, uses, stores and protects personal information, under the Australian Privacy Principles.",
   "noindex": false,
   "file": "pages/privacy.html",
-  "sha256": "a5256f64d0ae24f65546bbe1941bb3eff5f3990e3e286ecd3b814391d4931ece",
+  "sha256": "0478ac19f19f27761be4e341123b99c05ffb745630a739586c1ac2af81f23dd4",
   "depth": 1
  },
  {
@@ -128,7 +128,7 @@
   "description": "AI consulting, AI implementation and business process automation from business advisers.",
   "noindex": false,
   "file": "pages/services.html",
-  "sha256": "e01a6f6f41cd0bd28d49a67c4decd67b998c86b6eab3afc9b38171d1ca28ccba",
+  "sha256": "136dcd2fc136597d7b6ee205104889ae186fefb8e220c68cb10468b487515852",
   "depth": 1
  },
  {
@@ -140,7 +140,7 @@
   "description": "Start with the problem, not the technology. Six problems we solve for Australian businesses with AI and automation.",
   "noindex": false,
   "file": "pages/solutions.html",
-  "sha256": "c3dfd0f261b92f91859e3dff0d2f3d1b9b2ba488a47c2b1371d20b6075583b09",
+  "sha256": "40a8916d40eea57327b162db2cb2c9f044b01161c240d973e9254c15bb299b1e",
   "depth": 1
  },
  {
@@ -152,7 +152,7 @@
   "description": "Thanks for getting in touch with Mosta Group AI.",
   "noindex": true,
   "file": "pages/thank-you.html",
-  "sha256": "5f78d79aff8858e59d8e76ca913a56e8818e059d7266f19450aa2610714c5558",
+  "sha256": "b959394bd64e61219452c028b2ec9462fb3f593483d48fadf2b55addcdbda5bf",
   "depth": 1
  },
  {
@@ -164,7 +164,7 @@
   "description": "Accounts payable, Xero dashboards, document processing and customer service: the work we automate most.",
   "noindex": false,
   "file": "pages/use-cases.html",
-  "sha256": "bcc33948704f4230c2a2c81812c9c6f6a7eff7df053b930852a435018c9a94d7",
+  "sha256": "117ec86ff532a56cf7dd736bb4c4d3fed6a1084a57ab7dae6af76d331ac0db9a",
   "depth": 1
  },
  {
@@ -176,7 +176,7 @@
   "description": "How a 600-person aviation ground services business got profit by site and fortnight, a six-week forecast and a roster check, on the systems it already had.",
   "noindex": false,
   "file": "pages/case-studies__aviation-ground-services.html",
-  "sha256": "6d69a02b41ab5d60aef7705ca349d55fec5253b925da0f858f6cba90793d4b21",
+  "sha256": "0eff46a7beddf42d463abddf3e2f0e586188fad8105022efdcec38b65b0b37b3",
   "depth": 2
  },
  {
@@ -188,7 +188,7 @@
   "description": "AI consultants who start with your business case. Find where AI pays back, where it doesn\u2019t, and the first safe step. Free 30-minute review.",
   "noindex": false,
   "file": "pages/services__ai-consulting.html",
-  "sha256": "0d0fb44c4ac5dd1e270099162fa88cd3be2f3aeb28817d551e40aba36211b678",
+  "sha256": "abc873eb445e9073d3aa5ee53059317ff04e268a2044dff65547651f290d0d4d",
   "depth": 2
  },
  {
@@ -200,7 +200,7 @@
   "description": "AI assistants and agents built into your real workflows, on the systems you already use. See one working before you commit. Free 30-minute review.",
   "noindex": false,
   "file": "pages/services__ai-implementation.html",
-  "sha256": "3d32e6eeac1572cdd2dafd23f26e3069785f862b05bec7d76dc6f8883eac283e",
+  "sha256": "e536082117ef092ef8999ab89c6d2d42be895c23adec3a4e94104a1475574911",
   "depth": 2
  },
  {
@@ -212,7 +212,7 @@
   "description": "Live dashboards built on your own data: profit by site, margin, labour and forecasts, reconciled to your books. Built by accountants. Free 30-minute review.",
   "noindex": false,
   "file": "pages/services__dashboards-reporting.html",
-  "sha256": "415bcd28e8e1e90523727a3677ff07e2df7ca151d96ba8648fb09ef68949f49e",
+  "sha256": "e4456e15166640cd158e9642283cb2988fff0fbc61b8b536b3c920d778a504a6",
   "depth": 2
  },
  {
@@ -224,7 +224,7 @@
   "description": "Business process automation for Australian businesses of 10 to 1,000+ staff. Built on the systems you already use. Free 30-minute review.",
   "noindex": false,
   "file": "pages/services__process-automation.html",
-  "sha256": "af3df4ad3fef92dd75fbbf46eecd17200fb8a23b92eb0a993e41415943e3182f",
+  "sha256": "4b91a6b8d6c55dc52aa870b22fed3d077c5fe611ae67e3f0669b5d3c6a6951bc",
   "depth": 2
  },
  {
@@ -236,7 +236,7 @@
   "description": "Your team uses ChatGPT. Your P&L hasn\u2019t noticed. We build AI into real work, with a payback you can show the board. Free 30-minute review.",
   "noindex": false,
   "file": "pages/solutions__ai-that-pays-back.html",
-  "sha256": "c2f322e6012249f783bf115d8c8e6a6d1a31aae4743fcc23eb52a583b71266ef",
+  "sha256": "49aef42d83eb603fbad9b8f1a8272a846012540696ef56ca98c1a0bd750883a1",
   "depth": 2
  },
  {
@@ -248,7 +248,7 @@
   "description": "Close the month in days, not weeks. Automate invoice coding, bank matching and reporting on Xero and the systems you use. Free 30-minute review.",
   "noindex": false,
   "file": "pages/solutions__faster-month-end.html",
-  "sha256": "d6e9b6b180d77ada8f70e7c21e68f1ef68d2bb552a352e900c7adbedee43c0a7",
+  "sha256": "b9bd8425eb84bc4c9c4feec0f1b328f1179e29e6ed85bef95f61fe7a212fcd70",
   "depth": 2
  },
  {
@@ -260,7 +260,7 @@
   "description": "Revenue\u2019s up, so is headcount, margin isn\u2019t. We automate the admin that grows with every customer. Free 30-minute review.",
   "noindex": false,
   "file": "pages/solutions__grow-without-hiring.html",
-  "sha256": "23cab46b65032d86dd361abade28af86df013227bd1c93f27195ea1ee6bc7954",
+  "sha256": "0d919ce3aec0529b70fe770f8791be5bbaaa3a86b729ce3a9cf6b42a746096b9",
   "depth": 2
  },
  {
@@ -272,7 +272,7 @@
   "description": "See every site, every day. One way of working and one live view across all your locations. Free 30-minute review.",
   "noindex": false,
   "file": "pages/solutions__multi-site-visibility.html",
-  "sha256": "bbb74fcbc0308bc0f4988bc6619845b9059373dd0c96a332bae9e2999f83e53f",
+  "sha256": "4dafc977a9e56e85973608d55cc47ff4c148e6c66d51f1d7b5570a4f8c815a10",
   "depth": 2
  },
  {
@@ -284,7 +284,7 @@
   "description": "If one person left tomorrow, would billing, payroll or reporting stop? We document, automate and check the processes that live in spreadsheets.",
   "noindex": false,
   "file": "pages/solutions__spreadsheet-risk.html",
-  "sha256": "9d35bf4cf63562da644fb51927858ae8a39d2f7de00a47358b7dadaf036847e5",
+  "sha256": "5c1a836c40b9e12e74badebba85be6fe9371e9d61b860de76ac8c03ee91b5853",
   "depth": 2
  },
  {
@@ -296,7 +296,7 @@
   "description": "Not sure where AI fits in your business? We find where it pays back and the first safe step. Vendor-neutral. Free 30-minute review.",
   "noindex": false,
   "file": "pages/solutions__where-to-start-with-ai.html",
-  "sha256": "54f267fad949a29a8d917df3fc53e64a2ef4be516b7e7ef63ba7d2f6a4617f79",
+  "sha256": "6c9b244f298adf96203b3f3f2019ecae756f26f0507f63a810786f7db3e093d1",
   "depth": 2
  },
  {
@@ -308,7 +308,7 @@
   "description": "Supplier invoices read, coded, approved and posted to Xero automatically, with a person checking what matters. Free 30-minute review.",
   "noindex": false,
   "file": "pages/use-cases__accounts-payable-automation.html",
-  "sha256": "a38456d3c09d8c084806e6fd5dc786fef7bf238b71ccf5f5f50f9e132ffc5168",
+  "sha256": "b9998c7445847c4f2f8820b9dee055f811f4b34a98983b67f9c2455997acba0b",
   "depth": 2
  },
  {
@@ -320,7 +320,7 @@
   "description": "An AI assistant that answers customers from your own policies, prices and past answers, and hands over to your team when it should.",
   "noindex": false,
   "file": "pages/use-cases__ai-customer-service.html",
-  "sha256": "86d52bfcdc03626b93769ff9c46f243a0cadd2a9737587d9fcfbf3a55c3cf999",
+  "sha256": "2f41dcf356c3a41a7db799b32838bd1fc51850b8ed749de782b25d8e71799873",
   "depth": 2
  },
  {
@@ -332,7 +332,7 @@
   "description": "AI that reads invoices, forms, contracts and emails and enters the data for you, with a person checking what matters. Free 30-minute review.",
   "noindex": false,
   "file": "pages/use-cases__ai-document-processing.html",
-  "sha256": "2f86e94fafc26c51b9f09e41a629a572339a753b78499d6eead5b68683f0d57f",
+  "sha256": "fc02117903527f7c47b917441c75db43236f30017f6622a5376d0e52030550a9",
   "depth": 2
  },
  {
@@ -344,7 +344,7 @@
   "description": "Connect Xero to the rest of your business and get live dashboards from your own data. From a Xero partner since 2013. Free 30-minute review.",
   "noindex": false,
   "file": "pages/use-cases__xero-automation.html",
-  "sha256": "5ac838e53a04b9bda3b5d443f3dd01321709aa05c04966daf6872c0da6ac26f6",
+  "sha256": "43dc1a05f9c2338a19a585aefceeccab3d5643edafec07f795ee3b464c4e0ec4",
   "depth": 2
  }
 ]

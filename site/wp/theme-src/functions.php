@@ -6,7 +6,7 @@
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
  */
 defined('ABSPATH') || exit;
-define('MOSTA_VER', '1.0.1');
+define('MOSTA_VER', '1.0.2');
 
 /* ---------- Theme setup ---------- */
 add_action('after_setup_theme', function () {
@@ -25,7 +25,7 @@ add_action('wp_enqueue_scripts', function () {
         'thankYou' => esc_url_raw(home_url('/thank-you/')),
     ]) . ';', 'before');
     // We don't use block styles on the front end.
-    foreach (['wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles'] as $h) {
+    foreach (['wp-block-library', 'wp-block-library-theme', 'global-styles', 'classic-theme-styles', 'wp-components'] as $h) {
         wp_dequeue_style($h);
     }
 }, 20);
@@ -95,7 +95,7 @@ add_filter('pre_get_document_title', function ($t) {
 add_filter('wp_robots', function ($robots) {
     if (is_singular() && get_post_meta(get_queried_object_id(), 'mosta_noindex', true)) {
         $robots['noindex'] = true;
-        $robots['nofollow'] = true;
+        $robots['follow'] = true;
     }
     if (is_page('thank-you')) {
         $robots['noindex'] = true;
@@ -205,7 +205,21 @@ add_action('rest_api_init', function () {
 });
 
 function mosta_handle_lead(WP_REST_Request $req) {
-    $p = $req->get_json_params();
+    return mosta_process_lead($req->get_json_params());
+}
+
+/* Same handler for the plain HTML form post (visitors without JavaScript): store, then go to the thank-you page. */
+function mosta_lead_post() {
+    $res = mosta_process_lead(wp_unslash($_POST));
+    $ok  = $res instanceof WP_REST_Response && !empty($res->get_data()['ok']);
+    $back = wp_get_referer() ?: home_url('/free-review/');
+    wp_safe_redirect($ok ? home_url('/thank-you/') : add_query_arg('form', 'error', $back) . '#review', 303);
+    exit;
+}
+add_action('admin_post_nopriv_mosta_lead', 'mosta_lead_post');
+add_action('admin_post_mosta_lead', 'mosta_lead_post');
+
+function mosta_process_lead($p) {
     if (!is_array($p)) {
         return new WP_REST_Response(['ok' => false, 'message' => 'Bad request'], 400);
     }
@@ -266,3 +280,28 @@ add_filter('manage_mosta_lead_posts_columns', function ($c) { $c['mailed'] = 'Em
 add_action('manage_mosta_lead_posts_custom_column', function ($c, $id) {
     if ('mailed' === $c) { echo esc_html(get_post_meta($id, 'mosta_mailed', true) ?: '—'); }
 }, 10, 2);
+
+/* ---------- Hygiene (Dec 2026 review) ---------- */
+// Empty author, category, tag and date archives: send to the home page (they also exposed login names).
+add_action('template_redirect', function () {
+    if (is_author() || is_category() || is_tag() || is_date()) {
+        wp_safe_redirect(home_url('/'), 301);
+        exit;
+    }
+});
+// Don't list users to the public through the REST API.
+add_filter('rest_endpoints', function ($e) {
+    if (!is_user_logged_in()) {
+        unset($e['/wp/v2/users'], $e['/wp/v2/users/(?P<id>[\d]+)']);
+    }
+    return $e;
+});
+add_action('send_headers', function () {
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+});
+remove_action('wp_head', 'rsd_link');
+remove_action('wp_head', 'wp_shortlink_wp_head');
+remove_action('wp_head', 'rest_output_link_wp_head');
+remove_action('wp_head', 'wp_oembed_add_discovery_links');
+remove_action('template_redirect', 'rest_output_link_header', 11);
