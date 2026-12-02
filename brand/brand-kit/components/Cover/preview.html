@@ -1,0 +1,51 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mosta Group AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; }
+  .art svg { display:block; width:480px; height:288px; }
+  .navy { fill:var(--brand-navy); }
+  .deep { fill:var(--brand-navy-900); }
+  .blue { fill:var(--brand-blue); }
+  .cyan { fill:var(--brand-cyan); }
+  .soft { fill:var(--surface-soft); }
+  .words { position:absolute; left:var(--space-8); bottom:var(--space-8); max-width:440px; }
+  .name { margin:0; font-size:64px; line-height:.95; font-weight:700; letter-spacing:-.02em; color:var(--ink); }
+  .tag { margin:var(--space-3) 0 0 2px; font-size:14px; line-height:20px; font-weight:500; color:var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      brand-navy slab 160 wide bleeding top and bottom (the brand, largest) · brand-blue strand 96 wide · brand-cyan strand tip 32 wide · brand-navy-900 band bleeding right · surface-soft relief block
+  arrangement the logo's own geometry: two upright slabs joined by two opposing diagonal strands, like the two-strand M, read left to right and bleeding off three edges
+  pattern     diagonal strands from "two strands meeting in the middle" (README, Logo): four parallel strands at a space-8 pitch cut across the navy-900 band in blue and cyan
+  scales      widths in space-8 multiples (32, 96, 160); gutters space-4; square corners because the mark itself is square-cut
+-->
+<rect class="soft" x="0" y="176" width="96" height="112"/>
+<rect class="navy" x="112" y="-16" width="160" height="320"/>
+<polygon class="blue" points="272,288 272,128 368,0 400,0 400,40 304,168 304,288"/>
+<rect class="deep" x="400" y="-16" width="96" height="320"/>
+<polygon class="cyan" points="400,0 432,0 336,128 304,128"/>
+<polygon class="blue" points="400,96 432,96 480,32 480,74 432,138 400,138"/>
+<polygon class="cyan" points="400,170 432,170 480,106 480,148 432,212 400,212"/>
+<polygon class="blue" points="400,244 432,244 480,180 480,222 432,286 400,286"/>
+<polygon class="deep" points="112,288 112,248 176,160 208,160 136,288"/>
+</svg>
+</div>
+<div class="words">
+<p class="name">Mosta Group<br>AI</p>
+<p class="tag">AI and automation, built on business expertise.</p>
+</div>
+</div>
+</body>
+</html>

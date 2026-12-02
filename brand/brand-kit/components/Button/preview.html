@@ -1,0 +1,22 @@
+<!-- @dsCard group="Website" height=220 subtitle="Primary, secondary, on navy" -->
+<div class="bt">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.bt{font-family:var(--font-sans);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0}
+.bt .row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;padding:var(--space-6)}
+.bt .on{background:var(--surface-navy)}
+.bt .b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:var(--radius-md);font:600 16px/1.2 var(--font-sans);border:1.5px solid transparent;text-decoration:none;cursor:pointer;white-space:nowrap}
+.bt .p{background:var(--brand-blue);color:var(--on-blue)}
+.bt .p:hover,.bt .p.hv{background:var(--brand-blue-700)}
+.bt .g{background:transparent;color:var(--ink);border-color:var(--ink)}
+.bt .g:hover{background:var(--ink);color:var(--surface)}
+.bt .w{background:#FFFFFF;color:var(--brand-navy)}
+.bt .wg{background:transparent;color:var(--on-navy);border-color:var(--on-navy)}
+.bt .b:focus-visible,.bt .fc{outline:3px solid var(--focus-ring);outline-offset:2px}
+.bt .on .fc{outline-color:var(--brand-cyan)}
+.bt small{display:block;width:100%;font-size:13px;color:var(--text-muted)}
+.bt .on small{color:var(--on-navy-muted)}
+</style>
+<div class="row"><a class="b p" href="#">Book my free review</a><a class="b g" href="#">How it works</a><a class="b p fc" href="#">Focused</a><small>On surface: one primary per view, hover brand-blue-700, focus ring 3px.</small></div>
+<div class="row on"><a class="b w" href="#">Book my free review</a><a class="b wg" href="#">Call 07 3205 8938</a><a class="b w fc" href="#">Focused</a><small>On surface-navy: white primary, outline secondary, cyan focus ring.</small></div>
+</div>
