@@ -6,7 +6,7 @@
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
  */
 defined('ABSPATH') || exit;
-define('MOSTA_VER', '1.0.2');
+define('MOSTA_VER', '1.0.3');
 
 /* ---------- Theme setup ---------- */
 add_action('after_setup_theme', function () {
@@ -69,18 +69,25 @@ add_action('wp_head', function () {
     echo '<meta property="og:url" content="' . esc_url($url) . '">' . "\n";
     echo '<meta property="og:image" content="' . esc_url($u . '/assets/img/mosta-social-share-1200x630.png') . '">' . "\n";
     echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
-    $gtm = mosta_opt('gtm_id');
-    if ($gtm && preg_match('/^GTM-[A-Z0-9]+$/', $gtm)) {
-        echo "<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','" . esc_js($gtm) . "');</script>\n";
+    // Google Ads tag (gtag.js) with Consent Mode: on by default, off if the visitor declined in the cookie banner.
+    $ads = mosta_opt('ads_id');
+    if ($ads && preg_match('/^AW-[0-9]+$/', $ads) && !is_user_logged_in()) {
+        $cfg = ['id' => $ads, 'lead' => mosta_opt('ads_lead_label'), 'call' => mosta_opt('ads_call_label')];
+        echo "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+           . "var mgc=null;try{mgc=localStorage.getItem('mg_consent');}catch(e){}var mgs=mgc==='denied'?'denied':'granted';"
+           . "gtag('consent','default',{ad_storage:mgs,ad_user_data:mgs,ad_personalization:mgs,analytics_storage:mgs});"
+           . "gtag('js',new Date());gtag('config'," . wp_json_encode($ads) . ",{allow_enhanced_conversions:true});"
+           . "window.MOSTA_ADS=" . wp_json_encode($cfg) . ";</script>\n";
+        echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr($ads) . '"></script>' . "\n";
     }
 }, 1);
 
-add_action('wp_body_open', function () {
-    $gtm = mosta_opt('gtm_id');
-    if ($gtm && preg_match('/^GTM-[A-Z0-9]+$/', $gtm)) {
-        echo '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=' . esc_attr($gtm) . '" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>';
+/* Browsers re-check pages after 10 minutes (the host's default was 31 days). */
+add_action('send_headers', function () {
+    if (!is_admin() && !is_user_logged_in()) {
+        header('Cache-Control: public, max-age=600');
     }
-});
+}, 20);
 
 add_filter('pre_get_document_title', function ($t) {
     if (is_singular()) {
@@ -139,7 +146,9 @@ add_action('admin_init', function () {
         $out['phone_tel']  = preg_replace('/[^0-9+]/', '', $in['phone_tel'] ?? '');
         $out['email']      = sanitize_email($in['email'] ?? '');
         $out['address']    = sanitize_text_field($in['address'] ?? '');
-        $out['gtm_id']     = strtoupper(sanitize_text_field($in['gtm_id'] ?? ''));
+        $out['ads_id']         = strtoupper(preg_replace('/[^A-Za-z0-9-]/', '', $in['ads_id'] ?? ''));
+        $out['ads_lead_label'] = preg_replace('/[^A-Za-z0-9_-]/', '', $in['ads_lead_label'] ?? '');
+        $out['ads_call_label'] = preg_replace('/[^A-Za-z0-9_-]/', '', $in['ads_call_label'] ?? '');
         return $out;
     }]);
 });
@@ -152,7 +161,9 @@ function mosta_settings_page() {
         'phone_tel'  => ['Phone (for dialling)', 'e.g. +61730000000'],
         'email'      => ['Public email', 'Shown in the footer and on the contact page.'],
         'address'    => ['Street address', 'Shown in the footer and on the contact page.'],
-        'gtm_id'     => ['Google Tag Manager ID', 'e.g. GTM-ABC1234. Leave blank until tracking is ready.'],
+        'ads_id'         => ['Google Ads tag ID', 'e.g. AW-123456789. From Google Ads → Goals → Conversions. Blank = no tracking.'],
+        'ads_lead_label' => ['Lead conversion label', 'The part after the slash in send_to for the "Mosta lead form" conversion, e.g. AbC-D_efG123.'],
+        'ads_call_label' => ['Phone click conversion label', 'The label for the "Mosta phone click" conversion.'],
     ];
     echo '<div class="wrap"><h1>Mosta Group AI settings</h1><form method="post" action="options.php">';
     settings_fields('mosta');

@@ -368,3 +368,8 @@ a.card .more{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:600;f
 html:not(.js) .burger{display:none}
 @media (max-width:1100px){html:not(.js) .nav{display:flex;position:static;border:0;padding:0 0 12px}html:not(.js) .header .wrap{flex-wrap:wrap}}
 .field [aria-invalid=true]{border-color:#B42318}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:520px;background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:14px 16px;box-shadow:0 12px 30px rgba(22,38,77,.18);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;font-size:15px}
+.cookie p{flex:1 1 220px;color:var(--text)}
+.cookie-btns{display:flex;gap:8px}
+.cookie .btn{min-height:44px;padding:8px 16px}
+@media (max-width:1100px){.cookie{bottom:84px}}

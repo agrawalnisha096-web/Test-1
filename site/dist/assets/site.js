@@ -53,11 +53,49 @@
   if (store.ts && Date.now() - store.ts > 90 * 864e5) store = { landing_page: location.pathname, ts: Date.now() };
   try { localStorage.setItem('mg_attr', JSON.stringify(store)); } catch (e) {}
 
+  /* Google Ads conversions (tag and labels come from Settings → Mosta Group AI) */
+  var ADS = window.MOSTA_ADS || null;
+  var conv = function (label, extra) {
+    if (!ADS || !label || typeof window.gtag !== 'function') return;
+    var p = { send_to: ADS.id + '/' + label }; for (var k in (extra || {})) p[k] = extra[k];
+    window.gtag('event', 'conversion', p);
+  };
+
   /* Phone clicks */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="tel:"]');
-    if (a) window.dataLayer.push({ event: 'phone_click', link_location: a.getAttribute('data-loc') || 'page' });
+    if (a) { window.dataLayer.push({ event: 'phone_click', link_location: a.getAttribute('data-loc') || 'page' }); conv(ADS && ADS.call); }
   });
+
+  /* Lead conversion: fires once, on the thank-you page, only after a real form submit (with enhanced conversions) */
+  if (document.querySelector('[data-no-cta]')) {
+    var lead = null;
+    try { lead = JSON.parse(sessionStorage.getItem('mg_lead') || 'null'); sessionStorage.removeItem('mg_lead'); } catch (e) {}
+    if (lead) {
+      var ph = (lead.phone || '').replace(/[^\d+]/g, '');
+      if (/^0\d{8,9}$/.test(ph)) ph = '+61' + ph.slice(1);
+      var ud = {}; if (lead.email) ud.email = lead.email.toLowerCase(); if (/^\+\d{8,15}$/.test(ph)) ud.phone_number = ph;
+      if (typeof window.gtag === 'function' && (ud.email || ud.phone_number)) window.gtag('set', 'user_data', ud);
+      conv(ADS && ADS.lead, { transaction_id: lead.id });
+    }
+  }
+
+  /* Cookie notice (opt-out): only when the Ads tag is on */
+  var choice = null;
+  try { choice = localStorage.getItem('mg_consent'); } catch (e) {}
+  if (ADS && !choice) {
+    var bar = document.createElement('div');
+    bar.className = 'cookie'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Cookie notice');
+    bar.innerHTML = '<p>We use cookies to measure our advertising. <a href="/privacy/">Privacy policy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
+    document.body.appendChild(bar);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-c]'); if (!b) return;
+      var v = b.getAttribute('data-c');
+      try { localStorage.setItem('mg_consent', v); } catch (e2) {}
+      if (v === 'denied' && typeof window.gtag === 'function') window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      bar.remove();
+    });
+  }
 
   /* Forms */
   document.querySelectorAll('form.lead-form').forEach(function (form) {
