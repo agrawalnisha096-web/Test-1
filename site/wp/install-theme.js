@@ -29,7 +29,7 @@
   const replace = out.querySelector('a[href*="overwrite=update-theme"]');
   if (!activate && replace) {
     // Theme already installed: WordPress offers "Replace active with uploaded". Follow it.
-    const r2 = await fetch(replace.href, { credentials: 'same-origin' });
+    const r2 = await fetch(new URL(replace.getAttribute('href'), location.origin + '/wp-admin/').href, { credentials: 'same-origin' });
     const o2 = new DOMParser().parseFromString(await r2.text(), 'text/html');
     activate = o2.querySelector('a.activatelink, a[href*="action=activate"][href*="stylesheet=mosta"]');
   }
@@ -37,7 +37,7 @@
   // 3. Activate.
   let activated = false;
   if (activate) {
-    await fetch(activate.href, { credentials: 'same-origin' });
+    await fetch(new URL(activate.getAttribute('href'), location.origin + '/wp-admin/').href, { credentials: 'same-origin' });
   }
   const themes = await (await fetch('/wp-admin/themes.php', { credentials: 'same-origin' })).text();
   const active = new DOMParser().parseFromString(themes, 'text/html').querySelector('.theme.active .theme-name');
