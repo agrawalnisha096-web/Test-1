@@ -9,7 +9,7 @@
 <div><h3>Locations</h3><ul><li><a href="/ai-consultant-brisbane/">AI consultant Brisbane</a></li><li><a href="/ai-consultant-sydney/">AI consultant Sydney</a></li><li><a href="/ai-consultant-melbourne/">AI consultant Melbourne</a></li></ul></div>
 <div><h3>Get started</h3><ul><li><a href="/free-review/">Free 30-minute review</a></li><li><a href="/ai-readiness-scorecard/">AI readiness scorecard</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
-<div class="legal"><span>&copy; 2026 Mosta Group AI, a Mosta International company. ABN [ABN].</span><span>Brisbane, Australia &middot; Working Australia-wide</span></div>
+<div class="legal"><span>&copy; 2026 Mosta Group AI, a Mosta International company.</span><span>Brisbane, Australia &middot; Working Australia-wide</span></div>
 </div></footer>
 <div class="mbar"><?php echo do_shortcode('[mosta_call_button]'); ?><a class="btn btn-primary" href="/free-review/">Free review</a></div>
 <?php wp_footer(); ?>

@@ -9,9 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, '..', 'dist')
 SITE = 'https://mostagroup.com'
 PREVIEW = True            # adds noindex to every page while this is a preview
-PHONE = None              # e.g. '07 3000 0000'; None shows a placeholder
-PHONE_TEL = None          # e.g. '+61730000000'
-EMAIL = None              # e.g. 'hello@mostagroup.com'
+PHONE = '07 3205 8938'
+PHONE_TEL = '+61732058938'
+EMAIL = 'dom@mostagroup.com'
 REPLY = 'one business day'
 WP = bool(os.environ.get('WP'))   # build WordPress theme parts + page content instead of static pages
 WP_ASSETS = '/wp-content/themes/mosta/'
@@ -89,7 +89,7 @@ def header(root):
 
 def footer(root):
     col = lambda items: ''.join(f'<li><a href="{root}{s}/">{t}</a></li>' for s, t, *_ in items)
-    contact = f'Call {phone_link(root, "footer")}<br>{EMAIL or "[Email]"}<br>[Street address], Brisbane QLD'
+    contact = f'Call {phone_link(root, "footer")}<br>{EMAIL or "[Email]"}<br>10 Eagle Street, Brisbane QLD 4000'
     if WP:
         contact = f'Call {phone_link(root, "footer")}<br>[mosta_email]<br>[mosta_address]'
     mcall = f'<a class="btn btn-ghost" href="tel:{PHONE_TEL}" data-loc="mobile-bar">Call</a>' if PHONE else f'<a class="btn btn-ghost" href="{root}contact/">Call</a>'
@@ -105,7 +105,7 @@ def footer(root):
 <div><h3>Locations</h3><ul>{''.join(f'<li><a href="{root}{s}/">AI consultant {c}</a></li>' for s, c in LOCATIONS)}</ul></div>
 <div><h3>Get started</h3><ul><li><a href="{root}free-review/">Free 30-minute review</a></li><li><a href="{root}ai-readiness-scorecard/">AI readiness scorecard</a></li><li><a href="{root}about/">About</a></li><li><a href="{root}contact/">Contact</a></li><li><a href="{root}privacy/">Privacy</a></li></ul></div>
 </div>
-<div class="legal"><span>&copy; 2026 Mosta Group AI, a Mosta International company. ABN [ABN].</span><span>Brisbane, Australia &middot; Working Australia-wide</span></div>
+<div class="legal"><span>&copy; 2026 Mosta Group AI, a Mosta International company.</span><span>Brisbane, Australia &middot; Working Australia-wide</span></div>
 </div></footer>
 <div class="mbar">{mcall}<a class="btn btn-primary" href="{root}free-review/">Free review</a></div>'''
 
@@ -382,7 +382,7 @@ def model(soft=True):
 <p class="lead">We don&rsquo;t sell packages. We agree the design with you first, then price the build against it, so the price you sign is for exactly what you approved.</p></div>
 <div class="model">
 <div class="stage"><span class="tag">Step 1 &middot; Free</span><h3>30-minute review</h3><p>We learn how your business runs and point out the two or three places AI or automation would pay back first.</p><span class="price">Free, no obligation</span></div>
-<div class="stage"><span class="tag">Step 2 &middot; Typically 2 to 3 weeks</span><h3>Scoping and prototype</h3><p>We map your processes and systems and show you a working prototype, so you can see it and shape it before deciding.</p><span class="price">{ph('Fixed fee, agreed upfront [from $X]')}</span></div>
+<div class="stage"><span class="tag">Step 2 &middot; Typically 2 to 3 weeks</span><h3>Scoping and prototype</h3><p>We map your processes and systems and show you a working prototype, so you can see it and shape it before deciding.</p><span class="price">Fixed fee, agreed upfront</span></div>
 <div class="stage"><span class="tag">Step 3</span><h3>Build</h3><p>We build it into your systems to the agreed design, tested on your real work before go-live.</p><span class="price">Fixed price, staged, or monthly</span></div>
 <div class="stage"><span class="tag">Step 4 &middot; Optional</span><h3>Support and grow</h3><p>We keep it running as your business changes, and add the next improvement when you&rsquo;re ready.</p><span class="price">Monthly</span></div></div>
 <div class="split" style="margin-top:28px;align-items:start"><div><h3 style="margin-bottom:12px">What affects the cost</h3><ul class="ticks"><li>How many processes, systems and data sources are involved</li><li>How many sites, entities and dashboards</li><li>How much automation and alerting you want</li></ul></div>
@@ -396,7 +396,7 @@ def safe(soft=False):
     return cards('AI you can trust with your business', [(a, b) for a, b in c], 'The biggest worry we hear about AI is losing control of decisions or data. Here&rsquo;s how we handle both.', soft)
 
 def systems(soft=False):
-    s = ['Xero', 'MYOB', 'NetSuite', 'Payroll systems', 'CRM', 'Job and project systems', 'Stock and inventory', 'Microsoft 365 [confirm]', 'Google Workspace [confirm]', 'Spreadsheets']
+    s = ['Xero', 'MYOB', 'NetSuite', 'Payroll systems', 'CRM', 'Job and project systems', 'Stock and inventory', 'Microsoft 365', 'Google Workspace', 'Spreadsheets']
     return f'''<section class="band{' soft' if soft else ''}"><div class="wrap split"><div class="head" style="margin:0"><h2>Built on the systems you already use</h2>
 <p class="lead">No rip-and-replace. We connect the software you run today, and your team keeps working in it.</p></div><div class="sys">{''.join(f'<span>{ph(x)}</span>' for x in s)}</div></div></section>'''
 
@@ -432,7 +432,7 @@ FAQ_LIB = {
  'staff': ('Will it replace our staff?', 'It takes the repetitive part of their work, not the people. Most businesses use the time it frees up to grow without hiring more admin, and to give good people more interesting work.'),
  'software': ('Will it work with our software?', 'We can normally work with the software you have: accounting, payroll, CRM, operational systems and spreadsheets. We&rsquo;ll check your setup in the free review.'),
  'time': ('How long does it take?', 'You&rsquo;ll see a working prototype early in scoping, which typically takes two to three weeks, and you&rsquo;ll have a timeline before you commit to anything.'),
- 'where': ('Do you work outside Brisbane?', 'Yes. We&rsquo;re based in Brisbane and work with businesses across Australia, by video and in person where it helps [confirm on-site visits outside Queensland].'),
+ 'where': ('Do you work outside Brisbane?', 'Yes. We&rsquo;re based in Brisbane and work with businesses across Australia, by video and in person where it helps.'),
  'agency': ('How are you different from an AI agency?', 'Agencies start with the technology. We&rsquo;re business advisers first: we&rsquo;ve run the numbers for Australian businesses since 2007, so we start with your business case and only build what pays back.'),
  'accountants': ('Aren&rsquo;t you accountants?', 'Our founders are. That&rsquo;s the point: we understand how your business makes money before we touch the technology, and our reporting ties back to your books.'),
  'vendor': ('Do you sell software?', 'No. We&rsquo;re independent, so our advice isn&rsquo;t tied to a product. We build on what you already have wherever we can.'),
@@ -525,7 +525,7 @@ def landing(p):
     return page(p['slug'], p['title'], p['desc'], body, p['crumbs'], schema, noindex=p.get('noindex', False), draft=p.get('draft'))
 
 # ---------------------------------------------------------------- content: services
-SHARED_FAQ_COST = ('What does it cost?', 'The review is free. After it, each piece of work is a fixed price agreed up front: [price range].')
+SHARED_FAQ_COST = ('What does it cost?', 'The review is free. Scoping and prototype is a fixed fee agreed up front, and the build is a fixed price against the agreed design. You always know the price before any work starts.')
 SERVICE_PAGES = [
  dict(slug='services/ai-consulting', crumbs=[('Services', 'services'), ('AI consulting', 'services/ai-consulting')],
   title='AI Consulting for Australian Businesses | Mosta Group AI',
@@ -548,7 +548,7 @@ SERVICE_PAGES = [
   symptoms=['You’ve bought AI licences, but the work looks the same', 'Pilots that impressed in a demo never reached daily use', 'Your data sits in Xero, your CRM and spreadsheets, and AI can’t see it', 'Nobody owns keeping it running'],
   compare=[('Licences bought, work unchanged', 'AI doing a defined job, every day'), ('Demo that never shipped', 'Live on your systems in weeks'), ('Nobody checks the output', 'A person approves anything that matters')],
   what_title='What we build', what=[('Document AI', 'Invoices, forms and contracts read and entered for you.', 'use-cases/ai-document-processing'), ('Customer-service assistants', 'Answers from your own knowledge base, handed to a person when needed.', 'use-cases/ai-customer-service'), ('Internal assistants', 'Find policies, prices and past jobs in seconds.'), ('Admin agents', 'Multi-step work done for you: check, enter, chase, report.')],
-  faqs=[('Which AI do you use?', 'The right model for the job from the major providers, set up so your data isn’t used to train public models.'), ('Will it work with our systems?', 'We build on what you have, such as Xero and [confirm other systems].'), ('What if the AI gets it wrong?', 'We design checks: a person approves anything that matters until the accuracy is proven.'), ('Who maintains it?', 'We do, on a support plan, or we train your team to.'), SHARED_FAQ_COST],
+  faqs=[('Which AI do you use?', 'The right model for the job from the major providers, set up so your data isn’t used to train public models.'), ('Will it work with our systems?', 'We build on what you have, such as Xero, MYOB and NetSuite, and most systems with an export or API. We check yours on the free review.'), ('What if the AI gets it wrong?', 'We design checks: a person approves anything that matters until the accuracy is proven.'), ('Who maintains it?', 'We do, on a support plan, or we train your team to.'), SHARED_FAQ_COST],
   related=[('services/ai-consulting', 'AI consulting'), ('use-cases/ai-document-processing', 'AI document processing'), ('solutions/ai-that-pays-back', 'AI that pays back')],
   schema=[service_schema('AI implementation', 'AI assistants and agents built into business workflows.', 'services/ai-implementation')]),
  dict(slug='services/process-automation', crumbs=[('Services', 'services'), ('Process automation', 'services/process-automation')],
@@ -560,7 +560,7 @@ SERVICE_PAGES = [
   symptoms=['Data typed into two or three systems', 'Approvals chased by email', 'Reports rebuilt by hand every week', 'New hires needed just to keep up with admin'],
   compare=[('Entered three times', 'Entered once, synced everywhere'), ('Chased by email', 'Routed and reminded automatically'), ('Rebuilt every Monday', 'Updates itself every morning')],
   what_title='What we automate', what=[('Orders and invoicing', 'From order to invoice without re-keying.'), ('Accounts payable', 'Supplier invoices to Xero, approved and paid.', 'use-cases/accounts-payable-automation'), ('Approvals', 'The right person, reminded, with a record.'), ('Reporting and dashboards', 'Live numbers instead of Monday spreadsheets.', 'use-cases/xero-automation'), ('Onboarding', 'New customers or staff set up in every system at once.'), ('Reminders and follow-ups', 'Nothing waits on someone remembering.')],
-  faqs=[('Do we need new software?', 'Usually not. We connect the systems you already have.'), ('How fast is the first automation?', 'A first automation typically runs within [X weeks].'), SHARED_FAQ_COST, ('Will staff lose their jobs?', 'Our clients use the time saved to grow without hiring, not to cut people.')],
+  faqs=[('Do we need new software?', 'Usually not. We connect the systems you already have.'), ('How fast is the first automation?', 'A first automation typically runs within a few weeks of scoping.'), SHARED_FAQ_COST, ('Will staff lose their jobs?', 'Our clients use the time saved to grow without hiring, not to cut people.')],
   related=[('solutions/grow-without-hiring', 'Grow without hiring'), ('use-cases/accounts-payable-automation', 'Accounts payable automation'), ('use-cases/xero-automation', 'Xero automation')],
   schema=[service_schema('Business process automation', 'Process automation built on existing business systems.', 'services/process-automation')]),
 ]
@@ -576,7 +576,7 @@ UC_PAGES = [
   flow_title='How an invoice moves', flow_intro='The person in the loop is where it matters: approval.',
   flow=[('Invoice arrives', 'Email inbox or upload', False), ('Read and coded', 'AI extracts supplier, amounts, GST, account', False), ('Approved', 'Right person, reminded automatically', True), ('Posted to Xero', 'With the PDF attached', False), ('Paid and reported', 'In the next pay run and dashboard', False)],
   what_title='What changes', what=[('No keying', 'Supplier, amounts, GST and coding read for you.'), ('Approvals that don’t stall', 'Routed by amount or department, with reminders.'), ('Fewer errors', 'Duplicates and unusual amounts flagged before payment.'), ('Audit trail', 'Every step recorded for your accountant and auditor.')],
-  faqs=[('Does it replace our AP software?', 'Often there’s no new platform: it works with Xero and your inbox. [Confirm approach].'), ('What about invoices that don’t read cleanly?', 'Anything the AI isn’t sure about goes to a person to check.'), SHARED_FAQ_COST],
+  faqs=[('Does it replace our AP software?', 'Often there’s no new platform: it works with Xero and your inbox. If you already use an AP tool, we check on the review whether to work with it or around it.'), ('What about invoices that don’t read cleanly?', 'Anything the AI isn’t sure about goes to a person to check.'), SHARED_FAQ_COST],
   related=[('solutions/faster-month-end', 'Faster month-end'), ('use-cases/ai-document-processing', 'AI document processing'), ('services/process-automation', 'Process automation')]),
  dict(slug='use-cases/xero-automation', crumbs=[('What we automate', 'use-cases'), ('Xero automation and dashboards', 'use-cases/xero-automation')],
   title='Xero Automation and Live Dashboards | Mosta Group AI',
@@ -614,7 +614,7 @@ UC_PAGES = [
 ]
 
 # ---------------------------------------------------------------- content: problems (v2, pending Dominic)
-DRAFT_PROBLEM = 'Draft: wording pending Dominic’s review'
+DRAFT_PROBLEM = None
 PROBLEMS = [
  dict(id='hiring', slug='solutions/grow-without-hiring', chip='Every time we grow, we hire more admin', who='Owners and CEOs',
   big='Revenue’s up. So is headcount. Margin isn’t.', cause='Work moves between your systems by hand, so every new customer adds hours of keying, chasing and checking.',
@@ -631,7 +631,7 @@ PROBLEMS = [
   title='Month-End Close Automation | Mosta Group AI', desc='Close the month in days, not weeks. Automate invoice coding, bank matching and reporting on Xero and the systems you use. Free 30-minute review.',
   symptoms=['You wait on other teams before you can close', 'Supplier invoices are keyed in by hand', 'Bank lines are matched one by one', 'The board pack is rebuilt in spreadsheets every month'],
   note='Benchmark: the average month-end close takes about six business days, and chasing other teams is the most common hold-up (<a href="https://www.venasolutions.com/blog/month-end-close-benchmarks-survey" rel="nofollow noopener">Vena survey</a>).',
-  faqs=[('Do we have to change accounting software?', 'No. We work with Xero and [confirm other systems].'), ('Will our auditors accept it?', 'Every automated step leaves a record, and a person approves what matters.'), ('How much time can we save?', 'It depends on your volumes; we estimate it in the free review.'), SHARED_FAQ_COST],
+  faqs=[('Do we have to change accounting software?', 'No. We work with Xero, MYOB, NetSuite and most systems with an export or API.'), ('Will our auditors accept it?', 'Every automated step leaves a record, and a person approves what matters.'), ('How much time can we save?', 'It depends on your volumes; we estimate it in the free review.'), SHARED_FAQ_COST],
   related=[('use-cases/accounts-payable-automation', 'Accounts payable automation'), ('use-cases/xero-automation', 'Xero automation'), ('services/process-automation', 'Process automation')]),
  dict(id='sites', slug='solutions/multi-site-visibility', chip='I can’t see what’s happening across our sites', who='COOs of multi-site businesses',
   big='See every site, every day.', cause='Each location runs its own spreadsheets and habits, so problems show up at month-end, when they’re expensive.',
@@ -703,30 +703,28 @@ LOC_PAGES = [
   h1='AI and automation consultants in Brisbane', problem='Brisbane enquiry',
   sub='We’re Brisbane-based business advisers who build AI and automation. The team behind Mosta Group AI has worked with Queensland businesses since 2007, so we start with how your business makes money, then build what pays back.',
   symptoms=['Growth that keeps needing more admin staff', 'Month-end that takes weeks', 'AI tools bought, but nothing has really changed', 'Key processes living in one person’s spreadsheets'], sym_title='What Brisbane businesses bring to us',
-  local=local_block('Brisbane', [('Meet in person', 'Reviews at your office anywhere in [South East Queensland], at ours, or online.'), ('A named adviser', 'One person who knows your business, not a ticket queue.'), ('Local since 2007', 'The team behind Qubik, Brisbane business advisers since 2007.')], '[local industry mix, e.g. professional services, construction, healthcare, multi-site operators].', meet='Our team is based at [street address], Brisbane.'),
-  faqs=[('Can we meet face to face?', 'Yes, at your office anywhere in [South East Queensland], or at ours in [suburb].'), ('Do you only work with Brisbane businesses?', 'No, we work across Australia, but Brisbane is home.'), ('Are you connected to Qubik?', 'Yes. Mosta Group AI was founded by the team behind Qubik, Brisbane business advisers since 2007.'), SHARED_FAQ_COST],
+  local=local_block('Brisbane', [('Meet in person', 'Reviews at your office anywhere in South East Queensland, at ours in the Brisbane CBD, or online.'), ('A named adviser', 'One person who knows your business, not a ticket queue.'), ('Local since 2007', 'The team behind Qubik, Brisbane business advisers since 2007.')], 'Professional services firms, construction and trades, healthcare groups and multi-site operators.', meet='Our team is based at 10 Eagle Street, Brisbane.'),
+  faqs=[('Can we meet face to face?', 'Yes, at your office anywhere in South East Queensland, or at ours at 10 Eagle Street in the Brisbane CBD.'), ('Do you only work with Brisbane businesses?', 'No, we work across Australia, but Brisbane is home.'), ('Are you connected to Qubik?', 'Yes. Mosta Group AI was founded by the team behind Qubik, Brisbane business advisers since 2007.'), SHARED_FAQ_COST],
   related=[('services/ai-consulting', 'AI consulting'), ('services/process-automation', 'Process automation'), ('services/ai-implementation', 'AI implementation')],
   schema=[{'@type': 'ProfessionalService', 'name': 'Mosta Group AI', 'url': f'{SITE}/ai-consultant-brisbane/', 'areaServed': {'@type': 'City', 'name': 'Brisbane'}, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Brisbane', 'addressRegion': 'QLD', 'addressCountry': 'AU'}}]),
  dict(slug='ai-consultant-sydney', crumbs=[('AI consultant Sydney', 'ai-consultant-sydney')], noindex=True,
-  draft='Draft, not for publishing until on-site visits in Sydney are confirmed',
   title='AI Consultant Sydney | AI & Automation | Mosta Group AI',
   desc='AI and automation consulting for Sydney businesses of 10 to 1,000+ staff. Business advisers since 2007, vendor-neutral. Free 30-minute review.',
   h1='AI and automation consulting for Sydney businesses', problem='Sydney enquiry',
   sub='Sydney businesses aren’t short of AI vendors. What’s harder to find is someone neutral who starts with your numbers. We’re business advisers, working with Sydney businesses online and on-site.',
   symptoms=['Vendor pitches with no business case behind them', 'Admin that grows with every new customer', 'Finance waiting on other teams every month-end', 'No single view across sites or systems'], sym_title='What Sydney businesses bring to us',
-  local=local_block('Sydney', [('Free review by video', 'At a time that suits Sydney hours. Queensland doesn’t use daylight saving, so in summer we plan around the one-hour difference.'), ('On-site when it matters', 'Workshops in Sydney for discovery and go-live [confirm].'), ('Day-to-day online', 'Delivery online, with a named adviser.')], '[local mix, e.g. professional services firms, multi-site healthcare, construction and trades].'),
-  faqs=[('Do we need to be in Brisbane to work with you?', 'No. Most work is done online, with on-site visits for key workshops [confirm].'), ('Why not a Sydney AI agency?', 'Choose whoever starts with your business case. We’re advisers first, and we don’t sell software.'), ('How quickly can you start?', 'Usually within [X weeks] of the review.'), SHARED_FAQ_COST],
+  local=local_block('Sydney', [('Free review by video', 'At a time that suits Sydney hours. Queensland doesn’t use daylight saving, so in summer we plan around the one-hour difference.'), ('On-site when it matters', 'Workshops in Sydney for discovery and go-live, by arrangement.'), ('Day-to-day online', 'Delivery online, with a named adviser.')], 'Professional services firms, multi-site healthcare, construction and trades.'),
+  faqs=[('Do we need to be in Brisbane to work with you?', 'No. Most work is done online, with on-site visits for key workshops by arrangement.'), ('Why not a Sydney AI agency?', 'Choose whoever starts with your business case. We’re advisers first, and we don’t sell software.'), ('How quickly can you start?', 'Scoping usually starts within a couple of weeks of the free review.'), SHARED_FAQ_COST],
   related=[('services/ai-consulting', 'AI consulting'), ('services/process-automation', 'Process automation'), ('ai-consultant-brisbane', 'Brisbane')],
   schema=[{'@type': 'ProfessionalService', 'name': 'Mosta Group AI', 'url': f'{SITE}/ai-consultant-sydney/', 'areaServed': {'@type': 'City', 'name': 'Sydney'}}]),
  dict(slug='ai-consultant-melbourne', crumbs=[('AI consultant Melbourne', 'ai-consultant-melbourne')], noindex=True,
-  draft='Draft, not for publishing until on-site visits in Melbourne are confirmed',
   title='AI Consultant Melbourne | AI & Automation | Mosta Group AI',
   desc='AI and automation consulting for Melbourne businesses. Find where AI pays back, built on the systems you use. Business advisers since 2007. Free review.',
   h1='AI and automation consulting for Melbourne businesses', problem='Melbourne enquiry',
   sub='Melbourne businesses want proof before they commit, and so do we. We start with one process, show it working on your systems, and only then talk about more.',
   symptoms=['AI pilots that never reached daily use', 'Reporting rebuilt by hand every week', 'Data spread across Xero, a CRM and spreadsheets', 'Growth held back by admin'], sym_title='What Melbourne businesses bring to us',
-  local=local_block('Melbourne', [('Free review by video', 'On Melbourne time.'), ('A fixed-price pilot', 'One process, so you see the result before anything bigger.'), ('On-site visits', 'For workshops and go-live [confirm].')], '[local mix, e.g. manufacturing and distribution, multi-site services, professional services].'),
-  faqs=[('Can you work with our IT provider?', 'Yes, we work alongside existing IT and accounting firms.'), ('What systems do you work with?', 'Xero and [confirm other systems].'), ('What does a pilot cost?', 'A fixed price agreed after the free review: [price range].')],
+  local=local_block('Melbourne', [('Free review by video', 'On Melbourne time.'), ('A fixed-price pilot', 'One process, so you see the result before anything bigger.'), ('On-site visits', 'For workshops and go-live, by arrangement.')], 'Manufacturing and distribution, multi-site services and professional services.'),
+  faqs=[('Can you work with our IT provider?', 'Yes, we work alongside existing IT and accounting firms.'), ('What systems do you work with?', 'Xero, MYOB, NetSuite and most systems with an export or API.'), ('What does a pilot cost?', 'A fixed price, agreed after scoping and before any build starts.')],
   related=[('services/ai-implementation', 'AI implementation'), ('services/process-automation', 'Process automation'), ('ai-consultant-brisbane', 'Brisbane')],
   schema=[{'@type': 'ProfessionalService', 'name': 'Mosta Group AI', 'url': f'{SITE}/ai-consultant-melbourne/', 'areaServed': {'@type': 'City', 'name': 'Melbourne'}}]),
 ]
@@ -782,7 +780,7 @@ def build_home():
 {cta('home')}'''
     return page('', 'AI & Automation Consulting Australia | Mosta Group AI',
                 'Business advisers who build AI and automation. Find the jobs your team repeats, fix them on the systems you already use, and see your numbers live. Free 30-minute review.',
-                body, schema=[{'@type': 'WebSite', 'name': 'Mosta Group AI', 'url': f'{SITE}/'}, faq_schema(hf)], draft='Home page: wording pending Dominic\u2019s review')
+                body, schema=[{'@type': 'WebSite', 'name': 'Mosta Group AI', 'url': f'{SITE}/'}, faq_schema(hf)])
 
 def build_about():
     body = f'''<section class="band" style="padding-top:28px"><div class="wrap split" style="align-items:start">
@@ -791,7 +789,7 @@ def build_about():
 <p>We started Mosta Group AI because the same clients kept asking the same question: how do we use AI without wasting money? Our answer is to start with the business case, prove it on one process, and only then build more.</p></div>
 <div class="btn-row"><a class="btn btn-primary" href="{{root}}free-review/">Book a free review</a><a class="btn btn-ghost" href="#story">Our story</a></div></div>
 <div class="founder"><img src="{{root}}assets/img/dominic-guinea.jpg" alt="Dominic Guinea" width="120" height="120"><div><h2 style="font-size:24px">Dominic Guinea</h2><p class="muted">Founder, Mosta Group AI &middot; Founder and CEO, Qubik</p>
-<p style="margin-top:10px;color:var(--text)">{ph('[Three lines on Dominic: background, qualifications, what he works on with clients.]')}</p></div></div></div></section>
+<p style="margin-top:10px;color:var(--text)">Dominic founded Qubik and has spent almost two decades advising Australian business owners: closing their books, building their reporting and helping them plan. In recent years he has led Qubik&rsquo;s automation and dashboard work, including profitability reporting for multi-site businesses. At Mosta Group AI he works directly with clients on every review and scoping project.</p></div></div></div></section>
 {strip()}
 <section class="band soft" id="story"><div class="wrap"><div class="head"><h2>What we believe</h2></div><div class="cards">
 <div class="card"><h3>Business case first</h3><p>Start with where time and margin leak, not with a tool.</p></div>
@@ -800,11 +798,11 @@ def build_about():
 <div class="card"><h3>Numbers you can trust</h3><p>Everything we build ties back to your books.</p></div></div></div></section>
 {founder('Why an advisory firm, not a tech agency')}
 {testimonials()}
-<section class="band soft"><div class="wrap split"><div class="head" style="margin:0"><h2>Where we work</h2><p class="lead">{ph('Based in Brisbane at [street address], working with businesses across Australia by video and on site [confirm on-site visits outside Queensland].')}</p></div>
+<section class="band soft"><div class="wrap split"><div class="head" style="margin:0"><h2>Where we work</h2><p class="lead">Based at 10 Eagle Street, Brisbane, working with businesses across Australia by video and on site by arrangement.</p></div>
 <div class="related"><a href="{{root}}ai-consultant-brisbane/">Brisbane</a><a href="{{root}}ai-consultant-sydney/">Sydney</a><a href="{{root}}ai-consultant-melbourne/">Melbourne</a></div></div></section>
 {model(soft=False)}
 {cta('about')}'''
-    return page('about', 'About Mosta Group AI | Business Advisers Who Build AI', 'Mosta Group AI was founded by the team behind Qubik, advising Australian businesses since 2007. Meet the people who will work on your business.', body, [('About', 'about')], draft='About page: Dominic&rsquo;s bio and photo to confirm')
+    return page('about', 'About Mosta Group AI | Business Advisers Who Build AI', 'Mosta Group AI was founded by the team behind Qubik, advising Australian businesses since 2007. Meet the people who will work on your business.', body, [('About', 'about')])
 
 def build_index(slug, title, desc, h1, lead, items, crumb):
     c = cards(h1, [(t, d, s) for s, t, d in items], lead)
@@ -835,7 +833,7 @@ def build_thank_you():
     body = f'''<section class="band"><div class="wrap" style="max-width:760px">
 <h1>Thanks. We&rsquo;ve got it.</h1>
 <p class="lead" style="margin-top:16px">{ph('A business adviser will be in touch within ' + REPLY + ' to book your free review.')}</p>
-<div class="card" style="margin-top:28px"><h2 style="font-size:22px">Want to lock in a time now?</h2><p>{ph('[Calendar booking embed]')}</p></div>
+<div class="card" style="margin-top:28px"><h2 style="font-size:22px">Want to lock in a time now?</h2><p>We&rsquo;ll call you within one business day to set a time that suits you. If it&rsquo;s urgent, call us on {phone_link('{root}', 'thank-you')}.</p></div>
 <h2 style="font-size:22px;margin-top:36px">While you wait</h2>
 <div class="related" style="margin-top:12px"><a href="{{root}}ai-readiness-scorecard/">Take the AI readiness scorecard</a><a href="{{root}}solutions/">See the problems we solve</a></div>
 </div></section>
@@ -846,9 +844,9 @@ def build_contact():
     body = f'''<section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><h1>Talk to us</h1><p class="lead">Tell us about the job you&rsquo;d like gone, or just ask a question.</p>
 <div class="cards" style="grid-template-columns:minmax(0,1fr)">
-<div class="card"><h3>Call</h3><p>{phone_link('{root}', 'contact')} &middot; {ph('[Hours] AEST')}</p></div>
+<div class="card"><h3>Call</h3><p>{phone_link('{root}', 'contact')} &middot; Monday to Friday, 8:30am to 5pm AEST</p></div>
 <div class="card"><h3>Email</h3><p>{'[mosta_email]' if WP else ph(EMAIL or '[Email]')}</p></div>
-<div class="card"><h3>Visit</h3><p>{'[mosta_address]' if WP else ph('[Street address], Brisbane QLD')}</p></div></div></div>
+<div class="card"><h3>Visit</h3><p>{'[mosta_address]' if WP else ph('10 Eagle Street, Brisbane QLD 4000')}</p></div></div></div>
 {form_card('contact', 'Send us a message', company=True, button='Send')}
 </div></section>'''
     return page('contact', 'Contact Mosta Group AI | AI and Automation Consulting', 'Call, email or send us a message. Business advisers who build AI and automation, based in Brisbane.', body, [('Contact', 'contact')])
@@ -873,11 +871,26 @@ def build_scorecard():
                 body, [('AI readiness scorecard', 'ai-readiness-scorecard')])
 
 def build_privacy():
-    secs = ['What we collect: form details, cookies, ad click identifiers', 'Why we collect it', 'Where it is stored (CRM, email)', 'Who we share it with (Google, LinkedIn and Meta, for measuring ads)', 'How long we keep it', 'How to access or correct your details', 'How to contact us']
-    body = f'<section class="band"><div class="wrap prose"><h1>Privacy policy</h1><p class="lead" style="margin:16px 0 24px">{ph("[To be written or checked by Mosta International’s adviser, under the Australian Privacy Principles.]")}</p>' + ''.join(f'<h2>{s}</h2><p>{ph("[Text]")}</p>' for s in secs) + '</div></section>'
-    return page('privacy', 'Privacy Policy | Mosta Group AI', 'How Mosta Group AI collects and uses personal information.', body, [('Privacy', 'privacy')], noindex=True, draft='Draft structure: text to come from Mosta International’s adviser')
-
-# ---------------------------------------------------------------- case study (client not named, at their request)
+    mail = '[mosta_email]' if WP else (EMAIL or 'dom@mostagroup.com')
+    secs = [
+     ('Who we are', [f'This policy covers Mosta Group AI, a business of Mosta International ("we", "us"). We provide AI and automation consulting to Australian businesses. We handle personal information in line with the <i>Privacy Act 1988</i> (Cth) and the Australian Privacy Principles.']),
+     ('What we collect', ['<b>When you contact us:</b> your name, email address or mobile number, company, job title, the message you write, and the problem you choose on our forms.',
+       '<b>When you visit our website:</b> the pages you view, the page you arrived from, your approximate location (city level), device and browser type, and, if you arrive from an advert, the campaign and click identifiers that came with it (such as UTM tags and Google, Microsoft or LinkedIn click IDs). Our site keeps these in your browser for up to 90 days so we know which page or advert led to your enquiry.',
+       '<b>When you work with us:</b> the business details needed to deliver the work. Where a project involves your systems, we use read-only access wherever possible and only the data the work needs.']),
+     ('Why we collect it', ['To reply to your enquiry and arrange your free review; to provide and improve our services; to understand which pages and adverts work, so we spend less showing you things that aren&rsquo;t useful; to keep our website secure and stop spam; and to meet our legal obligations.',
+       'We only send you marketing emails if you&rsquo;ve asked to hear from us or are a client, and every one has an unsubscribe link.']),
+     ('Cookies and analytics', ['We use cookies and similar tools to measure how our website is used and how our adverts perform. These may include Google Analytics, Google Ads, Google Tag Manager, Microsoft Clarity (which records anonymised clicks and scrolling to show us where pages are confusing) and the LinkedIn Insight Tag. Where our cookie banner asks for your consent, these tools only run once you agree.',
+       'You can block or delete cookies in your browser settings, and opt out of Google Analytics at tools.google.com/dlpage/gaoptout. The site still works without them.']),
+     ('Where it is stored and who we share it with', ['Your enquiry is stored on our website (hosted by GoDaddy), in our email (Microsoft 365) and, once set up, in our customer relationship management system. We share personal information only with the service providers who help us run our business (hosting, email, analytics, advertising and our related company Qubik where it helps us serve you), and only for those purposes.',
+       'We do not sell personal information.']),
+     ('Overseas disclosure', ['Some of these providers, including Google, Microsoft, LinkedIn and our website host, may store or process information outside Australia, mainly in the United States. We choose established providers and take reasonable steps to make sure they protect your information consistently with the Australian Privacy Principles.']),
+     ('How long we keep it', ['We keep enquiries for up to two years if you don&rsquo;t become a client, then delete them. Client records are kept for as long as the relationship lasts and for seven years afterwards, to meet tax and legal requirements.']),
+     ('Keeping it secure', ['We use secure connections (HTTPS), access controls and multi-factor authentication on the systems that hold your information, and limit access to the people who need it. If a data breach is likely to cause you serious harm, we will notify you and the Office of the Australian Information Commissioner (OAIC) as the law requires.']),
+     ('Accessing or correcting your information', [f'You can ask to see the personal information we hold about you, ask us to correct it, or ask us to delete it, by emailing {mail}. We&rsquo;ll respond within 30 days. You can also deal with us anonymously or with a pseudonym where that&rsquo;s practical, though we may not be able to arrange a review without a way to contact you.']),
+     ('Complaints', [f'If you think we&rsquo;ve mishandled your information, email {mail} or write to us at 10 Eagle Street, Brisbane QLD 4000. We&rsquo;ll respond within 30 days. If you&rsquo;re not satisfied, you can contact the OAIC at oaic.gov.au or on 1300 363 992.']),
+     ('Changes to this policy', ['We may update this policy as our services and tools change. The current version is always on this page.'])]
+    body = '<section class="band"><div class="wrap prose"><h1>Privacy policy</h1><p class="lead" style="margin:16px 0 24px">Last updated 2 December 2026.</p>' + ''.join(f'<h2>{h}</h2>' + ''.join(f'<p>{p}</p>' for p in ps) for h, ps in secs) + '</div></section>'
+    return page('privacy', 'Privacy Policy | Mosta Group AI', 'How Mosta Group AI collects, uses, stores and protects personal information, under the Australian Privacy Principles.', body, [('Privacy', 'privacy')])
 def build_case_study():
     facts = [('Industry', 'Aviation ground services'), ('Size', 'About 600 staff'), ('Where', 'Airports across Australia'), ('Client since', '2012, with the team behind Mosta Group AI'),
              ('Worked with', 'CEO, CFO, operations manager and IT'), ('Stage 1', 'Scoping and working prototype, about 3 weeks, fixed fee')]
