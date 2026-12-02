@@ -69,3 +69,7 @@ Every page has title, meta description and one H1 · test lead from every form r
 - Case study added: /case-studies/ and /case-studies/aviation-ground-services/ (client not named; results written as targets until Stage 2 goes live). Aviation dashboard image replaced with an anonymised one (served from jsDelivr until the next theme update).
 - Pages updated from commit 8ac72a9 by running site/wp/deploy-pages.js in the browser console (Code Snippets failed with "No route was found"). Result: 27 updated, 2 created.
 - Before launch: Dominic to read the case study; Adiel and Mike to OK their quotes.
+
+## Update 2 Dec 2026: launched and reviewed
+- Site live (Coming Soon off, search engines allowed). Five review agents (mobile, content, CRO, SEO, accessibility) audited all 29 pages; fixes shipped as theme 1.0.2 + pages from commit f4d3dc4, verified by Claude in Chrome and from outside.
+- Open: lead emails not delivered (SPF only allows Microsoft 365; DMARC quarantine) - needs WP Mail SMTP via M365 or a sending service with DNS records; HTML browser cache is 31 days (GoDaddy/Cloudflare setting); tracking (GTM, GA4, Ads conversion, Clarity, consent) not yet installed.
