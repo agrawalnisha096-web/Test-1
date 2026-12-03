@@ -11,10 +11,11 @@
   if (hex !== ZIP_SHA) throw new Error('Theme zip hash mismatch, nothing installed.');
 
   // 1. Get the upload form's security nonce.
-  const formHtml = await (await fetch('/wp-admin/theme-install.php?upload', { credentials: 'same-origin' })).text();
+  const fr = await fetch('/wp-admin/theme-install.php?upload', { credentials: 'same-origin' });
+  const formHtml = await fr.text();
   const doc = new DOMParser().parseFromString(formHtml, 'text/html');
   const form = doc.querySelector('form.wp-upload-form') || doc.querySelector('form[action*="upload-theme"]');
-  if (!form) throw new Error('Upload Theme form not found. Is theme upload allowed for this user?');
+  if (!form) throw new Error(`Upload Theme form not found. The page loaded was ${fr.url} (status ${fr.status}). If that is wp-login.php, log in to wp-admin again and re-run.`);
   const fd = new FormData();
   form.querySelectorAll('input[type=hidden]').forEach(i => fd.append(i.name, i.value));
   fd.append('themezip', new Blob([buf], { type: 'application/zip' }), 'mosta-theme.zip');
