@@ -99,7 +99,7 @@
   if (ADS && !choice) {
     var bar = document.createElement('div');
     bar.className = 'cookie'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Cookie notice');
-    bar.innerHTML = '<p>We use cookies to measure our advertising. <a href="/privacy/">Privacy policy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
+    bar.innerHTML = '<p>We use cookies to measure our ads. <a href="/privacy/">Privacy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
     document.body.appendChild(bar);
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]'); if (!b) return;

@@ -373,3 +373,11 @@ html:not(.js) .burger{display:none}
 .cookie-btns{display:flex;gap:8px}
 .cookie .btn{min-height:44px;padding:8px 16px}
 @media (max-width:1100px){.cookie{bottom:84px}}
+@media (max-width:600px){
+  .cookie{left:8px;right:8px;bottom:78px;padding:8px 10px;gap:8px;font-size:13px;flex-wrap:nowrap;border-width:1px}
+  .cookie p{flex:1 1 auto;line-height:1.35}
+  .cookie .btn{min-height:36px;padding:6px 12px;font-size:14px}
+  h1{font-size:30px}
+  .hero .lead{font-size:16px}
+}
+@media (max-width:600px){.hero{padding-top:12px}.hero-copy{gap:14px;padding-top:4px}.crumbs{padding-top:12px}}

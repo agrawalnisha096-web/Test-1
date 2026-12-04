@@ -299,9 +299,10 @@ def related(items):
     a = ''.join(f'<a href="{{root}}{s}/">{t}</a>' for s, t in items)
     return f'<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:20px;margin-bottom:14px">Related</h2><div class="related">{a}</div></div></section>'
 
-def hero(h1, sub, loc, problem='', extra=''):
+def hero(h1, sub, loc, problem='', extra='', eyebrow=''):
+    eb = f'<p class="eyebrow-line">{eyebrow}</p>' if eyebrow else ''
     return f'''<section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><h1>{h1}</h1><p class="lead">{sub}</p>
+<div class="hero-copy">{eb}<h1>{h1}</h1><p class="lead">{sub}</p>
 <div class="btn-row"><a class="btn btn-primary" href="#form-{loc}">Book my free review</a><a class="btn btn-ghost" href="#pricing">How it works</a></div>
 <p class="proofline">Recent work: <a href="{{root}}{CASE_SLUG}/">profit by site, every fortnight, for a 600-person aviation business</a></p>{extra}</div>
 {form_card(loc, problem=problem)}
@@ -519,6 +520,8 @@ ENRICH = {
 for _k in ['use-cases/accounts-payable-automation', 'use-cases/xero-automation', 'use-cases/ai-document-processing', 'use-cases/ai-customer-service']:
     ENRICH[_k]['faq_extra'] = ['software', 'data', 'time', 'staff', 'support']
 
+PROBLEM_TOPIC = {'hiring': 'Admin automation', 'monthend': 'Month-end close automation', 'sites': 'Multi-site reporting and automation',
+                 'aipay': 'AI implementation that pays back', 'aistart': 'AI readiness and first steps', 'spreadsheets': 'Spreadsheet risk and automation'}
 PROBLEM_ENRICH = {
  'hiring': dict(sym='Where the extra admin comes from', blocks=['testimonials', 'calculator', 'model'], fx=['staff', 'software', 'time', 'agency'],
   flow=('How the admin goes away', [('Order received', 'Email, portal or phone', False), ('Entered once', 'No re-keying', False), ('Synced everywhere', 'CRM, job system and Xero', False), ('Approvals routed', 'Reminded automatically', True), ('Report updates itself', 'Every morning', False)])),
@@ -539,7 +542,7 @@ PROBLEM_ENRICH = {
 def landing(p):
     loc = p['slug'].split('/')[-1]
     e = ENRICH.get(p['slug'], {})
-    body = hero(p['h1'], p['sub'], loc, p.get('problem', ''))
+    body = hero(p['h1'], p['sub'], loc, p.get('problem', ''), eyebrow=p.get('eyebrow', ''))
     body += strip()
     if p.get('local'):
         body += p['local']
@@ -570,7 +573,7 @@ def landing(p):
 # ---------------------------------------------------------------- content: services
 SHARED_FAQ_COST = ('What does it cost?', 'The review is free. Scoping and prototype is a fixed fee agreed up front, and the build is a fixed price against the agreed design. You always know the price before any work starts.')
 SERVICE_PAGES = [
- dict(slug='services/ai-consulting', crumbs=[('Services', 'services'), ('AI consulting', 'services/ai-consulting')],
+ dict(slug='services/ai-consulting', eyebrow='AI consulting for Australian businesses', crumbs=[('Services', 'services'), ('AI consulting', 'services/ai-consulting')],
   title='AI Consulting for Australian Businesses | Mosta Group AI',
   desc='AI consultants who start with your business case. Find where AI pays back, where it doesn’t, and the first safe step. Free 30-minute review.',
   h1='AI consulting that starts with your business case',
@@ -582,7 +585,7 @@ SERVICE_PAGES = [
   faqs=[('How is this different from an AI agency?', 'Agencies build. We advise first, from running the numbers for businesses since 2007, then build only what pays back.'), ('How long does it take?', 'The review is 30 minutes. A full AI plan typically takes [X weeks].'), SHARED_FAQ_COST, ('Do you sell software?', 'No. We’re independent of vendors, so our advice isn’t tied to a product.'), ('Is our data safe?', 'We explain exactly where your data goes before anything is used, and set rules your team can follow.')],
   related=[('solutions/where-to-start-with-ai', 'Where to start with AI'), ('solutions/ai-that-pays-back', 'AI that pays back'), ('services/ai-implementation', 'AI implementation'), ('ai-readiness-scorecard', 'AI readiness scorecard')],
   schema=[service_schema('AI consulting', 'AI strategy and consulting for Australian businesses.', 'services/ai-consulting')]),
- dict(slug='services/ai-implementation', crumbs=[('Services', 'services'), ('AI implementation', 'services/ai-implementation')],
+ dict(slug='services/ai-implementation', eyebrow='AI implementation and AI agents', crumbs=[('Services', 'services'), ('AI implementation', 'services/ai-implementation')],
   title='AI Implementation and AI Agents | Mosta Group AI',
   desc='AI assistants and agents built into your real workflows, on the systems you already use. See one working before you commit. Free 30-minute review.',
   h1='AI built into the way your team already works',
@@ -594,7 +597,7 @@ SERVICE_PAGES = [
   faqs=[('Which AI do you use?', 'The right model for the job from the major providers, set up so your data isn’t used to train public models.'), ('Will it work with our systems?', 'We build on what you have, such as Xero, MYOB and NetSuite, and most systems with an export or API. We check yours on the free review.'), ('What if the AI gets it wrong?', 'We design checks: a person approves anything that matters until the accuracy is proven.'), ('Who maintains it?', 'We do, on a support plan, or we train your team to.'), SHARED_FAQ_COST],
   related=[('services/ai-consulting', 'AI consulting'), ('use-cases/ai-document-processing', 'AI document processing'), ('solutions/ai-that-pays-back', 'AI that pays back')],
   schema=[service_schema('AI implementation', 'AI assistants and agents built into business workflows.', 'services/ai-implementation')]),
- dict(slug='services/process-automation', crumbs=[('Services', 'services'), ('Process automation', 'services/process-automation')],
+ dict(slug='services/process-automation', eyebrow='Business process automation consultants', crumbs=[('Services', 'services'), ('Process automation', 'services/process-automation')],
   title='Business Process Automation Consultants | Mosta Group AI',
   desc='Business process automation for Australian businesses of 10 to 1,000+ staff. Built on the systems you already use. Free 30-minute review.',
   h1='Business process automation, built on the systems you already use',
@@ -610,7 +613,7 @@ SERVICE_PAGES = [
 
 # ---------------------------------------------------------------- content: use cases
 UC_PAGES = [
- dict(slug='use-cases/accounts-payable-automation', crumbs=[('What we automate', 'use-cases'), ('Accounts payable automation', 'use-cases/accounts-payable-automation')],
+ dict(slug='use-cases/accounts-payable-automation', eyebrow='Accounts payable automation for Xero', crumbs=[('What we automate', 'use-cases'), ('Accounts payable automation', 'use-cases/accounts-payable-automation')],
   title='Accounts Payable Automation for Xero | Mosta Group AI',
   desc='Supplier invoices read, coded, approved and posted to Xero automatically, with a person checking what matters. Free 30-minute review.',
   h1='Supplier invoices, from inbox to Xero, without the keying', problem='Accounts payable automation',
@@ -621,7 +624,7 @@ UC_PAGES = [
   what_title='What changes', what=[('No keying', 'Supplier, amounts, GST and coding read for you.'), ('Approvals that don’t stall', 'Routed by amount or department, with reminders.'), ('Fewer errors', 'Duplicates and unusual amounts flagged before payment.'), ('Audit trail', 'Every step recorded for your accountant and auditor.')],
   faqs=[('Does it replace our AP software?', 'Often there’s no new platform: it works with Xero and your inbox. If you already use an AP tool, we check on the review whether to work with it or around it.'), ('What about invoices that don’t read cleanly?', 'Anything the AI isn’t sure about goes to a person to check.'), SHARED_FAQ_COST],
   related=[('solutions/faster-month-end', 'Faster month-end'), ('use-cases/ai-document-processing', 'AI document processing'), ('services/process-automation', 'Process automation')]),
- dict(slug='use-cases/xero-automation', crumbs=[('What we automate', 'use-cases'), ('Xero automation and dashboards', 'use-cases/xero-automation')],
+ dict(slug='use-cases/xero-automation', eyebrow='Xero automation and dashboards', crumbs=[('What we automate', 'use-cases'), ('Xero automation and dashboards', 'use-cases/xero-automation')],
   title='Xero Automation and Live Dashboards | Mosta Group AI',
   desc='Connect Xero to the rest of your business and get live dashboards from your own data. From a Xero partner since 2013. Free 30-minute review.',
   h1='Get more out of Xero, automatically', problem='Xero automation',
@@ -632,7 +635,7 @@ UC_PAGES = [
   what_title='What we build', what=[('Integrations', 'Xero connected to your CRM, job or stock system.'), ('Live dashboards', 'Profit, cash flow and KPIs from your own data.'), ('Automated reconciliation', 'Bank and account matching, with exceptions to review.')],
   faqs=[('Do you replace our accountant?', 'No. We work alongside your accountant or bookkeeper.'), ('Which systems can connect to Xero?', 'Most modern systems. We confirm yours in the free review.'), SHARED_FAQ_COST],
   related=[('solutions/faster-month-end', 'Faster month-end'), ('solutions/multi-site-visibility', 'Multi-site visibility'), ('use-cases/accounts-payable-automation', 'Accounts payable automation')]),
- dict(slug='use-cases/ai-document-processing', crumbs=[('What we automate', 'use-cases'), ('AI document processing', 'use-cases/ai-document-processing')],
+ dict(slug='use-cases/ai-document-processing', eyebrow='AI document processing', crumbs=[('What we automate', 'use-cases'), ('AI document processing', 'use-cases/ai-document-processing')],
   title='AI Document Processing and Data Entry | Mosta Group AI',
   desc='AI that reads invoices, forms, contracts and emails and enters the data for you, with a person checking what matters. Free 30-minute review.',
   h1='Stop typing what&rsquo;s already written down', problem='AI document processing',
@@ -643,7 +646,7 @@ UC_PAGES = [
   what_title='Documents we handle', what=[('Invoices and receipts', 'Into Xero or your AP process.'), ('Application and intake forms', 'Into your CRM or practice system.'), ('Contracts and quotes', 'Key terms and dates captured.'), ('Order emails', 'Turned into orders without retyping.')],
   faqs=[('How accurate is it?', 'Accuracy is measured on your own documents; anything below the confidence threshold is checked by a person.'), ('Where is our data processed?', 'We explain the setup before anything is built, and keep data in your accounts where possible.'), SHARED_FAQ_COST],
   related=[('services/ai-implementation', 'AI implementation'), ('use-cases/accounts-payable-automation', 'Accounts payable automation'), ('solutions/grow-without-hiring', 'Grow without hiring')]),
- dict(slug='use-cases/ai-customer-service', crumbs=[('What we automate', 'use-cases'), ('AI customer-service assistant', 'use-cases/ai-customer-service')],
+ dict(slug='use-cases/ai-customer-service', eyebrow='AI customer-service assistant', crumbs=[('What we automate', 'use-cases'), ('AI customer-service assistant', 'use-cases/ai-customer-service')],
   title='AI Customer Service Assistant | Mosta Group AI',
   desc='An AI assistant that answers customers from your own policies, prices and past answers, and hands over to your team when it should.',
   h1='Answer customers instantly, in your own words', problem='AI customer service',
@@ -718,7 +721,7 @@ def stat_band(n, text, src, url):
 def build_problem(p):
     loc = p['id']
     e = PROBLEM_ENRICH[p['id']]
-    body = hero(p['big'], f"{p['cause']} We fix that, starting with one process.", loc, p['chip'])
+    body = hero(p['big'], f"{p['cause']} We fix that, starting with one process.", loc, p['chip'], eyebrow=PROBLEM_TOPIC[p['id']])
     body += strip()
     body += symptoms(e['sym'], p['symptoms']).replace('class="band"', 'class="band soft"', 1)
     if e.get('stat'):
@@ -783,7 +786,7 @@ LOC_PAGES = [
 ]
 
 
-SERVICE_PAGES.append(dict(slug='services/dashboards-reporting', crumbs=[('Services', 'services'), ('Dashboards and reporting', 'services/dashboards-reporting')],
+SERVICE_PAGES.append(dict(slug='services/dashboards-reporting', eyebrow='Dashboards and automated reporting', crumbs=[('Services', 'services'), ('Dashboards and reporting', 'services/dashboards-reporting')],
   title='Business Dashboards and Automated Reporting | Mosta Group AI',
   desc='Live dashboards built on your own data: profit by site, margin, labour and forecasts, reconciled to your books. Built by accountants. Free 30-minute review.',
   h1='Live dashboards that tie back to your books',

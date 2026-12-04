@@ -1,6 +1,19 @@
 /* Mosta Group site script: menu, attribution capture, forms, tracking hooks, home picker, scorecard. */
 (function () {
   document.documentElement.classList.add('js');
+
+  /* Freshness: if this page came from the browser cache and the site has a newer version, reload once */
+  (function () {
+    var m = document.querySelector('meta[name="mosta-rev"]');
+    if (!m || !window.fetch) return;
+    var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+    if (nav && nav.transferSize > 0) return;            // came from the network: already fresh
+    var parts = m.content.split(':'), key = 'mg_rev_' + parts[0];
+    try { if (sessionStorage.getItem(key)) return; } catch (e) { return; }
+    fetch('/wp-json/mosta/v1/rev/' + parts[0], { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.rev && j.rev !== parts[1]) { try { sessionStorage.setItem(key, '1'); } catch (e) {} location.reload(); }
+    }).catch(function () {});
+  })();
   window.dataLayer = window.dataLayer || [];
   var ROOT = document.documentElement.getAttribute('data-root') || '';
   var IDX = location.protocol === 'file:' ? 'index.html' : '';
@@ -86,7 +99,7 @@
   if (ADS && !choice) {
     var bar = document.createElement('div');
     bar.className = 'cookie'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Cookie notice');
-    bar.innerHTML = '<p>We use cookies to measure our advertising. <a href="/privacy/">Privacy policy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
+    bar.innerHTML = '<p>We use cookies to measure our ads. <a href="/privacy/">Privacy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
     document.body.appendChild(bar);
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]'); if (!b) return;
