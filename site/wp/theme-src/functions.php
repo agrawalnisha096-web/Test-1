@@ -6,7 +6,7 @@
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
  */
 defined('ABSPATH') || exit;
-define('MOSTA_VER', '1.0.3');
+define('MOSTA_VER', '1.0.4');
 
 /* ---------- Theme setup ---------- */
 add_action('after_setup_theme', function () {
@@ -316,3 +316,27 @@ remove_action('wp_head', 'wp_shortlink_wp_head');
 remove_action('wp_head', 'rest_output_link_wp_head');
 remove_action('wp_head', 'wp_oembed_add_discovery_links');
 remove_action('template_redirect', 'rest_output_link_header', 11);
+
+/* ---------- Freshness check (Dec 2026) ----------
+ * GoDaddy forces a 31-day browser cache on pages. Each page carries its revision; the uncached REST API
+ * returns the live one. site.js compares them when a page came from the browser cache and reloads once if stale. */
+function mosta_rev($id) {
+    return MOSTA_VER . '-' . ($id ? (string) get_post_modified_time('U', true, $id) : '0');
+}
+add_action('wp_head', function () {
+    if (is_singular()) {
+        $id = get_queried_object_id();
+        echo '<meta name="mosta-rev" content="' . esc_attr($id . ':' . mosta_rev($id)) . '">' . "\n";
+    }
+}, 2);
+add_action('rest_api_init', function () {
+    register_rest_route('mosta/v1', '/rev/(?P<id>\d+)', [
+        'methods' => 'GET', 'permission_callback' => '__return_true',
+        'callback' => function (WP_REST_Request $r) {
+            $id = (int) $r['id'];
+            $res = new WP_REST_Response(['rev' => get_post_status($id) === 'publish' ? mosta_rev($id) : '']);
+            $res->header('Cache-Control', 'no-store');
+            return $res;
+        },
+    ]);
+});
