@@ -73,3 +73,4 @@ Every page has title, meta description and one H1 · test lead from every form r
 ## Update 2 Dec 2026: launched and reviewed
 - Site live (Coming Soon off, search engines allowed). Five review agents (mobile, content, CRO, SEO, accessibility) audited all 29 pages; fixes shipped as theme 1.0.2 + pages from commit f4d3dc4, verified by Claude in Chrome and from outside.
 - Open: lead emails not delivered (SPF only allows Microsoft 365; DMARC quarantine) - needs WP Mail SMTP via M365 or a sending service with DNS records; HTML browser cache is 31 days (GoDaddy/Cloudflare setting); tracking (GTM, GA4, Ads conversion, Clarity, consent) not yet installed.
+- 4 Dec 2026: theme 1.0.4 live. Pages carry a mosta-rev stamp; /wp-json/mosta/v1/rev/{id} (uncached, no-store) returns the live one; site.js reloads once when a browser-cached page is stale. Works around GoDaddy's forced 31-day browser cache. After content updates, still use Flush Cache.
