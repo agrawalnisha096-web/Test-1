@@ -89,3 +89,10 @@ Work in the Qubik Google Ads account, campaign "Search | AU | Automation & AI | 
 
 7. Report: final campaign name, goals shown, each ad group's new ad (ad strength), keyword URL changes, assets attached, anything Google flagged (policy, disapproved, limited).
 ```
+
+## Done (4 Dec 2026, by Claude in Chrome)
+- Campaign renamed "Search | AU | Mosta Group AI | Phase 2"; custom goal "Mosta leads" = Mosta lead form + Mosta phone click + Calls from ads (60s+); Maximize clicks with A$15 cap; Mon–Fri 7am–7pm Brisbane; UTM final URL suffix; auto-tagging on. No language setting exists on this campaign.
+- New Mosta RSA in AG1–AG7 (under review); all 12 Qubik ads paused. AG4 keyword URLs (Sydney 6, Melbourne 2, Perth/Adelaide/Australia 8). AG7 Finance automation with 7 exact keywords and keyword URLs.
+- Campaign assets: 4 Mosta sitelinks, 6 callouts, service snippet, call asset kept, business name "Mosta Group AI", Mosta logo from website. Negatives +3 (qubik, free course, chatgpt login).
+- Ads tag on site: AW-18559003494.
+- Still blocking: advertiser verification (account owner), ad/asset review. Campaign remains paused.
