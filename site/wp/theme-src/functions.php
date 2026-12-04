@@ -6,7 +6,7 @@
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
  */
 defined('ABSPATH') || exit;
-define('MOSTA_VER', '1.0.4');
+define('MOSTA_VER', '1.0.5');
 
 /* ---------- Theme setup ---------- */
 add_action('after_setup_theme', function () {
@@ -339,4 +339,14 @@ add_action('rest_api_init', function () {
             return $res;
         },
     ]);
+});
+
+/* ---------- Email (Dec 2026) ----------
+ * Send as "Mosta Group AI <wordpress@mostagroup.com>" and set the envelope sender to the same address,
+ * so SPF (with include:secureserver.net for GoDaddy's servers) aligns with the From domain and DMARC passes. */
+add_filter('wp_mail_from_name', function () { return 'Mosta Group AI'; });
+add_action('phpmailer_init', function ($m) {
+    if (empty($m->Sender) && !empty($m->From)) {
+        $m->Sender = $m->From;
+    }
 });
