@@ -18,3 +18,7 @@ Context: all four documents say they were written without seeing the live site. 
 - Adapt: merge the opportunity assessment into the existing scorecard; add new problem cards instead of replacing; nav changes only when the pages exist; keep "free" wording; don't require work email.
 - Don't: AI-generated hero images; replacing the six problem pages; second quiz; 15-page use-case library now; A/B testing at current traffic.
 - Ask Dominic: 8 questions (end of this document).
+
+## Dominic's answers (5 Dec) and what was built (theme 1.0.7)
+1 Free prototype wording: yes · 2 Price range: yes · 3 Prospects: retail/wholesale/importing/manufacturing; finance broking/insurance broking/investment advice · 4 Finance broking page: yes · 5 Savings-backed terms: leave off · 6 Team: Dominic and Tomas (details pending) · 7 No direct booking yet (Dominic; later maybe Amanda) · 8 Hero: real anonymised dashboard screenshot.
+Built: 5-stage engagement journey + price range sitewide, new FAQs (see it first, no budget, data), home hero (outcome-led, real screenshot), review page copy, /solutions/revenue-intelligence/ (7th problem, first in picker), /industries/ + finance-and-insurance-broking + wholesale-and-manufacturing, integrations section, menu: Industries + Case studies (Contact stays in footer/top bar).
