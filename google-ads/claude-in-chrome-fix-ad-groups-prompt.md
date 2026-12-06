@@ -31,3 +31,8 @@ Shared descriptions: "Business advisers who build AI and automation into the sys
 5. After all new groups are saved: REMOVE the old ad groups AG3, AG4, AG5 and AG6 (ad group → Edit → Remove). Don't remove AG1, AG2 or AG7.
 6. Wait 10 minutes, refresh, and report every new ad's status and any keyword not "Eligible"/"Not eligible: campaign paused".
 ```
+
+## Result (6 Dec 2026)
+- Part 1 found no other-domain item (no ad-group assets, suffixes, templates or mobile URLs; Google gives no evidence).
+- Part 2 built AG3b, AG5b, AG6b, AG4b Brisbane, AG4c Sydney, AG4d Melbourne, AG4e Australia-wide (exact keywords, no keyword URLs). All new ads show only "campaign paused" (no disapproval).
+- Removing old AG3–AG6 was blocked by Chrome's permission check: to be removed by hand.
