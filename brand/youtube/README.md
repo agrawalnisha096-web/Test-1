@@ -35,7 +35,7 @@ Start with a free Business Improvement Review at mostagroup.com.
 
 ### Keywords (Settings → Channel → Basic info)
 
-AI consultant Brisbane, AI automation, business automation, dashboards, Power BI alternative, Xero automation, month-end reporting, AI for small business, AI for wholesale, AI for insurance brokers, Mosta Group AI
+AI consultant Brisbane, AI automation, business automation, dashboards, Xero automation, month-end reporting, AI for small business, AI for wholesale, AI for insurance brokers, Mosta Group AI
 
 ### Upload defaults (Settings → Upload defaults)
 
