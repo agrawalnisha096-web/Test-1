@@ -1,0 +1,8 @@
+home https://perimattic.com/
+service https://perimattic.com/what-we-do/ai-development-services/
+blogpost https://perimattic.com/advantages-of-bespoke-software/
+connector https://perimattic.com/products/erpplugs/connectors/odoo-shopify/
+managestacks https://perimattic.com/products/managestacks/applications/ghost/
+connhub https://perimattic.com/products/erpplugs/connectors/
+casestudy https://perimattic.com/case-studies/how-a-custom-ai-system-reduced-manual-document-processing-by-67/
+blogindex https://perimattic.com/blog/

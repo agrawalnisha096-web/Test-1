@@ -1,0 +1,26 @@
+ID,Priority,Workstream,Task,Owner,Depends on,Status,Window,Success metric
+P0-1,P0,Data,"Get GSC 12-mo Pages/Queries/Page×Query, GA4 landing×lead, CrUX/PSI, backlink export",[Analytics],Access,Not started,Week 1,Exports received
+P0-2,P0,Internal links,Footer: link canonical ERP calculator; 301 two duplicate variants,[Dev],,Not started,Week 1,0 links to non-canonical URLs
+P0-3,P0,Internal links,Repoint 56 redirected + 10 dead internal links (see data CSV),[Content/SEO],,Not started,Week 2,0 internal 3xx/4xx in recrawl
+P0-4,P0,Technical,Single-hop 301 http/www; 301 */index.html; HSTS + security headers; charset on /tools/,[Web/Infra],,Not started,Week 1,All variants one 301; headers present
+P0-5,P0,Performance,Defer Meta/LinkedIn/Bing/Clarity; identify/remove k.perimattic.com array.js,[Analytics] + [Dev],Marketing sign-off,Not started,Week 2,Mobile TBT <600ms (lab) on home/service/blog
+P0-6,P0,On-page,"Fix &amp; titles/desc, 267 H1 spacing artefacts, homepage copy typo, 404 template tags",[Dev] + [Content/SEO],,Not started,Week 2,0 occurrences in recrawl
+P0-7,P0,E-E-A-T/Entity,Fact sheet; verify or remove partner/ISO badges; align founding year + Clutch rating,[Product Marketing] + [Leadership],,Not started,Week 2,Every badge links to proof
+P1-1,P1,Strategy,Domain strategy decision per product line (keep / prune / own domain),[Leadership] + [Content/SEO],P0-1,Not started,Day 30,Signed-off decision memo
+P1-2,P1,Internal links,Indexable static blog pagination or topic hubs; 301 legacy /page/N/,[Dev],,Not started,Day 30,All posts ≤3 clicks from home
+P1-3,P1,Performance,"Blog images: srcset, AVIF/WebP, dimensions, priority hero, main CDN",[Dev],,Not started,Day 30,Blog mobile LCP <2.5s
+P1-4,P1,Performance,Paginate connector hub + ManageStacks categories; no prefetch on grids; code-split product chunk,[Dev],,Not started,Day 30,"Hub mobile TBT <1s, DOM <3,000"
+P1-5,P1,Sitemap,Content-driven lastmod = dateModified; drop changefreq/priority,[Dev],,Not started,Day 30,0 lastmod mismatches
+P1-6,P1,Content,Cannibalization fixes per §7.4,[Content/SEO],P0-1,Not started,Day 30,One ranking URL per head topic
+P1-7,P1,Content,Consolidate 44 near-duplicate pairs,[Content/SEO] + [Product Marketing],,Not started,Day 30,0 pairs >50% similar
+P1-8,P1,E-E-A-T,Author pages + engineer bylines + Person schema sameAs,[Content/SEO],,Not started,Day 30,≥5 authors with profiles
+P1-9,P1,Off-page,Correct G2/Brandfetch/BuiltIn/Crunchbase; expand sameAs,[Product Marketing],P0-7,Not started,Day 30,Profiles match fact sheet
+P1-10,P1,Internal links,Fix AI Interview island; schema on /products/,[Dev],,Not started,Day 30,0 URLs unreachable from home
+P2-1,P2,Strategy,Execute product-domain decision with 1:1 301 map,[Dev] + [Content/SEO],P1-1,Not started,Day 60-90,Product traffic ≥90% baseline in 90 days
+P2-2,P2,Content,"Restart editorial 4–6/month, refresh pos 5–20 posts first",[Content/SEO],P0-1,Not started,Day 60-90,Non-brand clicks to services up QoQ
+P2-3,P2,E-E-A-T,≥5 named case studies with quotes/diagrams; Article schema,[Product Marketing],,Not started,Day 60-90,5 named case studies live
+P2-4,P2,Off-page,Original-data benchmark + digital PR,[Content/SEO] + [PR],,Not started,Day 90,≥10 editorial referring domains
+P2-5,P2,Off-page,"Review programme: Clutch ≥15, G2 ≥10",[Product Marketing],,Not started,Day 180,Counts reached
+P2-6,P2,AEO/GEO,GA4 AI-referral channel + monthly prompt panel,[Analytics],,Not started,Day 60,Baseline + monthly trend
+P2-7,P2,On-page,Per-page OG images; trim 69 long descriptions; heading skips; alt text; replace stock photos,[Dev] + [Content/SEO],,Not started,Day 90,Recrawl clean
+P2-8,P2,AEO/GEO,"llms.txt: fill 6 blank titles; add case studies, industries, guides",[Dev],,Not started,Day 60,0 blank entries

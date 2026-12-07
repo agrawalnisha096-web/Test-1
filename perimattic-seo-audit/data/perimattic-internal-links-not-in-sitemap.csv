@@ -1,0 +1,108 @@
+linked_url,http_status,redirects_to,final_status,linking_pages_count,example_linking_pages
+https://perimattic.com/tools/manufacturing/erp-implementation-calculator/,200,,,1400,https://perimattic.com/ https://perimattic.com/about/ https://perimattic.com/advantages-of-bespoke-software/
+https://perimattic.com/products/erpplugs/docs/api-reference/,200,,,280,https://perimattic.com/products/erpplugs/ https://perimattic.com/products/erpplugs/connectors/acumatica-amazon/ https://perimattic.com/products/erpplugs/connectors/acumatica-ebay/
+https://perimattic.com/products/erpplugs/docs/getting-started/,200,,,280,https://perimattic.com/products/erpplugs/ https://perimattic.com/products/erpplugs/connectors/acumatica-amazon/ https://perimattic.com/products/erpplugs/connectors/acumatica-ebay/
+https://perimattic.com/products/erpplugs/migrations/busy-to-tally/,200,,,11,https://perimattic.com/products/erpplugs/ https://perimattic.com/products/erpplugs/connectors/busy-amazon-india/ https://perimattic.com/products/erpplugs/connectors/busy-bigbasket/
+https://perimattic.com/products/erpplugs/migrations/tally-to-zoho-books/,200,,,3,https://perimattic.com/products/erpplugs/ https://perimattic.com/products/erpplugs/erp/tally/ https://perimattic.com/products/erpplugs/erp/zoho/
+https://perimattic.com/products/erpplugs/migrations/zoho-books-to-tally/,200,,,3,https://perimattic.com/products/erpplugs/ https://perimattic.com/products/erpplugs/erp/tally/ https://perimattic.com/products/erpplugs/erp/zoho/
+https://perimattic.com/products/erpplugs/migrations/quickbooks-to-odoo/,200,,,2,https://perimattic.com/products/erpplugs/ https://perimattic.com/products/erpplugs/erp/odoo/
+https://perimattic.com/page/2/,200,,,1,https://perimattic.com/blog/
+https://perimattic.com/page/33/,200,,,1,https://perimattic.com/blog/
+https://perimattic.com/products/managestacks/applications/nginx-proxy-manager/,200,,,1,https://perimattic.com/products/managestacks/tools/jwt-decoder/
+https://perimattic.com/whitepapers/10-quick-wins-automate-without-developers.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/ai-automation-implementation-roadmap.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/ai-driven-exploration-redefining-energy-discovery-and-reservoir-management.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/ai-generated-threats-ai-powered-defense.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/ai-in-clinical-trials.pdf,200,,,1,https://perimattic.com/white-papers/ai-healthcare-whitepapers/
+https://perimattic.com/whitepapers/ai-in-credit-risk-assessment.pdf,200,,,1,https://perimattic.com/white-papers/ai-finance-whitepapers/
+https://perimattic.com/whitepapers/ai-in-decision-intelligence.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/ai-in-network-optimization.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/ai-in-regulatory-compliance.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/ai-powered-business-transformation.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/ai-powered-diagnostics.pdf,200,,,1,https://perimattic.com/white-papers/ai-healthcare-whitepapers/
+https://perimattic.com/whitepapers/ai-risk-governance.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/automation-of-chemical-manufacturing-whitepaper.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/blockchain-ai-the-new-era-of-transparent-supply-chains.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/claim-processing-whitepaper.pdf,200,,,1,https://perimattic.com/white-papers/ai-insurance-whitepapers/
+https://perimattic.com/whitepapers/digital-twins-in-automotive-design-and-simulation.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/enterprise-ai-architecture.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/explainable-ai-in-finance-whitepaper.pdf,200,,,1,https://perimattic.com/white-papers/ai-finance-whitepapers/
+https://perimattic.com/whitepapers/generative-ai-for-policy-customization.pdf,200,,,1,https://perimattic.com/white-papers/generative-ai-whitepapers/
+https://perimattic.com/whitepapers/generative-ai-in-contract-management.pdf,200,,,1,https://perimattic.com/white-papers/legal-ai-whitepapers/
+https://perimattic.com/whitepapers/hallucination-to-accuracy.pdf,200,,,1,https://perimattic.com/white-papers/generative-ai-whitepapers/
+https://perimattic.com/whitepapers/multimodal-ai-assistants.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/personalized-treatment-planning-with-ai.pdf,200,,,1,https://perimattic.com/white-papers/ai-healthcare-whitepapers/
+https://perimattic.com/whitepapers/predictive-legal-analytics.pdf,200,,,1,https://perimattic.com/white-papers/legal-ai-whitepapers/
+https://perimattic.com/whitepapers/reinvention-of-risk-claims-and-customer-experience.pdf,200,,,1,https://perimattic.com/white-papers/ai-insurance-whitepapers/
+https://perimattic.com/whitepapers/smart-factories-in-consumer-electronics.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/supply-chain-management.pdf,200,,,1,https://perimattic.com/white-papers/enterprise-ai-whitepapers/
+https://perimattic.com/whitepapers/the-future-of-digital-visibility-in-the-ai-era.pdf,200,,,1,https://perimattic.com/white-papers/generative-ai-whitepapers/
+https://perimattic.com/whitepapers/the-rise-of-autonomous-investment-strategies.pdf,200,,,1,https://perimattic.com/white-papers/ai-finance-whitepapers/
+https://perimattic.com/whitepapers/thinking-machines-rise-initiative-meets-intelligence.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/whitepapers/zero-touch-operations.pdf,200,,,1,https://perimattic.com/white-papers/agentic-ai/
+https://perimattic.com/what-we-do/digital-transformation-services/,301,/what-we-do/application-modernization-services/,200,12,https://perimattic.com/business-transformation-vs-digital-transformation/ https://perimattic.com/challenges-of-digital-transformation-in-banking/ https://perimattic.com/digital-transformation-in-government/
+https://perimattic.com/what-we-do/machine-learning-development-company/,301,/what-we-do/ai-development-services/,200,11,https://perimattic.com/ai-in-debt-collection/ https://perimattic.com/best-ai-tools-for-enhancing-digital-banking/ https://perimattic.com/blog-best-programming-languages-for-enterprise-ai-development/
+https://perimattic.com/products/erpplugs/industries/,301,/products/erpplugs/,200,8,https://perimattic.com/products/erpplugs/industries/ecommerce/ https://perimattic.com/products/erpplugs/industries/enterprise/ https://perimattic.com/products/erpplugs/industries/food-hospitality/
+https://perimattic.com/what-we-do/mobile-app-development-services/,301,/what-we-do/saas-platform-development/,200,8,https://perimattic.com/digital-transformation-in-retail/ https://perimattic.com/e-commerce-app-development-cost/ https://perimattic.com/enterprise-mobile-app-development-cost/
+https://perimattic.com/what-we-do/ai-chatbot-development-company/,301,/what-we-do/ai-agent-development-services/,200,7,https://perimattic.com/ai-app-development-cost/ https://perimattic.com/business-transformation-vs-digital-transformation/ https://perimattic.com/digital-transformation-in-government/
+https://perimattic.com/products/brandnata/brand-sentiment-analysis-tool/,301,https://perimattic.com/products/brandnata/tools/brand-sentiment-calculator/,200,6,https://perimattic.com/how-to-do-social-media-sentiment-analysis/ https://perimattic.com/how-to-use-sentiment-analysis-for-brand-building/ https://perimattic.com/monkeylearn-alternatives/
+https://perimattic.com/what-we-do/ai-observability-services/,301,/products/perimattic-ai-suite/,200,6,https://perimattic.com/blog-best-programming-languages-for-enterprise-ai-development/ https://perimattic.com/enterprise-ai-transformation/ https://perimattic.com/lora-vs-qlora-vs-full-fine-tuning-choosing-the-right-approach/
+https://perimattic.com/what-we-do/ui-ux-development-services/,301,/what-we-do/saas-platform-development/,200,6,https://perimattic.com/custom-crm-development-cost/ https://perimattic.com/e-commerce-app-development-cost/ https://perimattic.com/fintech-app-development-cost/
+https://perimattic.com/what-we-do/ai-integration-services/,301,/what-we-do/ai-development-services/,200,5,https://perimattic.com/agentic-ai-for-enterprise/ https://perimattic.com/ai-integration-cost/ https://perimattic.com/enterprise-ai-transformation/
+https://perimattic.com/what-we-do/custom-software-development/,301,/what-we-do/saas-platform-development/,200,5,https://perimattic.com/advantages-of-bespoke-software/ https://perimattic.com/ai-use-cases-in-automotive-industry/ https://perimattic.com/capex-vs-opex-software-development/
+https://perimattic.com/what-we-do/enterprise-ai-development-company/,301,/what-we-do/ai-development-services/,200,5,https://perimattic.com/ai-in-debt-collection/ https://perimattic.com/edge-ai-use-cases/ https://perimattic.com/in-house-vs-outsourcing-software-development/
+https://perimattic.com/what-we-do/generative-ai-development-company/,301,/what-we-do/ai-development-services/,200,5,https://perimattic.com/agentic-ai-vs-generative-ai/ https://perimattic.com/generative-ai-chatbot/ https://perimattic.com/generative-ai-use-cases-in-customer-service/
+https://perimattic.com/what-we-do/nlp-development-services/,301,/what-we-do/ai-development-services/,200,5,https://perimattic.com/ai-use-cases-in-automotive-industry/ https://perimattic.com/cost-of-implementing-ai-in-healthcare/ https://perimattic.com/digital-transformation-in-media-and-entertainment-industry/
+https://perimattic.com/what-we-do/mlops-services/,301,/what-we-do/ai-development-services/,200,4,https://perimattic.com/blog-best-programming-languages-for-enterprise-ai-development/ https://perimattic.com/lora-vs-qlora-vs-full-fine-tuning-choosing-the-right-approach/ https://perimattic.com/vector-database-showdown-pinecone-vs-weaviate-for-enterprise-ai/
+https://perimattic.com/what-we-do/predictive-analytics-services/,301,/what-we-do/manufacturing-data-analytics-solutions/,200,4,https://perimattic.com/edge-ai-use-cases/ https://perimattic.com/generative-ai-use-cases-in-customer-service/ https://perimattic.com/predictive-analytics-in-manufacturing-industry/
+https://perimattic.com/products/brandnata/,301,https://perimattic.com/what-we-do/ai-development-services/,200,3,https://perimattic.com/best-ai-brand-monitoring-tools/ https://perimattic.com/brand-intelligence-software/ https://perimattic.com/social-media-sentiment-analysis-tools/
+https://perimattic.com/what-we-do/erp-software-development-services/,301,/what-we-do/manufacturing-erp-development/,200,3,https://perimattic.com/benefits-of-erp-inventory-management-system/ https://perimattic.com/erp-software-development-cost/ https://perimattic.com/legacy-system-modernization-strategies/
+https://perimattic.com/what-we-do/software-development-company/,301,/what-we-do/saas-platform-development/,200,3,https://perimattic.com/how-much-does-custom-software-development-cost/ https://perimattic.com/how-much-does-it-cost-to-hire-a-software-developer/ https://perimattic.com/how-to-choose-custom-software-development-company/
+https://perimattic.com/what-we-do/software-product-development-company/,301,/what-we-do/mvp-development-services/,200,3,https://perimattic.com/how-much-does-it-cost-to-redesign-a-website/ https://perimattic.com/in-house-vs-outsourcing-software-development/ https://perimattic.com/web-development-security-checklist/
+https://perimattic.com/tools/erp/erp-implementation-calculator/,301,https://perimattic.com/products/erpplugs/,200,2,https://perimattic.com/tools/software/construction-project-management-cost-calculator/ https://perimattic.com/tools/software/inventory-management-software-calculator/
+https://perimattic.com/what-we-do/ai-poc-development-services/,301,/what-we-do/ai-development-services/,200,2,https://perimattic.com/how-to-build-ai-software/ https://perimattic.com/top-10-ai-development-companies/
+https://perimattic.com/what-we-do/ai-testing-validation-services/,301,/what-we-do/ai-development-services/,200,2,https://perimattic.com/how-to-build-ai-software/ https://perimattic.com/what-is-ai-development/
+https://perimattic.com/what-we-do/erpnext-development-services/,301,/what-we-do/manufacturing-erp-development/,200,2,https://perimattic.com/inventory-software-cost/ https://perimattic.com/tools/software/cloud-cost-calculator/
+https://perimattic.com/what-we-do/it-consulting-services/,301,/what-we-do/,200,2,https://perimattic.com/tools/software/it-support-cost-calculator/ https://perimattic.com/tools/software/managed-it-pricing-calculator/
+https://perimattic.com/what-we-do/llm-development-services/,301,/what-we-do/llm-fine-tuning-services/,200,2,https://perimattic.com/lora-vs-qlora-vs-full-fine-tuning-choosing-the-right-approach/ https://perimattic.com/vector-database-showdown-pinecone-vs-weaviate-for-enterprise-ai/
+https://perimattic.com/what-we-do/vector-database-development/,301,/what-we-do/ai-development-services/,200,2,https://perimattic.com/how-to-build-ai-agent/ https://perimattic.com/how-to-build-ai-software/
+https://perimattic.com/what-we-do/website-development-company/,301,/what-we-do/saas-platform-development/,200,2,https://perimattic.com/progressive-web-app-development-cost/ https://perimattic.com/web-development-security-checklist/
+http://perimattic.com/cost-of-procore-construction-software/,301,https://perimattic.com/cost-of-procore-construction-software/,200,1,https://perimattic.com/property-management-software-prices/
+https://perimattic.com/ai-development-services/,301,https://perimattic.com/what-we-do/ai-development-services/,200,1,https://perimattic.com/data-engineering-services-cost/
+https://perimattic.com/blog-ai-development-cost/,301,https://perimattic.com/ai-development-cost/,200,1,https://perimattic.com/what-is-ai-development/
+https://perimattic.com/blog/how-to-build-an-ai-agent/,301,https://perimattic.com/how-to-build-ai-agent/,200,1,https://perimattic.com/how-to-build-ai-software/
+https://perimattic.com/cloud-architecting-deployment/,301,https://perimattic.com/what-we-do/,200,1,https://perimattic.com/aws-vs-snowflake/
+https://perimattic.com/cloud-management-services/,301,https://perimattic.com/what-we-do/,200,1,https://perimattic.com/aws-vs-snowflake/
+https://perimattic.com/compare/intellyx-vs-mes/,301,https://perimattic.com/products/perimattic-intellyx/compare/intellyx-vs-mes/,200,1,https://perimattic.com/mes-vs-manufacturing-intelligence-platform/
+https://perimattic.com/products/ai-receptionist/dental-office/,301,https://perimattic.com/products/ai-receptionist/dentists/,200,1,https://perimattic.com/industries/ai-for-healthcare/
+https://perimattic.com/products/whatsapp-automation/,301,https://perimattic.com/products/erpplugs/,200,1,https://perimattic.com/tools/software/sms-character-counter/
+https://perimattic.com/products/whatsapp-automation/tools/whatsapp-link-generator/,301,https://perimattic.com/products/erpplugs/tools/whatsapp-link-generator/,200,1,https://perimattic.com/tools/software/sms-character-counter/
+https://perimattic.com/products/whatsapp-automation/tools/whatsapp-qr-code-generator/,301,https://perimattic.com/products/erpplugs/tools/whatsapp-qr-code-generator/,200,1,https://perimattic.com/tools/software/sms-character-counter/
+https://perimattic.com/tools/software/ai-roi-calculator,301,/tools/software/ai-roi-calculator/,200,1,https://perimattic.com/products/perimattic-intellyx/
+https://perimattic.com/top-10-benefits-of-cloud-computing-to-businesses/,301,https://perimattic.com/cloud-computing-for-small-business/,200,1,https://perimattic.com/benefits-of-cloud-managed-services-providers/
+https://perimattic.com/what-we-do/ai-model-optimization-services/,301,/what-we-do/ai-development-services/,200,1,https://perimattic.com/top-10-ai-development-companies/
+https://perimattic.com/what-we-do/ai-readiness-assessment/,301,/what-we-do/ai-consulting-services/,200,1,https://perimattic.com/enterprise-ai-transformation/
+https://perimattic.com/what-we-do/azure-devops-consulting-services/,301,/what-we-do/devops-platform-engineering-services/,200,1,https://perimattic.com/dev-sec-ops-services-building-security-into-your-ci-cd-pipeline/
+https://perimattic.com/what-we-do/business-process-automation-services/,301,/what-we-do/application-modernization-services/,200,1,https://perimattic.com/robotic-process-automation-trends/
+https://perimattic.com/what-we-do/dapp-development-company/,301,/what-we-do/saas-platform-development/,200,1,https://perimattic.com/dapp-development-cost/
+https://perimattic.com/what-we-do/deep-learning-development-services/,301,/what-we-do/ai-development-services/,200,1,https://perimattic.com/digital-transformation-in-retail/
+https://perimattic.com/what-we-do/e-commerce-app-development-services/,301,/what-we-do/saas-platform-development/,200,1,https://perimattic.com/web-development-security-checklist/
+https://perimattic.com/what-we-do/enterprise-devops-consulting-services/,301,/what-we-do/devops-platform-engineering-services/,200,1,https://perimattic.com/dev-sec-ops-services-building-security-into-your-ci-cd-pipeline/
+https://perimattic.com/what-we-do/financial-software-development-services/,301,/what-we-do/ai-development-services/,200,1,https://perimattic.com/fintech-app-development-cost/
+https://perimattic.com/what-we-do/hr-software-development-company/,301,/what-we-do/saas-platform-development/,200,1,https://perimattic.com/ai-recruitment-case-study/
+https://perimattic.com/what-we-do/logistics-software-development-services/,301,/what-we-do/supply-chain-software-development/,200,1,https://perimattic.com/ai-automation-for-logistics-companies/
+https://perimattic.com/what-we-do/oil-and-gas-software-development-services/,301,/what-we-do/industrial-iot-software-development/,200,1,https://perimattic.com/digital-transformation-in-oil-and-gas/
+https://perimattic.com/what-we-do/saas-development-services/,301,/what-we-do/saas-platform-development/,200,1,https://perimattic.com/cost-of-technical-debt/
+https://perimattic.com/what-we-do/supply-chain-software-development-service/,301,/what-we-do/supply-chain-software-development/,200,1,https://perimattic.com/benefits-of-iot-in-supply-chain/
+https://perimattic.com/what-we-do/telemedicine-app-development-company/,301,/what-we-do/saas-platform-development/,200,1,https://perimattic.com/cost-of-telehealth-implementation/
+https://www.perimattic.com/,301,https://perimattic.com/,200,1,https://perimattic.com/ai-transformation-roadmap/
+https://perimattic.com/adopting-devops-culture-and-practice/,404,,,1,https://perimattic.com/internal-developer-platforms/
+https://perimattic.com/devops-deployment-streamlined-software-delivery/,404,,,1,https://perimattic.com/internal-developer-platforms/
+https://perimattic.com/fintech-app-development-cost/facia.io/solution/kyc-verification/,404,,,1,https://perimattic.com/fintech-app-development-cost/
+https://perimattic.com/cloud-computing-a-better-storage-for-your-big-data/,410,,,1,https://perimattic.com/aws-vs-snowflake/
+https://perimattic.com/cloud-computing-in-healthcare/,410,,,1,https://perimattic.com/case-studies/ai-powered-lung-disease-detection-for-a-healthcare-provider-in-india/
+https://perimattic.com/cloud-computing-tools/,410,,,1,https://perimattic.com/cloud-computing-for-small-business/
+https://perimattic.com/devops-in-the-cloud/,410,,,1,https://perimattic.com/aws-vs-snowflake/
+https://perimattic.com/how-devops-improves-productivity/,410,,,1,https://perimattic.com/internal-developer-platforms/
+https://perimattic.com/products/brandnata/brand-monitoring-tool/,410,,,1,https://perimattic.com/what-is-brand-monitoring/
+https://perimattic.com/products/whatsapp-automation/whatsapp-business-api-pricing/,410,,,1,https://perimattic.com/tools/software/sms-character-counter/
