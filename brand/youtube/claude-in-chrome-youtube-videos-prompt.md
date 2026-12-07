@@ -1,9 +1,9 @@
-I'm signed in to YouTube Studio for the **Mosta Group AI** channel in this Chrome window. Please upload and publish our first three videos, with titles, descriptions, thumbnails and a playlist.
+I'm signed in to YouTube Studio for our channel (@MostaGroup_AI, currently named "MostaGroup") in this Chrome window. Please upload and publish our first three videos, with titles, descriptions, thumbnails and a playlist.
 
 ## Ground rules
 - Never type, read or ask for a password, API key or verification code. If YouTube asks for phone verification or a sign-in, stop and ask me to do it.
 - Never enter payment details, and never accept terms of service or agreements for me.
-- Work only on the Mosta Group AI channel. Don't change or delete any other video or setting.
+- Work only on the @MostaGroup_AI channel. Don't change or delete any other video or setting.
 - If a step doesn't match these instructions, stop and tell me rather than guessing.
 
 ## Files

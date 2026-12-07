@@ -13,7 +13,7 @@ Banner source: `src/banner.html` (Montserrat from @fontsource/montserrat, render
 ## Channel details
 
 - **Name:** Mosta Group AI
-- **Handle:** @mostagroupai (fallback @mostagroup-ai, then @mostagroupaustralia)
+- **Handle:** @MostaGroup_AI (channel ID UCYupyc37tGRbiiTqqKbS3AQ). Live 7 December 2026; display name currently "MostaGroup"
 - **Country:** Australia
 - **Contact email:** a mostagroup.com address chosen by the user (not stored in this public repo)
 
