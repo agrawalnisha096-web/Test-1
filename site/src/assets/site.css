@@ -553,7 +553,8 @@ html:not(.js) .burger{display:none}
 .scr .ch{display:block;width:100%;flex:1;min-height:0}
 .scr .ch .g{stroke:#E3E8F1;stroke-width:1;vector-effect:non-scaling-stroke}
 .scr .ch .fz{fill:#F2F5FB}
-.scr .ch .ln{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:hcDraw 1.6s .6s cubic-bezier(.4,0,.2,1) forwards}
+.scr .ch .ln{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.scr .ch{animation:hkReveal 1.6s .6s cubic-bezier(.4,0,.2,1) both}
 .scr .ch .fl{fill:none;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-dasharray:3 3;opacity:0;animation:hcFade .5s 2s forwards}
 .ch .m{stroke:#B0306A}.ch .t{stroke:#2F8C8C}.ch .y{stroke:#D9A21B}.ch .r{stroke:#5B8CFF}.ch .c{stroke:var(--cyan)}
 .scr .pb{flex:1;display:flex;align-items:flex-end;gap:5%;padding-top:.6em}
@@ -631,3 +632,24 @@ html:not(.js) .burger{display:none}
   .home-hero6 .ws-lap .scr{font-size:1.5cqw}
   .home-hero6 .hc-cap{text-align:left;font-size:12px}
 }
+/* Mobile hook card at the top of the home hero */
+.hook{display:none}
+@media (max-width:900px){
+  .home-hero6{padding-top:18px}
+  .home-hero6 .hero-copy{gap:14px}
+  .home-hero6 .eyebrow-line{font-size:14px}
+  .home-hero6 h1{font-size:clamp(28px,7.6vw,34px)}
+  .home-hero6 .lead{font-size:16px;line-height:1.55}
+  .hook{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(22,38,77,.08);margin-bottom:6px;animation:hcIn .6s .1s both}
+  .hk-num{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;align-items:end;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .hk-num small{grid-column:1/-1;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .hk-num b{font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .hk-num svg{width:100%;height:26px;margin-bottom:4px}
+  .hk-num path{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+  .hk-num svg{animation:hkReveal 1.2s .4s ease both}
+  .hook p{margin:0;font-size:15px;line-height:1.4;color:var(--text)}
+  .hook p b{color:var(--navy)}
+  .hk-tag{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+}
+@keyframes hkReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.hook,.hk-num svg,.scr .ch{animation:none!important;clip-path:none!important}}

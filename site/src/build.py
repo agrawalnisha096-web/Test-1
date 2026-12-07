@@ -1020,7 +1020,8 @@ def build_home():
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
     body = f'''<section class="hero home-hero6">{hero_sky()}<div class="win" aria-hidden="true"></div><div class="wrap">
-<div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
+<div class="hero-copy"><div class="hook"><div class="hk-num" aria-hidden="true"><small>Profit &middot; last fortnight</small><b data-count="148" data-pre="$" data-suf="k">$148k</b><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 18 L14 12 L28 15 L42 8 L57 11 L71 5 L85 8 L100 6" pathLength="1"/></svg></div><p><b>Do you know yours?</b> Or are you waiting for month-end to find out?<span class="hk-tag">Example dashboard, sample data</span></p></div>
+<p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
 <div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-ghost" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
