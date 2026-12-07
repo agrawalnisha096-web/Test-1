@@ -949,7 +949,7 @@ def hero_scene():
             '<div class="kps">' + ''.join(kpi(v) for v in ('$3.58M', '$1.88M', '35,133 h', '$626k')) + '</div>'
             '<div class="row2"><div class="pn">' + sk('50%') + line_svg([('m', [12, 13, 12.6, 13.4, 13.1, 13.8, 13.5, 14]), ('t', [10, 10.4, 10.2, 10.6, 10.5, 10.8, 10.7, 11]), ('y', [2, 2.3, 2.2, 2.6, 2.4, 2.9, 2.7, 3])], 0, 16, fc=[[14.2, 14.5, 14.4], [11.1, 11.3, 11.2], [3.1, 3.3, 3.2]]) + '</div>'
             '<div class="pn nar">' + ''.join(sk(w) for w in ('80%', '60%', '90%', '50%', '85%', '70%')) + '</div></div>'
-            '<div class="pn tb">' + ''.join(f'<span>{sk("22%")}{sk("10%")}{sk("12%")}{sk("10%")}{sk("12%")}</span>' for _ in range(4)) + '</div></div>')
+            '<div class="pn tb">' + ''.join(f'<span>{sk("22%")}{sk("10%")}{sk("12%")}{sk("10%")}{sk("12%")}</span>' for _ in range(3)) + '</div></div>')
 
     # centre: profitability overview (dark)
     bars = [812, 783, 649, 441, 309, 248, 172, 120, 64, 31]
@@ -966,7 +966,7 @@ def hero_scene():
     right = (side('graph', 8, 5) + '<div class="mn"><div class="tt">NetSuite reconciliation</div>'
              '<div class="kps">' + ''.join(kpi(v) for v in ('10 / 11', '$78.1k', '&minus;$29.1k', 'July 26')) + '</div>'
              '<div class="row2"><div class="pn"><div class="pb">' + pairs + '</div></div><div class="pn nar">' + ''.join(f'<span class="li">{sk("60%")}{sk("20%")}</span>' for _ in range(6)) + '</div></div>'
-             '<div class="pn tb">' + ''.join(f'<span>{sk("14%")}{sk("12%")}{sk("12%")}{sk("12%")}<i class="ok">Reconciled</i></span>' for _ in range(4)) + '</div></div>')
+             '<div class="pn tb">' + ''.join(f'<span>{sk("14%")}{sk("12%")}{sk("12%")}{sk("12%")}<i class="ok">Reconciled</i></span>' for _ in range(3)) + '</div></div>')
 
     # laptop: clinic profitability (light, teal sidebar)
     stacks = ''.join(f'<span style="--d:{0.9 + j * .04:.2f}s"><em class="a" style="height:{a}%"></em><em class="b" style="height:{b}%"></em><em class="c" style="height:{c}%"></em></span>'
@@ -982,13 +982,10 @@ def hero_scene():
                      for dx, h, c in [(-40, 70, '#1F5F5A'), (-22, 104, '#237066'), (6, 118, '#1C5A55'), (30, 96, '#2A7A6E'), (46, 64, '#1F5F5A'), (-50, 44, '#2A7A6E'), (16, 76, '#2F8676')])
 
     return f'''<div class="ws" aria-hidden="true">
-<div class="ws-plant"><svg viewBox="0 0 100 130">{leaves}<rect x="34" y="114" width="32" height="16" rx="3" fill="#0B1430"/></svg></div>
 <div class="ws-mon l"><div class="scr lt">{left}</div><span class="neck"></span></div>
 <div class="ws-mon r"><div class="scr lt">{right}</div><span class="neck"></span></div>
 <div class="ws-mon c"><div class="scr dk">{centre}</div><span class="neck"></span><span class="foot"></span></div>
 <div class="ws-desk"></div>
-<div class="ws-kb"></div><div class="ws-mouse"></div>
-<div class="ws-book">{logo}<span>MostaGroup <b>AI</b></span></div>
 <div class="ws-lap"><div class="lscr"><div class="scr lt">{lap}</div></div><div class="lbase"></div></div>
 </div>'''
 
@@ -1003,7 +1000,7 @@ def hero_sky():
         for wy in range(600 - h + 14, 600, 18):
             for wx in range(x + 8, x + w - 8, 14):
                 r = rnd.random()
-                if r < .16:
+                if r < 0:
                     out.append(f'<rect x="{wx}" y="{wy}" width="6" height="8" class="{"w1" if r < .05 else "w2"}"/>')
         x += w + rnd.randint(4, 18)
     return '<svg class="sky" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' + ''.join(out) + '</svg>'
@@ -1022,10 +1019,10 @@ def build_home():
                 'Dashboards and reporting': 'Live numbers by site, customer or project, reconciled to your books.'}
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
-    body = f'''<section class="hero home-hero4 home-hero5">{hero_sky()}<div class="win" aria-hidden="true"></div><div class="wrap">
+    body = f'''<section class="hero home-hero6">{hero_sky()}<div class="win" aria-hidden="true"></div><div class="wrap">
 <div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
-<div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-line" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-ghost" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
 <div class="hero-art">{hero_scene()}<p class="hc-cap">Drawn from dashboards we&rsquo;ve built. Sample data.</p></div>
 </div></section>
