@@ -914,6 +914,101 @@ def hero_canvas():
 <div class="hc-card hc-rec"><span class="hc-ok"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span><b>Reconciled to NetSuite</b><small>10 of 11 months within 0.5%</small></span></div>
 </div>'''
 
+def hero_scene():
+    """Hero illustration in the spirit of the office photo: three monitors, laptop, desk and city view, all drawn
+    in the brand style. Numbers are sample data from dashboards we've built."""
+    import random
+    rnd = random.Random(7)
+    sk = lambda w='60%', c='': f'<i class="sk{(" " + c) if c else ""}" style="width:{w}"></i>'
+
+    def line_svg(series, lo, hi, w=200, h=70, fc=None, dark=False, cls=''):
+        n = len(series[0][1]) + (len(fc[0]) if fc else 0)
+        X = lambda i: round(4 + i * ((w - 8) / (n - 1)), 1)
+        Y = lambda v: round(h - 6 - (v - lo) * ((h - 14) / (hi - lo)), 1)
+        out = [f'<svg viewBox="0 0 {w} {h}" class="ch {cls}" preserveAspectRatio="none">']
+        for gy in (0.25, 0.5, 0.75):
+            out.append(f'<line x1="4" x2="{w - 4}" y1="{h * gy:.0f}" y2="{h * gy:.0f}" class="g"/>')
+        if fc:
+            k = len(series[0][1]) - 1
+            out.append(f'<rect x="{X(k)}" y="4" width="{w - 4 - X(k)}" height="{h - 10}" class="fz"/>')
+        for j, (c, vals) in enumerate(series):
+            out.append(f'<path d="M' + ' L'.join(f'{X(i)} {Y(v)}' for i, v in enumerate(vals)) + f'" class="ln {c}" pathLength="1"/>')
+            if fc:
+                k = len(vals) - 1
+                out.append(f'<path d="M' + ' L'.join(f'{X(k + i)} {Y(v)}' for i, v in enumerate([vals[-1]] + fc[j])) + f'" class="fl {c}"/>')
+        out.append('</svg>')
+        return ''.join(out)
+
+    rev = [905, 918, 897, 930, 942, 925, 951, 938, 960, 947, 972, 958]
+    cost = [801, 808, 795, 812, 820, 809, 826, 818, 831, 823, 839, 829]
+    side = lambda cls, n_items=7, act=2: f'<div class="sb {cls}"><b class="sbt"></b>' + ''.join(f'<i class="{"on" if i == act else ""}"></i>' for i in range(n_items)) + '</div>'
+    kpi = lambda v, cls='': f'<div class="kp {cls}">{sk("70%")}<b>{v}</b>{sk("45%", "s")}</div>'
+
+    # left: 6-week forecast (light, plum sidebar)
+    left = (side('plum', 8, 3) + '<div class="mn"><div class="tt">6-week forecast</div>'
+            '<div class="kps">' + ''.join(kpi(v) for v in ('$3.58M', '$1.88M', '35,133 h', '$626k')) + '</div>'
+            '<div class="row2"><div class="pn">' + sk('50%') + line_svg([('m', [12, 13, 12.6, 13.4, 13.1, 13.8, 13.5, 14]), ('t', [10, 10.4, 10.2, 10.6, 10.5, 10.8, 10.7, 11]), ('y', [2, 2.3, 2.2, 2.6, 2.4, 2.9, 2.7, 3])], 0, 16, fc=[[14.2, 14.5, 14.4], [11.1, 11.3, 11.2], [3.1, 3.3, 3.2]]) + '</div>'
+            '<div class="pn nar">' + ''.join(sk(w) for w in ('80%', '60%', '90%', '50%', '85%', '70%')) + '</div></div>'
+            '<div class="pn tb">' + ''.join(f'<span>{sk("22%")}{sk("10%")}{sk("12%")}{sk("10%")}{sk("12%")}</span>' for _ in range(4)) + '</div></div>')
+
+    # centre: profitability overview (dark)
+    bars = [812, 783, 649, 441, 309, 248, 172, 120, 64, 31]
+    centre = (side('ink', 8, 0) + '<div class="mn"><div class="tt">Overview</div>'
+              '<div class="hero-k"><div><small>Profit &middot; last fortnight</small><b class="big">$148k</b><span class="dn">&#9660; 1.8% vs prior</span>'
+              '<small class="m2">12-month profit</small><b class="mid">$3.71M</b></div><div class="pct"><b>15.7%</b><small>margin &middot; last fortnight</small></div></div>'
+              '<div class="kps five">' + ''.join(f'<div class="kp">{sk("70%")}<b>{v}</b></div>' for v in ('$0.94M', '15.7%', '52.4%', '9 / 12', '1,046')) + '</div>'
+              '<div class="row2"><div class="pn">' + sk('40%') + line_svg([('r', rev), ('c', cost)], 760, 1000, fc=[[968, 981, 975], [836, 842, 838]], dark=True, cls='main') + '</div>'
+              '<div class="pn hb">' + sk('45%') + ''.join(f'<span>{sk("26%")}<em style="--w:{v / 812 * 100:.0f}%;--d:{1.0 + j * .06:.2f}s"></em></span>' for j, v in enumerate(bars)) + '</div></div></div>')
+
+    # right: NetSuite reconciliation (light, graphite sidebar)
+    pairs = ''.join(f'<span><em class="o" style="--h:{h1}%;--d:{0.8 + j * .05:.2f}s"></em><em class="b" style="--h:{h2}%;--d:{0.83 + j * .05:.2f}s"></em></span>'
+                    for j, (h1, h2) in enumerate([(62, 66), (70, 68), (58, 61), (74, 72), (66, 70), (80, 78), (64, 66), (72, 75), (69, 67), (77, 80)]))
+    right = (side('graph', 8, 5) + '<div class="mn"><div class="tt">NetSuite reconciliation</div>'
+             '<div class="kps">' + ''.join(kpi(v) for v in ('10 / 11', '$78.1k', '&minus;$29.1k', 'July 26')) + '</div>'
+             '<div class="row2"><div class="pn"><div class="pb">' + pairs + '</div></div><div class="pn nar">' + ''.join(f'<span class="li">{sk("60%")}{sk("20%")}</span>' for _ in range(6)) + '</div></div>'
+             '<div class="pn tb">' + ''.join(f'<span>{sk("14%")}{sk("12%")}{sk("12%")}{sk("12%")}<i class="ok">Reconciled</i></span>' for _ in range(4)) + '</div></div>')
+
+    # laptop: clinic profitability (light, teal sidebar)
+    stacks = ''.join(f'<span style="--d:{0.9 + j * .04:.2f}s"><em class="a" style="height:{a}%"></em><em class="b" style="height:{b}%"></em><em class="c" style="height:{c}%"></em></span>'
+                     for j, (a, b, c) in enumerate([(rnd.randint(30, 38), rnd.randint(22, 28), rnd.randint(10, 16)) for _ in range(12)]))
+    greens = ''.join(f'<span style="--d:{1.0 + j * .04:.2f}s"><em class="g" style="height:{h}%"></em></span>' for j, h in enumerate([rnd.randint(52, 82) for _ in range(12)]))
+    lap = (side('teal', 7, 1) + '<div class="mn"><div class="tt">Clinic profitability</div>'
+           '<div class="pills">' + ''.join('<i></i>' for _ in range(9)) + '</div>'
+           '<div class="kps">' + ''.join(kpi(v) for v in ('$5.66M', '$1.04M', '246', '$3.00M')) + '</div>'
+           '<div class="row2 eq"><div class="pn"><div class="vb">' + stacks + '</div></div><div class="pn"><div class="vb">' + greens + '</div></div></div></div>')
+
+    logo = '<svg viewBox="8 8 48 48"><path d="M8 56V8h12l18 26-6 9-12-17v30Z" fill="#fff"/><path d="M56 56V8H44L26 34l6 9 12-17v30Z" fill="#19C8E8" opacity=".92"/></svg>'
+    leaves = ''.join(f'<path d="M50 120 C {50 + dx * .4} {120 - h * .5}, {50 + dx} {120 - h * .8}, {50 + dx * 1.1} {120 - h} C {50 + dx * .7} {120 - h * .7}, {50 + dx * .2} {120 - h * .4}, 50 120Z" fill="{c}"/>'
+                     for dx, h, c in [(-40, 70, '#1F5F5A'), (-22, 104, '#237066'), (6, 118, '#1C5A55'), (30, 96, '#2A7A6E'), (46, 64, '#1F5F5A'), (-50, 44, '#2A7A6E'), (16, 76, '#2F8676')])
+
+    return f'''<div class="ws" aria-hidden="true">
+<div class="ws-plant"><svg viewBox="0 0 100 130">{leaves}<rect x="34" y="114" width="32" height="16" rx="3" fill="#0B1430"/></svg></div>
+<div class="ws-mon l"><div class="scr lt">{left}</div><span class="neck"></span></div>
+<div class="ws-mon r"><div class="scr lt">{right}</div><span class="neck"></span></div>
+<div class="ws-mon c"><div class="scr dk">{centre}</div><span class="neck"></span><span class="foot"></span></div>
+<div class="ws-desk"></div>
+<div class="ws-kb"></div><div class="ws-mouse"></div>
+<div class="ws-book">{logo}<span>MostaGroup <b>AI</b></span></div>
+<div class="ws-lap"><div class="lscr"><div class="scr lt">{lap}</div></div><div class="lbase"></div></div>
+</div>'''
+
+
+def hero_sky():
+    import random
+    rnd = random.Random(11)
+    out, x = [], 0
+    while x < 1200:
+        w = rnd.randint(40, 110); h = rnd.randint(160, 470)
+        out.append(f'<rect x="{x}" y="{600 - h}" width="{w}" height="{h}" class="b{rnd.randint(1, 3)}"/>')
+        for wy in range(600 - h + 14, 600, 18):
+            for wx in range(x + 8, x + w - 8, 14):
+                r = rnd.random()
+                if r < .16:
+                    out.append(f'<rect x="{wx}" y="{wy}" width="6" height="8" class="{"w1" if r < .05 else "w2"}"/>')
+        x += w + rnd.randint(4, 18)
+    return '<svg class="sky" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">' + ''.join(out) + '</svg>'
+
+
 def build_home():
     data = [dict(id=p['id'], chip=p['chip'], who=p['who'], big=html.unescape(p['big']), cause=p['cause'], before=p['before'], after=p['after'], first=p['first'], url=p['slug'] + '/') for p in PROBLEMS]
     chips = ''.join(f'<button type="button" class="chip" data-id="{p["id"]}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="pc-{p["id"]}">{p["chip"]}<span aria-hidden="true">&rarr;</span></button>' for i, p in enumerate(PROBLEMS))
@@ -927,12 +1022,12 @@ def build_home():
                 'Dashboards and reporting': 'Live numbers by site, customer or project, reconciled to your books.'}
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
-    body = f'''<section class="hero home-hero4"><div class="wrap">
+    body = f'''<section class="hero home-hero4 home-hero5">{hero_sky()}<div class="win" aria-hidden="true"></div><div class="wrap">
 <div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
 <div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-line" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
-<div class="hero-art">{hero_canvas()}<p class="hc-cap">Drawn from dashboards we&rsquo;ve built. Sample data.</p></div>
+<div class="hero-art">{hero_scene()}<p class="hc-cap">Drawn from dashboards we&rsquo;ve built. Sample data.</p></div>
 </div></section>
 <section class="band soft"><div class="wrap">
 <div class="head"><h2>Which of these sounds like your business?</h2><p class="lead">Pick the one that sounds most like you, and we&rsquo;ll show you what we&rsquo;d change and how to start without risk.</p></div>
