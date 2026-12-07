@@ -681,3 +681,7 @@ html:not(.js) .burger{display:none}
   .ph-ok i{font-style:normal}
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.msc *{animation:none!important;transform:none!important;clip-path:none!important}.msc-mon{transform:perspective(900px) rotateY(16deg)!important}}
+/* Home hero: shorter intro on phones */
+.home-hero6 .l-short{display:none}
+@media (max-width:700px){.home-hero6 .l-long{display:none}.home-hero6 .l-short{display:block}}
+@media (max-width:400px){.home-hero6 .eyebrow-line{font-size:13px}}
