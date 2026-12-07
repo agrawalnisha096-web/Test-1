@@ -876,6 +876,44 @@ for _p in LOC_PAGES:
     _p['faq_extra'] = ['agency', 'accountants', 'software', 'data', 'time', 'staff']
 
 # ---------------------------------------------------------------- other pages
+def hero_canvas():
+    """Hero illustration: dashboard pieces drawn in the brand style, using sample data from dashboards we've built."""
+    rev = [905, 918, 897, 930, 942, 925, 951, 938, 960, 947, 972, 958]
+    cost = [801, 808, 795, 812, 820, 809, 826, 818, 831, 823, 839, 829]
+    frev, fcost = [968, 981, 975], [836, 842, 838]
+    n = len(rev) + len(frev)
+    X = lambda i: round(40 + i * (352 / (n - 1)), 1)
+    Y = lambda v: round(150 - (v - 760) * (138 / 240), 1)
+    def path(vals, start=0):
+        return 'M' + ' L'.join(f'{X(start + i)} {Y(v)}' for i, v in enumerate(vals))
+    k = len(rev) - 1
+    rev_p, cost_p = path(rev), path(cost)
+    frev_p, fcost_p = path([rev[-1]] + frev, k), path([cost[-1]] + fcost, k)
+    area = rev_p + f' L{X(k)} 150 L{X(0)} 150 Z'
+    grid = ''.join(f'<line x1="40" x2="392" y1="{Y(v)}" y2="{Y(v)}"/>' for v in (800, 880, 960))
+    ylab = ''.join(f'<text x="0" y="{Y(v) + 3}">${v}k</text>' for v in (800, 880, 960))
+    fx = X(k)
+    sites = [('Metro hub 1', 812), ('Metro hub 2', 783), ('Metro hub 3', 649), ('Coastal 1', 441), ('Coastal 2', 309), ('Regional 1', 248)]
+    bars = ''.join(f'<li><span class="bl">{nm}</span><span class="bt"><i style="--w:{v / 812 * 100:.1f}%;--d:{0.9 + j * 0.08:.2f}s"></i></span><span class="bv">${v}k</span></li>' for j, (nm, v) in enumerate(sites))
+    spark = [132, 141, 137, 150, 144, 156, 151, 148]
+    sp = 'M' + ' L'.join(f'{i * 100 / 7:.1f} {30 - (v - 128) * 1.0:.1f}' for i, v in enumerate(spark))
+    return f'''<div class="hc" aria-hidden="true">
+<div class="hc-card hc-flow"><span class="hc-k">Automation</span><ol><li>Invoice in</li><li>Matched</li><li>Posted</li></ol></div>
+<div class="hc-card hc-chart"><div class="hc-h"><b>Revenue vs total cost</b><small>Last 12 fortnights &middot; next 3 forecast</small></div>
+<svg viewBox="0 0 400 160" class="hc-svg"><defs><linearGradient id="hcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5BFF" stop-opacity=".18"/><stop offset="1" stop-color="#2F5BFF" stop-opacity="0"/></linearGradient></defs>
+<rect x="{fx}" y="8" width="{392 - fx}" height="142" class="fz"/><text x="{fx + 6}" y="20" class="fzl">forecast</text>
+<g class="gr">{grid}</g><g class="yl">{ylab}</g>
+<path d="{area}" fill="url(#hcg)" class="ar"/>
+<path d="{cost_p}" class="ln c" pathLength="1"/><path d="{rev_p}" class="ln r" pathLength="1"/>
+<path d="{fcost_p}" class="fl c"/><path d="{frev_p}" class="fl r"/>
+<circle cx="{X(k)}" cy="{Y(rev[-1])}" r="4" class="pt"/></svg><div class="hc-leg"><i class="r"></i>Revenue<i class="c"></i>Total cost<i class="f"></i>Forecast</div></div>
+<div class="hc-card hc-kpi"><span class="hc-k">Profit &middot; last fortnight</span><b class="hc-big">$148k</b><span class="hc-dn">&#9660; 1.8% vs prior</span>
+<svg viewBox="0 0 100 32" class="hc-sp" preserveAspectRatio="none"><path d="{sp}" pathLength="1"/></svg>
+<div class="hc-row"><span><small>Margin</small><b>15.7%</b></span><span><small>Sites profitable</small><b>9 / 12</b></span></div></div>
+<div class="hc-card hc-bars"><span class="hc-k">Profit by site &middot; 12 months</span><ul>{bars}</ul></div>
+<div class="hc-card hc-rec"><span class="hc-ok"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span><b>Reconciled to NetSuite</b><small>10 of 11 months within 0.5%</small></span></div>
+</div>'''
+
 def build_home():
     data = [dict(id=p['id'], chip=p['chip'], who=p['who'], big=html.unescape(p['big']), cause=p['cause'], before=p['before'], after=p['after'], first=p['first'], url=p['slug'] + '/') for p in PROBLEMS]
     chips = ''.join(f'<button type="button" class="chip" data-id="{p["id"]}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="pc-{p["id"]}">{p["chip"]}<span aria-hidden="true">&rarr;</span></button>' for i, p in enumerate(PROBLEMS))
@@ -889,23 +927,12 @@ def build_home():
                 'Dashboards and reporting': 'Live numbers by site, customer or project, reconciled to your books.'}
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
-    stage_tabs = [('forecast', 'Forecast', 'tab-retail-forecast', '6-week forecast for a multi-store grocer: revenue, labour and profit by store'),
-                  ('profit', 'Profitability', 'case-aviation-dashboard', 'Profitability overview for a multi-site services business: profit, margin and profit by site'),
-                  ('recon', 'Reconciliation', 'tab-mining-reconcile', 'Monthly dashboard profit reconciled to NetSuite, with reconciling items'),
-                  ('clinic', 'Clinic profit', 'tab-healthcare-site', 'Profit and cost stack by clinic for a healthcare group')]
-    stage_btns = ''.join(f'<button type="button" role="tab" id="dst-{k}" aria-controls="dsp-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{t}</button>' for i, (k, t, f, a) in enumerate(stage_tabs))
-    stage_imgs = ''.join(f'<img role="tabpanel" id="dsp-{k}" aria-labelledby="dst-{k}" class="{"on" if i == 0 else ""}" src="{{root}}assets/img/{f}-800.webp" srcset="{{root}}assets/img/{f}-800.webp 800w, {{root}}assets/img/{f}.webp 1400w" sizes="(max-width:900px) 92vw, 640px" alt="{a}, sample data" width="1400" height="875"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}>' for i, (k, t, f, a) in enumerate(stage_tabs))
-    body = f'''<section class="hero home-hero3"><div class="wrap">
+    body = f'''<section class="hero home-hero4"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
-<div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-ghost" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
+<div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-line" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
-<div class="dstage" data-stage>
-<div class="dwin"><div class="dbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="dtabs" role="tablist" aria-label="Example dashboards">{stage_btns}</div></div>
-<div class="dscreen">{stage_imgs}</div></div>
-<div class="dphone" aria-hidden="true"><img src="{{root}}assets/img/phone-overview.webp" alt="" width="600" height="1298" loading="lazy"></div>
-<p class="dcap">Real dashboards we&rsquo;ve built, shown with sample data.</p>
-</div>
+<div class="hero-art">{hero_canvas()}<p class="hc-cap">Drawn from dashboards we&rsquo;ve built. Sample data.</p></div>
 </div></section>
 <section class="band soft"><div class="wrap">
 <div class="head"><h2>Which of these sounds like your business?</h2><p class="lead">Pick the one that sounds most like you, and we&rsquo;ll show you what we&rsquo;d change and how to start without risk.</p></div>
