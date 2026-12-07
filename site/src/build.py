@@ -450,13 +450,21 @@ INTEGRATIONS = [
  ('Finance and practice', 'Salestrekker, aggregator platforms, XPM, FYI'),
  ('Collaboration and commerce', 'Microsoft 365, Google Workspace, Shopify, WooCommerce'),
 ]
+def suite(soft=False, title='Real dashboards we&rsquo;ve built', lead='Profit by site and period, rolling forecasts, roster checks and reconciliation to your books. Built on the systems our clients already had.'):
+    return f'''<section class="band{' soft' if soft else ''}"><div class="wrap split suite">
+<div style="display:flex;flex-direction:column;gap:16px"><h2>{title}</h2><p class="lead">{lead}</p>
+<ul class="ticks"><li>Live numbers by site, customer, product or adviser</li><li>Six-week forecasts from work already booked</li><li>Every figure reconciled to your accounting system</li></ul>
+<p><a href="{{root}}{CASE_SLUG}/" style="font-weight:600">See how we built one &rarr;</a></p></div>
+<figure class="suite-shot"><img src="{{root}}assets/img/dashboards-suite-800.webp" srcset="{{root}}assets/img/dashboards-suite-800.webp 800w, {{root}}assets/img/dashboards-suite.webp 1600w" sizes="(max-width:860px) 92vw, 640px" alt="Mosta Group AI dashboards on three monitors, a laptop and a phone, shown with sample data" width="1600" height="900" loading="lazy"><figcaption>Shown with sample data and generic names.</figcaption></figure>
+</div></section>'''
+
 def integrations(soft=False):
     c = ''.join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in INTEGRATIONS)
     return f'''<section class="band{' soft' if soft else ''}" id="integrations"><div class="wrap"><div class="head"><h2>You&rsquo;ve already invested in your software. We help you get more from it.</h2>
 <p class="lead">We assess how your approved data can be connected, checked and used for dashboards, workflow automation and AI assistants, keeping your existing systems wherever that makes sense.</p></div>
 <div class="cards">{c}</div><p class="muted" style="margin-top:16px;font-size:14px">Platforms we assess and connect where their access and licensing allow. These are not certified partnerships.</p></div></section>'''
 
-BLOCKS = dict(integrations=integrations, testimonials=testimonials, founder=founder, ai_uses=ai_uses, auto_uses=auto_uses, dashboards=dashboards, watch=watch, model=model, safe=safe, systems=systems, calculator=calculator, industries=industries)
+BLOCKS = dict(suite=suite, integrations=integrations, testimonials=testimonials, founder=founder, ai_uses=ai_uses, auto_uses=auto_uses, dashboards=dashboards, watch=watch, model=model, safe=safe, systems=systems, calculator=calculator, industries=industries)
 
 FAQ_LIB = {
  'cost': ('What does it cost?', 'The review is free, and where suitable so is a limited initial prototype built with fictional data. Projects typically start from a couple of thousand dollars and range to tens of thousands or more, depending on scope. We agree the business case and fees before any chargeable work begins.'),
@@ -535,7 +543,7 @@ ENRICH = {
    'We replace that with live dashboards built on your own data: profit by site, customer or project, margin heatmaps, labour and productivity in your industry&rsquo;s own units, rolling forecasts from booked work, and alerts when a number moves outside the range you set.',
    'We&rsquo;re accountants, so the dashboard figures reconcile to the closed results in your accounting system every month, with any difference explained.'],
    ['Multi-site and multi-entity businesses', 'CFOs and finance teams tired of rebuilding the pack', 'Owners who want to see problems before month-end']),
-  blocks=['dashboards', 'testimonials', 'industries', 'model'],
+  blocks=['suite', 'dashboards', 'testimonials', 'industries', 'model'],
   faqs=faqs([('Which numbers can a dashboard show?', 'Financial, sales, operational and staffing numbers from any system we can connect: profit by site or project, margin, labour cost, productivity, cash and forecasts.'), ('How current is the data?', 'As current as your source systems allow, typically updated daily or more often.'), ('Can managers see only their own site?', 'Yes. Access is by role, so each person sees only what they should.')], 'software', 'accountants', 'cost', 'time', 'data')),
  'use-cases/accounts-payable-automation': dict(intro=('Why accounts payable is usually the first thing to automate', ['Accounts payable is high-volume, rules-based and full of re-keying, which makes it one of the fastest automations to pay back. Every supplier invoice is read, coded, approved, posted and paid, and most of those steps don&rsquo;t need a person.', 'We use AI to read invoices from email or uploads, match them to orders where you use them, and code them the way your team would. Approvals are routed by amount or department, with reminders. Only mismatches and exceptions reach a person.'], ['Finance teams processing hundreds of invoices a month', 'Businesses on Xero with approvals by email', 'Groups with several entities or sites']), blocks=['testimonials', 'calculator', 'model'], faqs=None),
  'use-cases/xero-automation': dict(intro=('From Xero partner to Xero automation', ['We&rsquo;ve been a Xero partner since 2013, so we know where Xero ends and the manual work begins. Most businesses use Xero well for the books, then export to spreadsheets for everything else.', 'We connect Xero to your other systems, automate reconciliations and recurring tasks, and build live dashboards on top, so the numbers you need every week are already there.'], ['Xero users with data in other systems', 'Businesses rebuilding reports in spreadsheets', 'Multi-entity groups']), blocks=['dashboards', 'testimonials', 'model'], faqs=None),
@@ -858,7 +866,7 @@ IND_PAGES = [
   schema=[service_schema('Automation and reporting for retail, wholesale and manufacturing', 'Margin, landed cost, order processing and stock automation.', 'industries/wholesale-and-manufacturing')]),
 ]
 for _p in IND_PAGES:
-    ENRICH[_p['slug']] = dict(blocks=['testimonials', 'dashboards', 'integrations', 'model'], faqs=None,
+    ENRICH[_p['slug']] = dict(blocks=['suite', 'testimonials', 'integrations', 'model'], faqs=None,
         flow=('How a commission statement is handled' if 'finance' in _p['slug'] else 'From order to margin',
               [('Statement or file arrives', 'Lender, aggregator, insurer or client', False), ('Read and matched', 'To applications or policies', False), ('Gaps flagged', 'To a person to check', True), ('Reconciled', 'Revenue by adviser and product', False), ('Reported', 'Daily pipeline and monthly pack', False)] if 'finance' in _p['slug'] else
               [('Order arrives', 'Email, PDF or portal', False), ('Read and entered', 'Once, into your system', False), ('Costs and stock updated', 'Including landed cost', False), ('Exceptions to a person', 'Only what needs judgement', True), ('Live margin', 'By product, customer and channel', False)]))
@@ -896,7 +904,8 @@ def build_home():
 {strip()}
 {testimonials()}
 {cards('What we do', svc, 'Four services, one goal: less manual work, clearer numbers, better decisions.', soft=True)}
-{dashboards()}
+{suite()}
+{dashboards(soft=True)}
 {calculator()}
 {model(soft=False)}
 {founder()}
