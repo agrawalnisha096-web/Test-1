@@ -395,3 +395,11 @@ html:not(.js) .burger{display:none}
 .suite-shot figcaption{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:8px 12px;font-size:13px;color:var(--muted)}
 @media (min-width:861px){.cards:has(> :nth-child(5):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.suite .suite-shot{order:-1}}
+.home-hero2 .hero-copy{max-width:860px;padding-bottom:8px}
+.home-hero2 h1{font-size:clamp(32px,4.4vw,56px)}
+.office-band{background:#fff}
+.office-band figure{margin:0}
+.office-band img{display:block;width:100%;height:auto;max-height:720px;object-fit:cover;object-position:center 40%}
+.office-band figcaption{font-size:13px;color:var(--muted);padding-top:10px;padding-bottom:6px}
+.home-hero2{padding-bottom:clamp(24px,3vw,40px)}
+@media (max-width:700px){.office-band img{aspect-ratio:4/3;object-position:46% 60%}}

@@ -543,7 +543,7 @@ ENRICH = {
    'We replace that with live dashboards built on your own data: profit by site, customer or project, margin heatmaps, labour and productivity in your industry&rsquo;s own units, rolling forecasts from booked work, and alerts when a number moves outside the range you set.',
    'We&rsquo;re accountants, so the dashboard figures reconcile to the closed results in your accounting system every month, with any difference explained.'],
    ['Multi-site and multi-entity businesses', 'CFOs and finance teams tired of rebuilding the pack', 'Owners who want to see problems before month-end']),
-  blocks=['suite', 'dashboards', 'testimonials', 'industries', 'model'],
+  blocks=['dashboards', 'testimonials', 'industries', 'model'],
   faqs=faqs([('Which numbers can a dashboard show?', 'Financial, sales, operational and staffing numbers from any system we can connect: profit by site or project, margin, labour cost, productivity, cash and forecasts.'), ('How current is the data?', 'As current as your source systems allow, typically updated daily or more often.'), ('Can managers see only their own site?', 'Yes. Access is by role, so each person sees only what they should.')], 'software', 'accountants', 'cost', 'time', 'data')),
  'use-cases/accounts-payable-automation': dict(intro=('Why accounts payable is usually the first thing to automate', ['Accounts payable is high-volume, rules-based and full of re-keying, which makes it one of the fastest automations to pay back. Every supplier invoice is read, coded, approved, posted and paid, and most of those steps don&rsquo;t need a person.', 'We use AI to read invoices from email or uploads, match them to orders where you use them, and code them the way your team would. Approvals are routed by amount or department, with reminders. Only mismatches and exceptions reach a person.'], ['Finance teams processing hundreds of invoices a month', 'Businesses on Xero with approvals by email', 'Groups with several entities or sites']), blocks=['testimonials', 'calculator', 'model'], faqs=None),
  'use-cases/xero-automation': dict(intro=('From Xero partner to Xero automation', ['We&rsquo;ve been a Xero partner since 2013, so we know where Xero ends and the manual work begins. Most businesses use Xero well for the books, then export to spreadsheets for everything else.', 'We connect Xero to your other systems, automate reconciliations and recurring tasks, and build live dashboards on top, so the numbers you need every week are already there.'], ['Xero users with data in other systems', 'Businesses rebuilding reports in spreadsheets', 'Multi-entity groups']), blocks=['dashboards', 'testimonials', 'model'], faqs=None),
@@ -866,7 +866,7 @@ IND_PAGES = [
   schema=[service_schema('Automation and reporting for retail, wholesale and manufacturing', 'Margin, landed cost, order processing and stock automation.', 'industries/wholesale-and-manufacturing')]),
 ]
 for _p in IND_PAGES:
-    ENRICH[_p['slug']] = dict(blocks=['suite', 'testimonials', 'integrations', 'model'], faqs=None,
+    ENRICH[_p['slug']] = dict(blocks=['testimonials', 'dashboards', 'integrations', 'model'], faqs=None,
         flow=('How a commission statement is handled' if 'finance' in _p['slug'] else 'From order to margin',
               [('Statement or file arrives', 'Lender, aggregator, insurer or client', False), ('Read and matched', 'To applications or policies', False), ('Gaps flagged', 'To a person to check', True), ('Reconciled', 'Revenue by adviser and product', False), ('Reported', 'Daily pipeline and monthly pack', False)] if 'finance' in _p['slug'] else
               [('Order arrives', 'Email, PDF or portal', False), ('Read and entered', 'Once, into your system', False), ('Costs and stock updated', 'Including landed cost', False), ('Exceptions to a person', 'Only what needs judgement', True), ('Live margin', 'By product, customer and channel', False)]))
@@ -889,13 +889,14 @@ def build_home():
                 'Dashboards and reporting': 'Live numbers by site, customer or project, reconciled to your books.'}
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
-    body = f'''<section class="hero"><div class="wrap hero-grid home-hero">
+    body = f'''<section class="hero home-hero2"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
 <div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-ghost" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
-<figure class="hero-shot"><img src="{{root}}assets/img/case-aviation-dashboard-800.webp" srcset="{{root}}assets/img/case-aviation-dashboard-800.webp 800w, {{root}}assets/img/case-aviation-dashboard.webp 1400w" sizes="(max-width:900px) 92vw, 560px" alt="Profitability dashboard from a client prototype, shown with sample data" width="1400" height="875" fetchpriority="high"><figcaption>From a client prototype, shown with sample data and generic site names.</figcaption></figure>
 </div></section>
+<section class="office-band" aria-label="Our dashboards"><figure><img src="{{root}}assets/img/office-dashboards.webp" srcset="{{root}}assets/img/office-dashboards-800.webp 800w, {{root}}assets/img/office-dashboards.webp 1600w" sizes="100vw" alt="An office desk with three monitors and a laptop showing Mosta Group AI dashboards: forecast, profitability and NetSuite reconciliation, with sample data" width="1600" height="903" fetchpriority="high">
+<figcaption class="wrap">Illustrative workspace. The dashboards on screen are real ones we&rsquo;ve built, shown with sample data.</figcaption></figure></section>
 <section class="band soft"><div class="wrap">
 <div class="head"><h2>Which of these sounds like your business?</h2><p class="lead">Pick the one that sounds most like you, and we&rsquo;ll show you what we&rsquo;d change and how to start without risk.</p></div>
 <div class="picker"><div class="chips">{chips}</div>
@@ -904,8 +905,7 @@ def build_home():
 {strip()}
 {testimonials()}
 {cards('What we do', svc, 'Four services, one goal: less manual work, clearer numbers, better decisions.', soft=True)}
-{suite()}
-{dashboards(soft=True)}
+{dashboards()}
 {calculator()}
 {model(soft=False)}
 {founder()}
