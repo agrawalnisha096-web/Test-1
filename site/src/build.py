@@ -977,6 +977,7 @@ def hero_scene():
            '<div class="kps">' + ''.join(kpi(v) for v in ('$5.66M', '$1.04M', '246', '$3.00M')) + '</div>'
            '<div class="row2 eq"><div class="pn"><div class="vb">' + stacks + '</div></div><div class="pn"><div class="vb">' + greens + '</div></div></div></div>')
 
+    ph_bars = ''.join(f'<span><em>{nm}</em><i style="--w:{v / 812 * 100:.0f}%;--d:{0.9 + j * .08:.2f}s"></i><b>${v}k</b></span>' for j, (nm, v) in enumerate([('Metro hub 1', 812), ('Metro hub 2', 783), ('Coastal 1', 441), ('Regional 1', 248)]))
     logo = '<svg viewBox="8 8 48 48"><path d="M8 56V8h12l18 26-6 9-12-17v30Z" fill="#fff"/><path d="M56 56V8H44L26 34l6 9 12-17v30Z" fill="#19C8E8" opacity=".92"/></svg>'
     leaves = ''.join(f'<path d="M50 120 C {50 + dx * .4} {120 - h * .5}, {50 + dx} {120 - h * .8}, {50 + dx * 1.1} {120 - h} C {50 + dx * .7} {120 - h * .7}, {50 + dx * .2} {120 - h * .4}, 50 120Z" fill="{c}"/>'
                      for dx, h, c in [(-40, 70, '#1F5F5A'), (-22, 104, '#237066'), (6, 118, '#1C5A55'), (30, 96, '#2A7A6E'), (46, 64, '#1F5F5A'), (-50, 44, '#2A7A6E'), (16, 76, '#2F8676')])
@@ -987,7 +988,13 @@ def hero_scene():
 <div class="ws-mon c"><div class="scr dk">{centre}</div><span class="neck"></span><span class="foot"></span></div>
 <div class="ws-desk"></div>
 <div class="ws-lap"><div class="lscr"><div class="scr lt">{lap}</div></div><div class="lbase"></div></div>
-</div>'''
+</div>
+<div class="msc" aria-hidden="true"><div class="msc-mon"><div class="scr lt">{left}</div><span class="neck"></span></div><div class="msc-desk"></div>
+<div class="msc-ph"><div class="ph-scr"><div class="ph-top"><b>Overview</b><span>Sample data</span></div>
+<div class="ph-card ph-hero"><small>Profit &middot; last fortnight</small><b class="big">$148k</b><span class="dn">&#9660; 1.8% vs prior</span><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 18 L14 12 L28 15 L42 8 L57 11 L71 5 L85 8 L100 6"/></svg></div>
+<div class="ph-two"><div class="ph-card"><small>Margin</small><b>15.7%</b></div><div class="ph-card"><small>Sites profitable</small><b>9 / 12</b></div></div>
+<div class="ph-card ph-bars"><small>Profit by site &middot; 12 months</small>{ph_bars}</div>
+<div class="ph-ok"><i>&#10003;</i>Reconciled to NetSuite</div></div></div></div>'''
 
 
 def hero_sky():
@@ -1020,12 +1027,11 @@ def build_home():
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
     body = f'''<section class="hero home-hero6">{hero_sky()}<div class="win" aria-hidden="true"></div><div class="wrap">
-<div class="hero-copy"><div class="hook"><div class="hk-num" aria-hidden="true"><small>Profit &middot; last fortnight</small><b data-count="148" data-pre="$" data-suf="k">$148k</b><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 18 L14 12 L28 15 L42 8 L57 11 L71 5 L85 8 L100 6" pathLength="1"/></svg></div><p><b>Do you know yours?</b> Or are you waiting for month-end to find out?<span class="hk-tag">Example dashboard, sample data</span></p></div>
-<p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
+<div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
 <div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-ghost" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
-<div class="hero-art">{hero_scene()}<p class="hc-cap">Drawn from dashboards we&rsquo;ve built. Sample data.</p></div>
+<div class="hero-art"><div class="hfl" aria-hidden="true"><div class="hf-hook"><div class="hk-num"><small>Profit &middot; last fortnight</small><b data-count="148" data-pre="$" data-suf="k">$148k</b><svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 18 L14 12 L28 15 L42 8 L57 11 L71 5 L85 8 L100 6"/></svg></div><p><b>Do you know yours?</b> Or are you waiting for month-end to find out?</p></div><div class="hf-ok"><span class="hc-ok"><svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7"/></svg></span><span><b>Reconciled to NetSuite</b><small>10 of 11 months within 0.5%</small></span></div></div>{hero_scene()}<p class="hc-cap">Drawn from dashboards we&rsquo;ve built. Sample data.</p></div>
 </div></section>
 <section class="band soft"><div class="wrap">
 <div class="head"><h2>Which of these sounds like your business?</h2><p class="lead">Pick the one that sounds most like you, and we&rsquo;ll show you what we&rsquo;d change and how to start without risk.</p></div>

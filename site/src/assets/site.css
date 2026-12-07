@@ -632,24 +632,52 @@ html:not(.js) .burger{display:none}
   .home-hero6 .ws-lap .scr{font-size:1.5cqw}
   .home-hero6 .hc-cap{text-align:left;font-size:12px}
 }
-/* Mobile hook card at the top of the home hero */
-.hook{display:none}
-@media (max-width:900px){
-  .home-hero6{padding-top:18px}
-  .home-hero6 .hero-copy{gap:14px}
-  .home-hero6 .eyebrow-line{font-size:14px}
-  .home-hero6 h1{font-size:clamp(28px,7.6vw,34px)}
-  .home-hero6 .lead{font-size:16px;line-height:1.55}
-  .hook{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(22,38,77,.08);margin-bottom:6px;animation:hcIn .6s .1s both}
-  .hk-num{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;align-items:end;padding-bottom:10px;border-bottom:1px solid var(--line)}
-  .hk-num small{grid-column:1/-1;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-  .hk-num b{font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
-  .hk-num svg{width:100%;height:26px;margin-bottom:4px}
-  .hk-num path{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-  .hk-num svg{animation:hkReveal 1.2s .4s ease both}
-  .hook p{margin:0;font-size:15px;line-height:1.4;color:var(--text)}
-  .hook p b{color:var(--navy)}
-  .hk-tag{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
-}
 @keyframes hkReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.hook,.hk-num svg,.scr .ch{animation:none!important;clip-path:none!important}}
+
+/* Home hero v7: floating hook cards in the desktop window space; phone-native scene on small screens */
+.home-hero6 .hero-art{position:relative;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end}
+.hfl{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:32px;pointer-events:none}
+.hf-hook,.hf-ok{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(22,38,77,.12);animation:hcIn .7s both}
+.hf-hook{width:min(300px,56%);padding:14px 16px;display:flex;flex-direction:column;gap:10px;animation-delay:.9s}
+.hf-ok{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;margin-top:64px;animation-delay:1.2s}
+.hf-ok b{display:block;font-size:14px;color:var(--navy);white-space:nowrap}.hf-ok small{display:block;font-size:12px;color:var(--muted);white-space:nowrap}
+.hf-ok .hc-ok{width:34px;height:34px}
+.hk-num{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:end;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hk-num small{grid-column:1/-1;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hk-num b{font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+.hk-num svg{width:100%;height:24px;margin-bottom:4px;animation:hkReveal 1.2s 1.2s ease both}
+.hk-num path,.ph-hero path{fill:none;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.hf-hook p{margin:0;font-size:14px;line-height:1.45;color:var(--text)}.hf-hook p b{color:var(--navy)}
+.msc{display:none}
+@media (max-width:900px){.hfl{display:none}}
+@media (max-width:700px){
+  .home-hero6{padding-top:28px}
+  .home-hero6 .ws,.home-hero6 .hc-cap{display:none}
+  .home-hero6 .hero-copy{padding-bottom:0}
+  .msc{display:block;position:relative;height:440px;margin:4px calc(-1 * var(--gutter)) 0}
+  .msc-mon{position:absolute;left:-70px;top:34px;width:340px;transform:perspective(900px) rotateY(16deg);transform-origin:right center;animation:hcIn .7s .1s both}
+  .msc-mon .scr{font-size:7px;border:5px solid #1B2233;border-radius:8px;box-shadow:0 12px 30px rgba(22,38,77,.18)}
+  .msc-mon .neck{position:absolute;left:50%;top:100%;width:16px;height:46px;transform:translateX(-50%);background:linear-gradient(90deg,#AEB8CA,#E6EBF2 50%,#AEB8CA);z-index:-1}
+  .msc-desk{position:absolute;left:0;right:0;top:300px;bottom:0;background:linear-gradient(180deg,#fff,#EEF2F8);border-top:1px solid #D8DFEB}
+  .msc-ph{position:absolute;right:max(16px,calc(50% - 175px));top:0;width:212px;padding:7px;background:#1B2233;border-radius:30px;box-shadow:0 24px 50px rgba(22,38,77,.28),0 4px 10px rgba(22,38,77,.12);z-index:2;animation:hcIn .7s .35s both}
+  .ph-scr{background:#F6F8FC;border-radius:24px;padding:16px 12px 14px;display:flex;flex-direction:column;gap:8px;font-family:var(--font);color:var(--navy)}
+  .ph-top{display:flex;justify-content:space-between;align-items:baseline;padding:0 2px}
+  .ph-top b{font-size:15px}.ph-top span{font-size:9.5px;color:var(--muted)}
+  .ph-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:2px}
+  .ph-card small{font-size:8.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .ph-card b{font-size:17px;letter-spacing:-.01em}
+  .ph-hero{background:linear-gradient(135deg,#16264D,#22356A);border:0;color:#fff}
+  .ph-hero small{color:#AEB9D3}.ph-hero .big{font-size:30px;color:#fff;line-height:1.05}
+  .ph-hero .dn{font-size:10px;font-weight:600;color:#FF9B6A}
+  .ph-hero svg{width:100%;height:22px;margin-top:4px;animation:hkReveal 1.2s .8s ease both}
+  .ph-hero path{stroke:var(--cyan)}
+  .ph-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ph-bars span{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:6px;font-size:9.5px;margin-top:4px}
+  .ph-bars em{font-style:normal;color:var(--text);white-space:nowrap}
+  .ph-bars i{display:block;height:6px;border-radius:4px;width:var(--w);background:linear-gradient(90deg,var(--blue),var(--cyan));transform-origin:left;transform:scaleX(0);animation:hcBar .7s var(--d) cubic-bezier(.2,.7,.2,1) forwards}
+  .ph-bars b{font-size:9.5px;text-align:right}
+  .ph-ok{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;color:#15803D;background:#E7F7EE;border-radius:20px;padding:6px 10px;align-self:flex-start}
+  .ph-ok i{font-style:normal}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.msc *{animation:none!important;transform:none!important;clip-path:none!important}.msc-mon{transform:perspective(900px) rotateY(16deg)!important}}
