@@ -158,6 +158,30 @@
   });
 
 
+  /* Home hero dashboard stage: tabs + gentle auto-rotate (stops on any interaction or reduced motion) */
+  document.querySelectorAll('[data-stage]').forEach(function (st) {
+    var btns = st.querySelectorAll('[role="tab"]'), imgs = st.querySelectorAll('.dscreen img'), cur = 0, timer = null;
+    function show(i, focus) {
+      cur = (i + btns.length) % btns.length;
+      btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === cur ? 'true' : 'false'); b.tabIndex = j === cur ? 0 : -1; });
+      imgs.forEach(function (im, j) { im.classList.toggle('on', j === cur); if (j === cur) im.loading = 'eager'; });
+      if (focus) btns[cur].focus();
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { stop(); show(i); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); show(cur + (e.key === 'ArrowRight' ? 1 : -1), true); }
+      });
+    });
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce && btns.length > 1) {
+      timer = setInterval(function () { if (!document.hidden) show(cur + 1); }, 5000);
+      st.addEventListener('pointerenter', stop);
+      st.addEventListener('focusin', stop);
+    }
+  });
+
   /* Dashboard tabs */
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var btns = box.querySelectorAll('.tabs button'), panes = box.querySelectorAll('.shot');
