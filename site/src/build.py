@@ -889,14 +889,24 @@ def build_home():
                 'Dashboards and reporting': 'Live numbers by site, customer or project, reconciled to your books.'}
     svc = [(t, svc_long.get(t, d), s) for t, d, s in svc]
     hf = [FAQ_LIB[k] for k in ('cost', 'see', 'budget', 'software', 'data', 'agency')]
-    body = f'''<section class="hero home-hero2"><div class="wrap">
+    stage_tabs = [('forecast', 'Forecast', 'tab-retail-forecast', '6-week forecast for a multi-store grocer: revenue, labour and profit by store'),
+                  ('profit', 'Profitability', 'case-aviation-dashboard', 'Profitability overview for a multi-site services business: profit, margin and profit by site'),
+                  ('recon', 'Reconciliation', 'tab-mining-reconcile', 'Monthly dashboard profit reconciled to NetSuite, with reconciling items'),
+                  ('clinic', 'Clinic profit', 'tab-healthcare-site', 'Profit and cost stack by clinic for a healthcare group')]
+    stage_btns = ''.join(f'<button type="button" role="tab" id="dst-{k}" aria-controls="dsp-{k}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{t}</button>' for i, (k, t, f, a) in enumerate(stage_tabs))
+    stage_imgs = ''.join(f'<img role="tabpanel" id="dsp-{k}" aria-labelledby="dst-{k}" class="{"on" if i == 0 else ""}" src="{{root}}assets/img/{f}-800.webp" srcset="{{root}}assets/img/{f}-800.webp 800w, {{root}}assets/img/{f}.webp 1400w" sizes="(max-width:900px) 92vw, 640px" alt="{a}, sample data" width="1400" height="875"{" fetchpriority=\"high\"" if i == 0 else " loading=\"lazy\""}>' for i, (k, t, f, a) in enumerate(stage_tabs))
+    body = f'''<section class="hero home-hero3"><div class="wrap">
 <div class="hero-copy"><p class="eyebrow-line">AI and automation, built on business expertise</p><h1>Make your business more profitable, productive and easier to manage</h1>
 <p class="lead">We combine business and accounting expertise with AI, automation and management dashboards to help established businesses reduce costs, capture revenue opportunities and get more from the software they already have.</p>
 <div class="btn-row"><a class="btn btn-primary" href="#review">Book my free review</a><a class="btn btn-ghost" href="{{root}}{CASE_SLUG}/">See a working example</a></div>
 <p class="proofline">Where suitable, see an initial working prototype with sample data before committing to anything.</p></div>
+<div class="dstage" data-stage>
+<div class="dwin"><div class="dbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><div class="dtabs" role="tablist" aria-label="Example dashboards">{stage_btns}</div></div>
+<div class="dscreen">{stage_imgs}</div></div>
+<div class="dphone" aria-hidden="true"><img src="{{root}}assets/img/phone-overview.webp" alt="" width="600" height="1298" loading="lazy"></div>
+<p class="dcap">Real dashboards we&rsquo;ve built, shown with sample data.</p>
+</div>
 </div></section>
-<section class="office-band" aria-label="Our dashboards"><figure><img src="{{root}}assets/img/office-dashboards.webp" srcset="{{root}}assets/img/office-dashboards-800.webp 800w, {{root}}assets/img/office-dashboards.webp 1600w" sizes="100vw" alt="An office desk with three monitors and a laptop showing Mosta Group AI dashboards: forecast, profitability and NetSuite reconciliation, with sample data" width="1600" height="903" fetchpriority="high">
-<figcaption class="wrap">Illustrative workspace. The dashboards on screen are real ones we&rsquo;ve built, shown with sample data.</figcaption></figure></section>
 <section class="band soft"><div class="wrap">
 <div class="head"><h2>Which of these sounds like your business?</h2><p class="lead">Pick the one that sounds most like you, and we&rsquo;ll show you what we&rsquo;d change and how to start without risk.</p></div>
 <div class="picker"><div class="chips">{chips}</div>
