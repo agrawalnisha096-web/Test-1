@@ -40,6 +40,14 @@ Account: Google Ads, Qubik's account (customer ID 501-682-6184, tag AW-185590034
 OUTPUT: reply with one section per numbered step above, using plain tables. Mark anything you could not find as "not found" rather than guessing. At the end, give a 3-line summary: (a) did the finalise step run (budget, CPC, ad group set), (b) any disapprovals or limited items, (c) is the campaign actually serving.
 ```
 
-## Result
+## Result (8 Dec 2026, data Dec 1–7)
 
-_Not run yet._
+- **Finalise step ran Dec 7, 3:46–3:48 PM AEST:** 9 groups paused (AG3–AG6, AG4c, AG4d, AG4e, AG5b, AG6b), budget A$45 → A$25, bid limit A$15 → A$12, campaign paused → active. Status: Eligible (Learning).
+- Settings match the plan: Maximize clicks, cap A$12; Mon–Fri 7am–7pm; Australia presence; suffix correct; campaign goal "Mosta leads" (Mosta lead form, Mosta phone click, Calls from ads 60s+).
+- Enabled: AG1 (17 kw, 2 limited by low QS), AG2 (4), AG3b (5), AG4b (1), AG7 (7). All 5 ads Eligible, ad strength Average. Final URLs: process-automation (AG1, AG2), ai-consulting, ai-consultant-brisbane, faster-month-end.
+- Old AG3–AG6 still have "One website per ad group" disapprovals but are paused (not removed).
+- Business name "Mosta Group AI": Disapproved (Business Name Irrelevance); **appeal failed** (Dec 4). Account name "Qubik" eligible. Logo, 4 sitelinks, 6 callouts, snippet, call asset: all eligible.
+- Conversions: Mosta lead form / phone click / Calls from ads all "Awaiting conversions". Old Qubik actions "Lead form submitted" and "Phone number click (website)" Misconfigured, primary only in account-default goals (not used by this campaign).
+- Diagnostics: "unable to spend most of its budget" (campaign was paused most of the week), "new bid strategy is learning", "4 of 14 ads disapproved" (the paused old groups).
+- Traffic so far (Dec 7 only, ~3 hours): 7 impr, 2 clicks, A$23.45, 0 conv. Terms: "business automation" (AG2, A$11.88), "ai business consulting" (AG3b, A$11.57).
+- Checked from outside 8 Dec: all 5 final URLs plus /free-review/ and /thank-you/ return 200 with the AW-18559003494 tag present.
