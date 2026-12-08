@@ -4,7 +4,7 @@
 
 Principle (final, 8 Dec): search leads are limited by how many people search, not by our budget. So the budget is set high enough never to be the limit, bids are high enough to win top positions, every clean buyer-intent ad group is on, and the Google lead form makes converting easier. Daily search-term checks remove waste.
 
-- Budget A$100/day (ceiling; real spend is demand-limited, expected ~A$80–120/day).
+- Budget ramp: A$60/day Tue 9–Wed 10 Dec, A$80 Thu 11, A$100 from Fri 12 Dec, each step only if search terms are clean (raised through the daily check).
 - Max CPC A$30 (top-of-page bids for exact buyer terms were A$21–28).
 - All 7 days, 6am–10pm, until 19 Dec.
 - Enabled: AG1, AG2, AG7, AG3b, AG4b, AG4c, AG4d, AG4e, AG5b, AG6b + new AG8 Dashboards, AG9 Brokers. Old AG3–AG6 stay paused.
@@ -19,7 +19,7 @@ You are making changes in Google Ads for a short pilot. Follow these steps exact
 Account: Qubik's Google Ads account (customer ID 501-682-6184). Campaign: "Search | AU | Mosta Group AI | Phase 2".
 
 STEP 1. CAMPAIGN SETTINGS
-a) Budget: change the daily budget from A$25.00 to A$100.00.
+a) Budget: change the daily budget from A$25.00 to A$60.00.
 b) Bidding: keep "Maximize clicks"; change the maximum CPC bid limit from A$12.00 to A$30.00.
 c) Ad schedule: replace the current Mon–Fri 7:00 AM–7:00 PM schedule with "All days" 6:00 AM to 10:00 PM (one row per day, Monday to Sunday, 6:00 AM–10:00 PM). No bid adjustments.
 Do not change locations, networks, goals, the final URL suffix or anything else.
