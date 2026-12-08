@@ -1,6 +1,6 @@
 # Claude in Chrome: December pilot launch (9–19 Dec 2026)
 
-Pilot goal: front-load spend for 9 business days to find out what gets leads and what they cost, then pause on 19 Dec and review. Agreed with the user: A$60/day budget, A$18 max CPC (user's range was A$50–60 and A$15–18; top of range chosen because the pilot is short). Expected: about 30–45 clicks, 0–3 leads. Lead form asset and LinkedIn left out of this pilot.
+Pilot goal: front-load spend for 9 business days to find out what gets leads and what they cost, then pause on 19 Dec and review. Agreed with the user: A$60/day budget, A$18 max CPC (user's range was A$50–60 and A$15–18; top of range chosen because the pilot is short). Expected: about 30–45 clicks, 0–3 leads. Lead form asset and LinkedIn left out of this pilot. Revised 8 Dec: the paused AI groups (AG4c, AG4d, AG4e, AG5b, AG6b) stay paused so budget goes to four themes: automation (AG1, AG2, AG7), AI (AG3b, AG4b), dashboards (AG8), brokers (AG9).
 
 ## Prompt
 
@@ -15,9 +15,9 @@ b) Bidding: keep "Maximize clicks"; change the maximum CPC bid limit from A$12.0
 c) Ad schedule: replace the current Mon–Fri 7:00 AM–7:00 PM schedule with "All days" 6:00 AM to 10:00 PM (one row per day, Monday to Sunday, 6:00 AM–10:00 PM). No bid adjustments.
 Do not change locations, networks, goals, the final URL suffix or anything else.
 
-STEP 2. RE-ENABLE CLEAN AD GROUPS
-Enable these paused ad groups: AG4c Sydney, AG4d Melbourne, AG4e Australia-wide, AG5b AI implementation, AG6b Readiness assessment.
-Leave AG3, AG4, AG5 and AG6 (the old ones with disapproved ads) PAUSED. Do not remove anything.
+STEP 2. AD GROUPS TO KEEP AS THEY ARE
+Do not enable any paused ad group. AG4c Sydney, AG4d Melbourne, AG4e Australia-wide, AG5b, AG6b and the old AG3, AG4, AG5, AG6 all stay PAUSED. Do not remove anything.
+The enabled ad groups stay: AG1, AG2, AG7, AG3b, AG4b (plus the new AG8 and AG9 from Steps 4 and 5).
 
 STEP 3. KEYWORD PLANNER CHECK (read-only, do before Step 4)
 Tools > Keyword Planner > "Get search volume and forecasts". Location: Australia. Language: English. Last 12 months. Paste these keywords:
