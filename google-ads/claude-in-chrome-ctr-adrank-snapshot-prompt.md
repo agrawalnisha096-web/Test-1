@@ -34,6 +34,14 @@ Also list the enabled keywords with 0 impressions and their status text (e.g. "E
 OUTPUT: one plain table per numbered step. Mark anything you couldn't find as "not found" or "not enough data". Don't summarise or interpret; I'll analyse it.
 ```
 
-## Result
+## Result (7–8 Dec 2026)
 
-_Not run yet._
+- **Totals:** 18 impr, 4 clicks, CTR 22%, avg CPC A$11.81 (cap A$12), A$47.24, 0 conv.
+- **Search impression share 19.75%; lost to rank 79%; lost to budget 1%.** Top IS 12%, abs. top <10%. Rank (bid cap + Quality Score), not budget, is the limit.
+- **CTR by position:** Top 10 impr / 3 clicks (30%); Other 8 / 1 (12.5%).
+- **Clicks:** 3 of 4 from AI terms in AG3b (ai business consulting, ai automation consultancy, ai consultants); 1 from "business automation" (AG2).
+- **Quality Score:** 2–5 (one 7). Expected CTR "below average" everywhere (history from Qubik era), ad relevance above average, landing page experience below average on automation keywords, average on [ai business consulting].
+- **AG7 Finance and AG4b Brisbane:** 0 impressions, >90% lost to rank.
+- **Auction insights competitors:** softwareco.com, jarve.com.au, capitalnumbers.com, itmagnet.com.au, acquire.ai, moxo.com, adobe.com, bain.com, claude.com, horizonlabs.com.au and others; most rank above us 50–100% of the time.
+- **Assets:** sitelink "How Pricing Works" most clicked (3 of 6 sitelink clicks); callouts "Australia-Wide" and "Price Agreed Upfront" lead. Business name shown: Qubik.
+- **Checked from outside:** the AI, automation, dashboards and Brisbane pages already show the approved price wording and a #pricing section.
