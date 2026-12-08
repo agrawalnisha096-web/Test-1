@@ -111,6 +111,14 @@ Table 3 (Part 3 live keywords).
 Finish with three lines: the 10 highest-volume BUYER keywords across all themes; which theme has the most buyer volume; anything surprising.
 ```
 
-## Result
+## Result (8 Dec 2026; AU, last 12 months Nov 2025–Oct 2026)
 
-_Not run yet._
+**Buyer volume by theme:** AI ~2,000/month, dashboards ~500, automation ~400, brokers ~0.
+
+- **AI:** ai consultant/consulting 880 (bid A$9.5–27); ai for business 720 (research); ai automation agency 480 (mostly people starting an agency); ai consulting australia 90; ai implementation 90. City terms (brisbane/sydney/melbourne) return no data.
+- **Dashboards:** power bi dashboard 1,600 (DIY/software); kpi dashboard 390, financial dashboard 260, sales dashboard 140 (template/software); power bi consultant 170 (A$21–53, buyer); data analytics consultant 140 (buyer); business dashboard 90; BI consultant ~40 each variant; dashboard development 40; xero dashboard 390 at <A$1 (Xero logins).
+- **Automation:** business process automation 480; accounts payable automation 320 (+129%, bids to A$219 = software vendors); workflow automation 210 (software); business automation 170; automation consultant 110; invoice automation 90 (+450%); automation agency 90; finance automation 50 (+450%).
+- **Brokers:** nothing reaches 20 except mortgage broker software 50. No search market.
+- **Live keywords (all time 6 Nov–8 Dec):** 34 exact keywords; campaign total 1,549 impr, 47 clicks, A$539, 0 conv. About A$397 of that went to now-paused groups (old Qubik pages). [ai workflow automation] took most live spend (6 clicks, A$63). AG7 keywords 0 impressions (cap was below their bids).
+
+**Decisions (fed into the pilot launch prompt):** add [ai consultant]/[ai consulting]; AG8 = BI/data analytics/dashboard development/business dashboard (exact); drop broker ad group; keep city groups paused, enable AG4e and AG5b; Power BI blocked until Dominic confirms; skip ai automation agency and template/software dashboard terms.
