@@ -57,7 +57,7 @@ insurance broker reporting
 For each keyword write down: avg monthly searches, competition, top of page bid (low and high range).
 
 STEP 4. NEW AD GROUP "AG8 Dashboards & reporting" (in the same campaign)
-- Keywords: from List A, take every keyword with avg monthly searches of 10 or more. Add each one twice: once as exact match [keyword] and once as phrase match "keyword". Leave the ad group default bid as the campaign default. No keyword-level final URLs.
+- Keywords: from List A, take every keyword with avg monthly searches of 10 or more. Add each one as exact match only [keyword]. No phrase or broad match. Leave the ad group default bid as the campaign default. No keyword-level final URLs.
 - If fewer than 3 keywords in List A have 10+ searches, still create the ad group with those that do, plus [management reporting] and [kpi dashboard] as exact match.
 - One responsive search ad:
   Final URL: https://mostagroup.com/services/dashboards-reporting/
@@ -86,7 +86,7 @@ STEP 4. NEW AD GROUP "AG8 Dashboards & reporting" (in the same campaign)
   4. Free 30-minute review with a business adviser, then a working prototype and a fixed price.
 
 STEP 5. NEW AD GROUP "AG9 Broker automation" (in the same campaign)
-- Keywords: from List B, take every keyword with avg monthly searches of 10 or more, each as exact AND phrase match. If NONE of List B has 10+ searches, do NOT create this ad group; just report the volumes.
+- Keywords: from List B, take every keyword with avg monthly searches of 10 or more, each as exact match only [keyword]. No phrase or broad match. If NONE of List B has 10+ searches, do NOT create this ad group; just report the volumes.
 - One responsive search ad:
   Final URL: https://mostagroup.com/industries/finance-and-insurance-broking/
   Display path: brokers / automation
