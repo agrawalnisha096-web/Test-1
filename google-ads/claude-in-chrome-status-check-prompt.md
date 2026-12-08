@@ -21,7 +21,7 @@ Account: Google Ads, Qubik's account (customer ID 501-682-6184, tag AW-185590034
 
 2. AD GROUPS. One row per ad group in this campaign (include paused and removed ones if shown; turn on "All" status filter):
    name | status (Enabled/Paused/Removed) | status column text | default max CPC | enabled keywords count | enabled ads count | any ad with "Disapproved", "Eligible (limited)" or "Under review" (quote the policy reason) | Impr | Clicks | Cost | Conversions (last 7 days)
-   The expected set is AG1, AG2, AG7, AG3b, AG4b enabled; AG3, AG4, AG5, AG6, AG3b-AG6b others (AG4c Sydney, AG4d Melbourne, AG4e Australia-wide, AG5b, AG6b) paused or removed. Tell me any mismatch.
+   The expected set is AG1, AG2, AG7, AG3b, AG4b enabled; AG3, AG4, AG5, AG6, AG4c Sydney, AG4d Melbourne, AG4e Australia-wide, AG5b and AG6b paused or removed. Tell me any mismatch.
 
 3. ADS AND POLICY. For every ad in the ENABLED ad groups: ad group | final URL | approval status (exact text) | ad strength. If any ad shows a policy issue, open the details and copy the exact policy name and any text about "one website per ad group" or "destination mismatch".
 
