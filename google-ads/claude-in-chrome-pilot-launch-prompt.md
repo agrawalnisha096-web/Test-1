@@ -1,6 +1,15 @@
 # Claude in Chrome: December pilot launch (9–19 Dec 2026)
 
-Pilot goal: front-load spend for 9 business days to find out what gets leads and what they cost, then pause on 19 Dec and review. Agreed with the user: A$60/day budget, A$18 max CPC (user's range was A$50–60 and A$15–18; top of range chosen because the pilot is short). Expected: about 30–45 clicks, 0–3 leads. Lead form asset and LinkedIn left out of this pilot. Revised 8 Dec: the paused AI groups (AG4c, AG4d, AG4e, AG5b, AG6b) stay paused so budget goes to four themes: automation (AG1, AG2, AG7), AI (AG3b, AG4b), dashboards (AG8), brokers (AG9).
+**Goal: as many real leads as possible before the pause on 19 Dec.**
+
+Principle (final, 8 Dec): search leads are limited by how many people search, not by our budget. So the budget is set high enough never to be the limit, bids are high enough to win top positions, every clean buyer-intent ad group is on, and the Google lead form makes converting easier. Daily search-term checks remove waste.
+
+- Budget A$100/day (ceiling; real spend is demand-limited, expected ~A$80–120/day).
+- Max CPC A$30 (top-of-page bids for exact buyer terms were A$21–28).
+- All 7 days, 6am–10pm, until 19 Dec.
+- Enabled: AG1, AG2, AG7, AG3b, AG4b, AG4c, AG4d, AG4e, AG5b, AG6b + new AG8 Dashboards, AG9 Brokers. Old AG3–AG6 stay paused.
+- Google lead form asset (user accepts the terms; leads must be downloaded from Google Ads, they are not emailed).
+- Expected: ~50–70 clicks, ~A$1,000–1,400 spend, 2–5 leads. More budget than this will not buy more clicks; more leads beyond this need another channel (Meta lead ads, see paid-social/meta-ads-strategy.md).
 
 ## Prompt
 
@@ -10,14 +19,14 @@ You are making changes in Google Ads for a short pilot. Follow these steps exact
 Account: Qubik's Google Ads account (customer ID 501-682-6184). Campaign: "Search | AU | Mosta Group AI | Phase 2".
 
 STEP 1. CAMPAIGN SETTINGS
-a) Budget: change the daily budget from A$25.00 to A$60.00.
-b) Bidding: keep "Maximize clicks"; change the maximum CPC bid limit from A$12.00 to A$18.00.
+a) Budget: change the daily budget from A$25.00 to A$100.00.
+b) Bidding: keep "Maximize clicks"; change the maximum CPC bid limit from A$12.00 to A$30.00.
 c) Ad schedule: replace the current Mon–Fri 7:00 AM–7:00 PM schedule with "All days" 6:00 AM to 10:00 PM (one row per day, Monday to Sunday, 6:00 AM–10:00 PM). No bid adjustments.
 Do not change locations, networks, goals, the final URL suffix or anything else.
 
-STEP 2. AD GROUPS TO KEEP AS THEY ARE
-Do not enable any paused ad group. AG4c Sydney, AG4d Melbourne, AG4e Australia-wide, AG5b, AG6b and the old AG3, AG4, AG5, AG6 all stay PAUSED. Do not remove anything.
-The enabled ad groups stay: AG1, AG2, AG7, AG3b, AG4b (plus the new AG8 and AG9 from Steps 4 and 5).
+STEP 2. ENABLE THE CLEAN PAUSED AD GROUPS
+Enable: AG4c Sydney, AG4d Melbourne, AG4e Australia-wide, AG5b AI implementation, AG6b Readiness assessment.
+Leave AG3, AG4, AG5 and AG6 (the old ones with disapproved ads) PAUSED. Do not remove anything.
 
 STEP 3. KEYWORD PLANNER CHECK (read-only, do before Step 4)
 Tools > Keyword Planner > "Get search volume and forecasts". Location: Australia. Language: English. Last 12 months. Paste these keywords:
@@ -109,13 +118,26 @@ Add these as campaign-level negative keywords (phrase match) unless they are alr
 template, templates, example, examples, excel, tutorial, course, courses, jobs, job, salary, login, free download, crm, software download, power bi, tableau, looker
 (Report which were already present.)
 
-STEP 7. RETARGETING AUDIENCE (no spend, nothing attached to the campaign)
+STEP 7. GOOGLE LEAD FORM ASSET (campaign level)
+In the campaign: Assets > + > Lead form. If Google says the account is not eligible, stop this step and report the exact message.
+- Headline: Book a Free 30-Min Review
+- Business name: Mosta Group AI (if it is rejected, use Qubik)
+- Description: Tell us the job you'd like gone. A business adviser replies within one business day. No sales pitch.
+- Questions: Full name, Email, Phone number, Company name. Add one custom multiple-choice question: "How many staff?" with answers 1–9, 10–49, 50–199, 200+.
+- Privacy policy URL: https://mostagroup.com/privacy/
+- Background image: skip if it needs a file upload.
+- Form submission message: headline "Thanks, we've got it"; description "A business adviser will contact you within one business day."; call to action "Visit site" to https://mostagroup.com/
+- Lead type: "More volume".
+- Lead delivery: leave as is (no webhook).
+When Google shows the lead form terms, DO NOT accept them. Stop, leave the form unsaved if needed, and tell me exactly where you stopped so I can accept the terms myself and save it.
+
+STEP 8. RETARGETING AUDIENCE (no spend, nothing attached to the campaign)
 Tools > Shared library > Audience manager > Your data segments > + > Website visitors.
 Name: "Mosta site visitors – all pages". Visited a page: URL contains "mostagroup.com". Membership duration: 540 days. Pre-fill with people from the past 30 days if offered.
 If this needs accepting any policy or terms, stop and tell me instead.
 
 REPORT BACK
-1. Steps 1, 2, 6, 7: done or skipped (with the reason).
+1. Steps 1, 2, 6, 7, 8: done or skipped (with the reason); for Step 7, exactly where you stopped.
 2. Keyword Planner table for List A and List B (keyword | avg monthly searches | competition | top of page bid low–high).
 3. Keywords added to AG8 and AG9 (or why AG9 was not created).
 4. Status of each new ad (Under review / Eligible / Disapproved, with reason).
