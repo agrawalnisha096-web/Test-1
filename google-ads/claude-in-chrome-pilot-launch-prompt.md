@@ -11,6 +11,7 @@ Final version, 8 Dec, rebuilt from the keyword mining results (`claude-in-chrome
 - City groups AG4c/AG4d stay paused (no search data). AG4e Australia-wide and AG5b AI implementation (90/month each) enabled.
 - Power BI terms stay blocked until Dominic confirms Power BI delivery ([power bi consultant] 170/month, bids A$21–53).
 - "ai automation agency" (480) not used: mostly people wanting to start an agency.
+- Lead form asset dropped (8 Dec): its leads aren't emailed, they sit in Google Ads; keep all leads on the website form and phone for this first test. Revisit in January with a webhook to email.
 - Expected: ~30–50 clicks, ~A$600–1,000 spend, 1–3 leads. This is the first real test of the Mosta pages: the campaign's earlier 45 clicks went to the old Qubik pages.
 
 ## Prompt
@@ -78,26 +79,13 @@ Add these as campaign-level negative keywords (phrase match) unless they are alr
 template, templates, example, examples, excel, tutorial, course, courses, jobs, job, salary, login, free download, software, app, tools, how to, start an, make money, power bi, tableau, looker
 (Report which were already present.)
 
-STEP 6. GOOGLE LEAD FORM ASSET (campaign level)
-In the campaign: Assets > + > Lead form. If Google says the account is not eligible, stop this step and report the exact message.
-- Headline: Book a Free 30-Min Review
-- Business name: Mosta Group AI (if it is rejected, use Qubik)
-- Description: Tell us the job you'd like gone. A business adviser replies within one business day. No sales pitch.
-- Questions: Full name, Email, Phone number, Company name. Add one custom multiple-choice question: "How many staff?" with answers 1–9, 10–49, 50–199, 200+.
-- Privacy policy URL: https://mostagroup.com/privacy/
-- Background image: skip if it needs a file upload.
-- Form submission message: headline "Thanks, we've got it"; description "A business adviser will contact you within one business day."; call to action "Visit site" to https://mostagroup.com/
-- Lead type: "More volume".
-- Lead delivery: leave as is (no webhook).
-When Google shows the lead form terms, DO NOT accept them. Stop, leave the form unsaved if needed, and tell me exactly where you stopped so I can accept the terms myself and save it.
-
-STEP 7. RETARGETING AUDIENCE (no spend, nothing attached to the campaign)
+STEP 6. RETARGETING AUDIENCE (no spend, nothing attached to the campaign)
 Tools > Shared library > Audience manager > Your data segments > + > Website visitors.
 Name: "Mosta site visitors – all pages". Visited a page: URL contains "mostagroup.com". Membership duration: 540 days. Pre-fill with people from the past 30 days if offered.
 If this needs accepting any policy or terms, stop and tell me instead.
 
 REPORT BACK
-1. Steps 1, 2, 3, 5, 6, 7: done or skipped (with the reason); for Step 6, exactly where you stopped.
+1. Steps 1, 2, 3, 5, 6: done or skipped (with the reason).
 2. Keywords added in Steps 3 and 4, and any that were skipped because they already existed.
 3. Status of the new AG8 ad (Under review / Eligible / Disapproved, with reason).
 4. Final list of ENABLED ad groups with their status and number of enabled keywords.
