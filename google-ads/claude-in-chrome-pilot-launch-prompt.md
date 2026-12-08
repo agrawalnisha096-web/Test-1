@@ -91,6 +91,11 @@ REPORT BACK
 4. Final list of ENABLED ad groups with their status and number of enabled keywords.
 ```
 
-## Result
+## Result (8 Dec 2026)
 
-_Not run yet._
+- Budget A$60/day (saved after Google's "Confirm it's you"). **Max CPC set to A$20, not A$30** (changed by the user during the run). Schedule Mon–Sun 6am–10pm.
+- AG4e and AG5b enabled; AG3, AG4, AG4c, AG4d, AG5, AG6, AG6b paused.
+- 8 keywords added to AG3b/AG2/AG1/AG7; AG8 Dashboards & BI created with 9 exact keywords and the specified RSA (Google's pre-filled Qubik text deleted). AG8 ad Eligible, ad strength "Poor".
+- 22 campaign phrase negatives added (174 → 196). No shared negative list is attached; all negatives are campaign-level.
+- Audience segment "Mosta site visitors – all pages" filled (URL contains mostagroup.com, 540 days, pre-fill 30 days) but NOT saved: saving means agreeing to the Personalized advertising and EU user consent policies; left for the user.
+- Enabled: AG1 (18 kw), AG2 (5), AG3b (9), AG4b (1), AG4e (4), AG5b (3), AG7 (9), AG8 (9, under review).
