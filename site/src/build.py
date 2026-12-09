@@ -70,11 +70,66 @@ def phone_link(root, loc, cls=''):
     return f'<a href="{root}contact/" class="{cls}">[Phone number]</a>'
 
 # ---------------------------------------------------------------- shell
+ICON_PATHS = {
+  'trend': 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  'users': 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  'calendar': 'M3 6h18v15H3zM3 10h18M8 3v4M16 3v4M9 15l2 2 4-4',
+  'sites': 'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  'spark': 'M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2zM19 3v4M17 5h4',
+  'compass': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z',
+  'table': 'M3 4h18v16H3zM3 9h18M3 14h18M9 4v16',
+  'bulb': 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z',
+  'bot': 'M5 8h14v11H5zM12 4v4M9 13h.01M15 13h.01M9 16h6M2 12v3M22 12v3',
+  'flow': 'M4 6h6v4H4zM14 14h6v4h-6zM7 10v4a2 2 0 0 0 2 2h5M17 14V8a2 2 0 0 0-2-2h-5',
+  'chart': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  'invoice': 'M6 2h9l5 5v15H6zM14 2v6h6M9 13h6M9 17h6',
+  'sync': 'M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M3 21v-5h5',
+  'doc': 'M6 2h9l5 5v15H6zM14 2v6h6M9 12h2M9 16h6M13 12h2',
+  'chat': 'M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z',
+  'shield': 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  'box': 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8',
+  'pin': 'M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  'gauge': 'M12 21a9 9 0 1 1 9-9M12 12l4-4M3 12h2M12 3v2',
+  'case': 'M4 7h16v13H4zM9 7V4h6v3M4 12h16',
+}
+ICONS = {
+  'solutions/revenue-intelligence': 'trend', 'solutions/grow-without-hiring': 'users', 'solutions/faster-month-end': 'calendar',
+  'solutions/multi-site-visibility': 'sites', 'solutions/ai-that-pays-back': 'spark', 'solutions/where-to-start-with-ai': 'compass',
+  'solutions/spreadsheet-risk': 'table', 'services/ai-consulting': 'bulb', 'services/ai-implementation': 'bot',
+  'services/process-automation': 'flow', 'services/dashboards-reporting': 'chart', 'use-cases/accounts-payable-automation': 'invoice',
+  'use-cases/xero-automation': 'sync', 'use-cases/ai-document-processing': 'doc', 'use-cases/ai-customer-service': 'chat',
+  'industries/finance-and-insurance-broking': 'shield', 'industries/wholesale-and-manufacturing': 'box',
+  'ai-consultant-brisbane': 'pin', 'ai-consultant-sydney': 'pin', 'ai-consultant-melbourne': 'pin',
+  'ai-readiness-scorecard': 'gauge', 'case-studies': 'case', 'free-review': 'calendar',
+}
+def icon(slug, size=20):
+    d = ICON_PATHS[ICONS.get(slug, 'spark')]
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>')
+
+MENU_INTRO = {
+  'solutions': ('Start from the problem', 'Pick the one that sounds like your business.'),
+  'services': ('What we do', 'Four services, one goal: less manual work and clearer numbers.'),
+  'use-cases': ('Jobs we take off your hands', 'Common processes we automate first.'),
+  'industries': ('Who we work with', 'Established businesses with real admin load.'),
+}
+MENU_PROMO = {
+  'solutions': ('Not sure which one?', 'In a free 30-minute review we&rsquo;ll point out the two or three changes that pay back first.', 'free-review', 'Book a free review'),
+  'services': ('Case study', 'Profit by site, every fortnight, for a 600-person aviation services business.', 'CASE', 'Read the case study'),
+  'use-cases': ('How ready are you?', 'Ten quick questions. See where AI and automation would help most.', 'ai-readiness-scorecard', 'Take the scorecard'),
+  'industries': ('Case study', 'Profit by site, every fortnight, for a 600-person aviation services business.', 'CASE', 'Read the case study'),
+}
 def menu(root, items, label, hub):
-    lis = ''.join(f'<li><a href="{root}{s}/">{t}<small>{d}</small></a></li>' for s, t, d in items) + f'<li><a class="all" href="{root}{hub}/">See all &rarr;</a></li>'
-    return (f'<li><button type="button" class="top" aria-expanded="false">{label}'
-            f'<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
-            f'</button><ul class="menu">{lis}</ul></li>')
+    head, sub = MENU_INTRO[hub]
+    pt, pd, ps, pl = MENU_PROMO[hub]
+    ps = CASE_SLUG if ps == 'CASE' else ps
+    lis = ''.join(f'<li><a href="{root}{s}/"><span class="mi">{icon(s)}</span><span class="mt"><b>{t}</b><small>{d}</small></span></a></li>' for s, t, d in items)
+    cols = ' two' if len(items) > 3 else ''
+    return (f'<li class="has-menu"><button type="button" class="top" aria-expanded="false" aria-controls="m-{hub}">{label}'
+            f'<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+            f'</button><div class="menu" id="m-{hub}"><div class="mm-main"><p class="mm-head"><b>{head}</b><span>{sub}</span></p>'
+            f'<ul class="mm-list{cols}">{lis}</ul><a class="mm-all" href="{root}{hub}/">See all {label.lower()} &rarr;</a></div>'
+            f'<a class="mm-promo" href="{root}{ps}/"><small>{pt}</small><span>{pd}</span><b>{pl} &rarr;</b></a></div></li>')
 
 def header(root):
     call = PHONE or '[Phone number]'
@@ -90,8 +145,8 @@ def header(root):
 {menu(root, INDUSTRIES, 'Industries', 'industries')}
 <li><a class="top" href="{root}case-studies/">Case studies</a></li>
 <li><a class="top" href="{root}about/">About</a></li>
-</ul><a class="btn btn-primary" href="{root}free-review/">Free 30-min review</a></nav>
-<a class="btn btn-primary header-cta" href="{root}free-review/">Free 30-min review</a>
+</ul><div class="nav-cta"><a class="btn btn-primary" href="{root}free-review/">Free 30-min review</a><span class="nav-call">{phone_link(root, "menu")}</span></div></nav>
+<a class="btn btn-primary header-cta" href="{root}free-review/">Free review</a>
 </div></header>'''
 
 def footer(root):
@@ -302,8 +357,27 @@ def cta(loc, problem='', title='Tell us the job you&rsquo;d like gone.'):
 </div></section>'''
 
 def related(items):
-    a = ''.join(f'<a href="{{root}}{s}/">{t}</a>' for s, t in items)
-    return f'<section class="band" style="padding-top:0"><div class="wrap"><h2 style="font-size:20px;margin-bottom:14px">Related</h2><div class="related">{a}</div></div></section>'
+    """'Keep exploring' cards: type, title, one line and an arrow. Placed before the final call to action."""
+    kinds = [(SOLUTIONS, 'Solution'), (SERVICES, 'Service'), (USECASES, 'What we automate'), (INDUSTRIES, 'Industry')]
+    info = {}
+    for lst, k in kinds:
+        for s_, t_, d_ in lst:
+            info[s_] = (k, t_, d_ if k != 'Solution' else f'&ldquo;{d_}&rdquo;')
+    for s_, c_ in LOCATIONS:
+        info[s_] = ('Location', f'AI consultant {c_}', f'Local review and on-site workshops in {c_}.')
+    info['ai-readiness-scorecard'] = ('Free tool', 'AI readiness scorecard', 'Ten questions, three minutes. See where AI would help most.')
+    info['case-studies'] = ('Case study', 'Case studies', 'What we built, what it cost, and what changed.')
+    cards = []
+    for s_, label in items:
+        if s_ in HIDDEN_LOCS:
+            continue
+        k, t_, d_ = info.get(s_, ('Page', label, ''))
+        cards.append(f'<a class="xcard" href="{{root}}{s_}/"><span class="xi">{icon(s_, 22)}</span><span class="xtag">{k}</span>'
+                     f'<b>{t_}</b><span class="xd">{d_}</span><span class="xgo" aria-hidden="true">&rarr;</span></a>')
+    if not cards:
+        return ''
+    return (f'<section class="band explore" aria-labelledby="explore-h"><div class="wrap"><div class="head"><h2 id="explore-h">Keep exploring</h2>'
+            f'<p class="lead">Related problems we solve and the services behind them.</p></div><div class="xgrid">{"".join(cards)}</div></div></section>')
 
 def hero(h1, sub, loc, problem='', extra='', eyebrow=''):
     eb = f'<p class="eyebrow-line">{eyebrow}</p>' if eyebrow else ''
@@ -601,8 +675,8 @@ def landing(p):
         body += model()
     f = tidy_faqs(e.get('faqs') or (p['faqs'] + [FAQ_LIB[k] for k in e.get('faq_extra', p.get('faq_extra', []))]))
     body += faq_block(f)
-    body += cta(loc, p.get('problem', ''))
     body += related(p['related'])
+    body += cta(loc, p.get('problem', ''))
     schema = [faq_schema(f)] + p.get('schema', [])
     return page(p['slug'], p['title'], p['desc'], body, p['crumbs'], schema, noindex=p.get('noindex', False), draft=p.get('draft'))
 
@@ -783,7 +857,7 @@ def build_problem(p):
         else:
             body += BLOCKS[bl](soft=(i % 2 == 0))
     f = tidy_faqs(p['faqs'] + [FAQ_LIB[k] for k in e['fx']])
-    body += faq_block(f) + cta(loc, p['chip']) + related(p['related'])
+    body += faq_block(f) + related(p['related']) + cta(loc, p['chip'])
     crumbs = [('Solutions', 'solutions'), (dict((s, t) for s, t, _ in SOLUTIONS)[p['slug']], p['slug'])]
     return page(p['slug'], p['title'], p['desc'], body, crumbs, [faq_schema(f)], draft=DRAFT_PROBLEM)
 
@@ -1209,6 +1283,7 @@ def build_case_study():
 <p style="font-size:14px;color:var(--muted)">Targets agreed in design. We&rsquo;ll add the measured results here after go-live.</p></div></div></section>
 <section class="band"><div class="wrap"><div class="head"><h2>How the project runs</h2><p class="lead">A working prototype first, then a fixed price against the agreed design.</p></div><div class="steps">{tc}</div></div></section>
 {testimonials('More from clients of the team behind Mosta Group AI', case=False)}
+{related([('services/dashboards-reporting', ''), ('solutions/multi-site-visibility', ''), ('solutions/revenue-intelligence', '')])}
 {cta('case-study', 'Case study', 'Want the same view of your business?')}"""
     schema = [{'@type': 'Article', 'headline': 'One view of profit, site by site and fortnight by fortnight', 'about': 'Profitability dashboard and automation for a national aviation ground services business',
                'author': {'@id': f'{SITE}/#org'}, 'publisher': {'@id': f'{SITE}/#org'}, 'datePublished': '2026-12-01', 'dateModified': '2026-12-02', 'image': f'{SITE}/wp-content/themes/mosta/assets/img/case-aviation-dashboard.webp', 'url': f'{SITE}/{CASE_SLUG}/'}]
@@ -1218,7 +1293,7 @@ def build_case_study():
 
 def build_case_index():
     body = f"""<section class="band" style="padding-top:28px"><div class="wrap"><div class="head"><h1>Case studies</h1><p class="lead">Real projects, with the client&rsquo;s permission. Some clients prefer not to be named.</p></div>
-<div class="cards"><a class="card" href="{{root}}{CASE_SLUG}/" style="text-decoration:none"><p class="eyebrow-line">Aviation ground services &middot; about 600 staff</p><h2 class="ct">One view of profit, site by site and fortnight by fortnight</h3><p>Profit for every site, every fortnight, a six-week forecast and a roster check, on the systems the business already had.</p><span style="font-weight:700;color:var(--blue)">Read the case study &rarr;</span></a></div></div></section>
+<div class="cards"><a class="card" href="{{root}}{CASE_SLUG}/" style="text-decoration:none"><p class="eyebrow-line">Aviation ground services &middot; about 600 staff</p><h2 class="ct">One view of profit, site by site and fortnight by fortnight</h2><p>Profit for every site, every fortnight, a six-week forecast and a roster check, on the systems the business already had.</p><span style="font-weight:700;color:var(--blue)">Read the case study &rarr;</span></a></div></div></section>
 {testimonials(case=False)}
 {cta('case-studies', 'Case studies')}"""
     return page('case-studies', 'AI and Automation Case Studies | Mosta Group AI', 'Projects from the team behind Mosta Group AI: dashboards, automation and AI built on the systems clients already use.', body, [('Case studies', 'case-studies')])
