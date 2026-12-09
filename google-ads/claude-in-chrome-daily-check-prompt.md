@@ -26,6 +26,11 @@ Account: Qubik's Google Ads account (customer ID 501-682-6184). Campaign: "Searc
    - remove the pin on headline 1 (no pins at all)
    Change nothing else in the ad. Report the new ad strength and approval status.
 
+7. READ-ONLY CHECKS (first run only):
+   a) Device: Campaign > Devices. Report any bid adjustment or exclusion for Mobile, Computers, Tablets, and impressions/clicks by device for the pilot.
+   b) URLs: list every final URL used by any ENABLED ad, sitelink or other asset in ANY campaign in this account (not just this one), and whether any of them has its own final URL suffix or tracking template. Flag every one that points to mostagroup.com/free-review/.
+   c) Account settings: is auto-tagging ON (Admin > Account settings)?
+
 OUTPUT: one plain table per step, then 2 lines: (a) is the campaign spending its full budget, and is it marked "Limited by budget"; (b) any search terms that look clearly wrong.
 ```
 
