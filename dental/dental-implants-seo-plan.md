@@ -12,11 +12,11 @@
 
 | When | What happened |
 |---|---|
-| Before Jul 2025 | The original site, **[Old domain]**, ranked well and brought in steady calls. |
-| ~Jul 2025 | You rebranded around implants and merged the offices onto a new site, **[New implants domain]**. Redirects from old to new were partial. Rankings dropped sharply and stayed down. |
+| Before Jul 2025 | The original site, **adentalcare.com**, ranked well and brought in steady calls. |
+| ~Jul 2025 | You rebranded around implants and merged the offices onto a new site, **dentalcareandimplants.com**. Redirects from old to new were partial. Rankings dropped sharply and stayed down. |
 | ~Aug 2025 | The old site was shut down completely. |
 | ~Jun/Jul 2026 | On another SEO company's advice, you turned the old site back on. Some keywords came back. |
-| ~Sep/Oct 2026 | You pointed your main location's Google Business Profile (GBP) at the old site. One other location also points to the old site; the remaining locations point to the new site. |
+| ~Sep/Oct 2026 | You pointed your main location's Google Business Profile (GBP) at adentalcare.com. One other location also points there; the remaining locations point to dentalcareandimplants.com. |
 | Now | Performance is still below where it was before the rebrand. |
 
 ## 2. My diagnosis: four problems, one root cause
@@ -28,7 +28,7 @@ the brand but not the search history, and the fixes since then have added a seco
    pages and the links pointing at them. Partial redirects followed by about 10 months offline
    meant most of that history was never handed to the new site. That's why the drop was large
    and didn't recover on its own.
-2. **Two sites now compete for the same patients.** *(Inferred)* Reviving the old domain
+2. **Two sites now compete for the same patients.** *(Inferred)* Reviving adentalcare.com
    worked in the short term because it still has old links. But both sites now target the
    same implant searches in the same towns, so they split authority and neither one wins.
 3. **Your Google Business Profiles disagree with each other.** *(Inferred from what you showed)*
@@ -53,9 +53,9 @@ I'd do it once, properly, rather than keep patching.
 - **Decide the one primary domain** using a simple scorecard: which name patients see on
   signage and on the GBPs, which domain holds more real links, which one produces calls
   today, and which one fits four locations under one brand.
-- **My default:** the new implants domain. Your business name is now the implants brand, and
+- **My default:** dentalcareandimplants.com. Your business name is now the implants brand, and
   Google trusts a business more when the website, the profile names and the signage all match.
-  If the scorecard shows the old domain holds almost all of the links and the GBPs still carry
+  If the scorecard shows adentalcare.com holds almost all of the links and the GBPs still carry
   the old name, I'll recommend the reverse. Either way, we pick one and the other redirects into it.
 - **Why:** The previous attempts failed for lack of a page-by-page map and because the old
   site went dark. This phase makes sure we don't repeat either mistake.
@@ -64,7 +64,7 @@ I'd do it once, properly, rather than keep patching.
 
 - **What:** A one-to-one 301 redirect from every old URL to its closest matching new page
   (not everything to the homepage). Then file Google's Change of Address request in Search
-  Console. Keep the redirects and the old domain registered permanently.
+  Console. Keep the redirects, and keep the domain that redirects registered permanently.
 - **Why:** This is how Google says to move a site, and it's how lost link value gets handed
   back to the site that should have it. *(Verified: Google's site-move documentation and
   Change of Address help; see §4.)*
