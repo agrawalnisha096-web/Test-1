@@ -24,6 +24,7 @@
   if (burger && header) {
     burger.addEventListener('click', function () {
       var open = header.classList.toggle('open');
+      document.documentElement.classList.toggle('menu-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
@@ -32,6 +33,7 @@
     if (e.key !== 'Escape') return;
     if (header && burger && header.classList.contains('open')) {
       header.classList.remove('open');
+      document.documentElement.classList.remove('menu-open');
       burger.setAttribute('aria-expanded', 'false');
       burger.setAttribute('aria-label', 'Open menu');
       burger.focus();
@@ -53,8 +55,33 @@
     b.addEventListener('click', function () {
       var li = b.parentElement, open = li.classList.toggle('open');
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) document.querySelectorAll('.nav li.open').forEach(function (o) {
+        if (o !== li) { o.classList.remove('open'); var ob = o.querySelector('button'); if (ob) ob.setAttribute('aria-expanded', 'false'); }
+      });
     });
   });
+  /* Desktop: close an open panel when clicking elsewhere */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.nav') || (header && header.classList.contains('open'))) return;
+    document.querySelectorAll('.nav li.open').forEach(function (o) { o.classList.remove('open'); var ob = o.querySelector('button'); if (ob) ob.setAttribute('aria-expanded', 'false'); });
+  });
+  /* Mark where we are in the menu */
+  (function () {
+    var here = location.pathname.replace(/index\.html$/, '');
+    document.querySelectorAll('.nav a[href]').forEach(function (a) {
+      var p = new URL(a.getAttribute('href'), location.href).pathname.replace(/index\.html$/, '');
+      if (p === here && p !== '/') {
+        a.setAttribute('aria-current', 'page');
+        var top = a.closest('li.has-menu'); if (top) top.classList.add('current');
+      }
+    });
+    var sect = here.split('/').filter(Boolean)[0];
+    if (sect) document.querySelectorAll('.nav li.has-menu').forEach(function (li) {
+      var all = li.querySelector('.mm-all'); if (!all) return;
+      var hp = new URL(all.getAttribute('href'), location.href).pathname.split('/').filter(Boolean)[0];
+      if (hp === sect) li.classList.add('current');
+    });
+  })();
 
   /* Attribution: keep click IDs and UTMs for 90 days */
   var KEYS = ['gclid', 'gbraid', 'wbraid', 'li_fat_id', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
