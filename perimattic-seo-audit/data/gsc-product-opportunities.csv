@@ -1,0 +1,27 @@
+Product,Type,Keyword or URL,Impressions_16mo,Position,CTR,Action,Priority
+MoveStack,Feeder page,/data-migration-cost/,53948,9.1,0.27%,"Add MoveStack quote CTA + links to pricing, estimator, route pages; push to top 5",P0
+MoveStack,Query,data migration cost (+3 variants),2680,6-13,0.1-1.7%,"Answer-first cost table, embedded estimator, CTA (ranking page /data-migration-cost/)",P0
+MoveStack,Consolidate,/products/erpplugs/migrations/* -> /products/movestack/*,456,13-23,,301 duplicates; repoint ERPPlugs links,P0
+MoveStack,Consolidate,/products/movestack/tools/migration-cost-estimator/ -> /tools/software/data-migration-cost-calculator/,1757,25.1,0.17%,301; CTA to MoveStack quote,P1
+MoveStack,Query,tally migration tool / tally data migration tool,47,6-7,6-7%,Retitle /products/movestack/tally/; supported-versions table,P1
+MoveStack,Page,/products/movestack/busy-to-tally/,108,7.9,1.85%,Link from Tally + ERPPlugs Tally pages,P1
+MoveStack,Page,"/products/movestack/ thin platform pages (crm, hubspot, salesforce, odoo, zoho-books, pricing, security)",,,,"Expand to ~1,000 words each",P2
+Intellyx,Feeder page,"/tools/manufacturing/{production-cost,product-cost,lead-time,cycle-time}-calculator/",36407,10-14,0.3-1.9%,Rebrand as Perimattic Intellyx tools; product section + links,P0
+Intellyx,Feeder page,/predictive-maintenance-in-oil-and-gas-industry/,26537,13.0,0.14%,Product section; more links to /predictive-maintenance/,P0
+Intellyx,Query,lead time calculator,5602,10.0,0.21%,Consolidate 2 URLs; server-render body text; formula title,P0
+Intellyx,Consolidate,Intellyx calculator copies -> /tools/manufacturing/ versions (6 topics),1393,,,301 + update internal links,P0
+Intellyx,Query,oee calculator / overall equipment effectiveness calculator,957,31-40,<0.5%,Merge 3 OEE pages into flagship Intellyx OEE calculator,P1
+Intellyx,Query,"dpmo calculator / six sigma calculator (page 2,998 impr)",673,8.6-11,0.17-0.3%,CTR rewrite of title/meta; add six sigma wording,P1
+Intellyx,Query,cycle time calculator,833,8.8,1.32%,Formula box + FAQ cycle vs takt,P1
+Intellyx,Query,product cost / product costing / manufacturing cost calculator,2116,5.8-6.8,2.7-3.6%,"Push to top 3: formula title, worked example",P1
+Intellyx,Query,takt time calculator,414,17.8,0.48%,Consolidate; content depth,P1
+Intellyx,Feeder page,/computer-vision-use-cases-in-retail/ + /what-we-do/computer-vision-development-services/,33424,20-40,<0.1%,Link to /products/perimattic-intellyx/vision-qc/,P1
+Intellyx,Feeder page,/digital-twin/,6139,35.8,0.2%,Link to Intellyx digital-twin page; check cannibalization,P2
+Intellyx,Templates,8d report format / 5s audit checklist / daily production report / kaizen / why-why,967,3.6-27.9,0.3-15.8%,"Previews, downloadable file first screen, link from hub (now depth 4)",P1
+Intellyx,Brand,intellyx (pos 5.3; name collision),96,5.3,4.17%,"Use 'Perimattic Intellyx' consistently in titles, H1s, listings",P1
+Sentinel,Feeder page,/best-api-security-options-for-enterprises/,120859,16.7,0.03%,API penetration testing section linking to Sentinel pentest + VAPT services,P0
+Sentinel,Feeder page,/web-development-security-checklist/,12553,15.7,0.22%,Link 'test it' step to Sentinel VAPT + scope estimator,P1
+Sentinel,Feeder page,community security threads (4 listed),21304,3.7-33,,Relevant pinned reply/related guide link to Sentinel,P2
+Sentinel,Page,/products/perimattic-sentinel/what-is-vapt/,901,7.8,0.11%,CTR rewrite: full form + reason to click; comparison table,P0
+Sentinel,Page,/products/perimattic-sentinel/vapt-report/,156,13.8,1.28%,Downloadable sample; link VAPT report generator,P1
+Sentinel,Page,/vapt-certificate/ + /soc-2-certification-cost/,145,~10,1.3-2.9%,INR+USD cost tables; links from feeder pages,P1
