@@ -158,6 +158,15 @@
   });
 
 
+  /* Count-up numbers (home hook card) */
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el.offsetParent) return;
+    var end = +el.getAttribute('data-count'), pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '', t0 = null, dur = 1100;
+    function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = pre + Math.round(end * e) + suf; if (k < 1) requestAnimationFrame(step); }
+    el.textContent = pre + '0' + suf; requestAnimationFrame(step);
+  });
+
   /* Dashboard tabs */
   document.querySelectorAll('[data-tabs]').forEach(function (box) {
     var btns = box.querySelectorAll('.tabs button'), panes = box.querySelectorAll('.shot');

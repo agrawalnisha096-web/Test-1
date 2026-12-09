@@ -6,7 +6,7 @@
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
  */
 defined('ABSPATH') || exit;
-define('MOSTA_VER', '1.0.7');
+define('MOSTA_VER', '1.0.8');
 
 /* ---------- Theme setup ---------- */
 add_action('after_setup_theme', function () {
