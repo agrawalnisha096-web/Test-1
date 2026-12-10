@@ -1,5 +1,7 @@
 # Intellyx, Sentinel and MoveStack: Low-Hanging Keyword Opportunities (Search Console Analysis)
 
+> **Superseded by [`product-keyword-opportunities-v2.md`](product-keyword-opportunities-v2.md)**, which uses the product-filtered exports and the Page indexing report. Kept for history.
+
 **Date:** 10 December 2026 · **Owner:** [Content/SEO]
 **Data:** Google Search Console, perimattic.com property, Web search, last 16 months (Aug 2025 – Dec 2026), exported 9 Dec 2026: Pages, Queries, Countries, Devices and Chart. This supersedes the phase-1 brief (`product-keyword-opportunities-brief.md`) wherever the two disagree.
 
