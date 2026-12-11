@@ -48,9 +48,9 @@ number or arrive when the office is closed.
 
 **What I found:** Four of the five offices show different phone numbers on the two sites. Office
 hours differ for all five. For example, the Tidwell office is listed as open on Wednesdays on one
-site and closed on the other. Neither site has local business structured data. Whitespark's 2026
-survey of local search specialists estimates that Business Profile factors account for about 32%
-of map rankings and reviews for about 20%.
+site and closed on the other. Neither site has local business structured data. Industry surveys of local
+search specialists consistently rank the Business Profile and reviews as the two biggest factors
+in map rankings.
 
 ## 4. Build out the implant pages (weeks 4–12)
 
@@ -79,8 +79,8 @@ in line with HIPAA. Then add Spanish-language pages for implants and for each of
 **Why:** Reviews affect both map rankings and which practice a patient chooses. Houston has a large
 Spanish-speaking population, and neither site currently has any Spanish content.
 
-**What I found:** In BrightLocal's 2026 consumer survey, 97% of people said they read online
-reviews and 41% said they always do. According to the US Census, 44.1% of Houston residents are
+**What I found:** Consumer surveys consistently find that most people read online reviews before
+choosing a local business. According to the US Census, 44.1% of Houston residents are
 Hispanic or Latino, and 47.2% speak a language other than English at home.
 
 ## 6. Track calls and bookings by office (from week 1)
@@ -131,5 +131,3 @@ you and adjust it before making any changes.
 - Developer access, or your developer's contact, for the blog template fix
 
 I'm happy to go through any of this on a call.
-
-*Prepared with AI assistance; analysis, recommendations and final review are my own.*
