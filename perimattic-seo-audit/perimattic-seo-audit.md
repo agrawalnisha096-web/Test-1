@@ -382,9 +382,9 @@ Owners are role placeholders. Each action follows **evaluate → change, or pass
 | P2-7 | Per-page OG images; trim the 69 long descriptions; fix heading skips; real alt text on meaningful images; replace stock photos on services and case studies | [Dev] + [Content/SEO] | Recrawl clean |
 | P2-8 | `llms.txt`: fill the blank titles; add case studies, industries and top guides; consider `llms-full.txt` | [Dev] | 0 blank entries |
 
-### Additions after the 13 Dec cross-check
+### Additions after the 13–14 Dec cross-checks
 
-These came out of checking a second, ChatGPT-produced audit against the crawl and the live site. The full evaluation, including what I rejected and why, is in `chatgpt-audit-cross-check.md`.
+These came out of checking two further audits (ChatGPT, 13 Dec; Gemini, 14 Dec) against the crawl, the live site and Search Console. The full evaluations, including what I rejected and why, are in `chatgpt-audit-cross-check.md` and `gemini-audit-cross-check.md`.
 
 | ID | Action | Evidence | Owner | Success metric | Window |
 |---|---|---|---|---|---|
@@ -393,9 +393,15 @@ These came out of checking a second, ChatGPT-produced audit against the crawl an
 | P1-12 | **Fix the service-page contradictions:** drop "Built for Travel & Aviation" from the SaaS H1 (keep the case study); reconcile "MVPs in 2 weeks" with "6–10 weeks" on the MVP page | [Verified] crawl H1 and text | [Content/SEO] | Consistent H1 and timelines | Day 30 |
 | P1-13 | **Update old model names on 13 pages** (GPT-4o, Claude 3.5, Gemini 1.5, Llama 3); for calculators, move to one shared provider price table with a visible "prices checked on" date | [Verified] crawl text | [Content/SEO] + [Dev] | 0 retired model names; dated price table | Day 30 |
 | P1-14 | **Decide BrandNata's leftovers:** the hub 301s to AI services, but 14 tool pages are live and in the sitemap, and 17 posts mention it. Move the tools to `/tools/marketing/` (2 already have copies there) with 301s, or remove them; update the posts | [Verified] live 301, sitemap, GSC | [Product Marketing] + [Dev] | No live pages under a redirected product | Day 30 |
+| P1-15 | **Test ungating calculator results**: 30 tools hide the full result behind name + work email (largest: ServiceNow pricing calculator, 6,993 impressions). Show the core result on screen and keep the PDF/detailed report as the lead magnet; decide on GA4 completions vs leads | [Verified] crawl text + GSC | [Product Marketing] + [Analytics] | Completions up with leads equal or better | Day 30 |
+| P1-16 | **Fix two high-impression editorial pages:** `/top-10-ai-development-companies/` (title says 9, lists NVIDIA; 6,209 impr.) and `/what-is-ai-development/` (Organization byline, "AI in Fitness" related link; 7,802 impr.) | [Verified] crawl | [Content/SEO] | Count and list fixed; named author; on-vertical links | Day 30 |
 | P2-9 | **HTML pages for white papers:** one summary page per paper (abstract, findings, author, CTA, PDF link); compress the 15–18 MB PDFs; add the PDFs or their pages to a sitemap | [Verified] 12 PDFs in GSC top pages; file sizes | [Content/SEO] + [Dev] | Each ranking PDF has an HTML page that gets impressions | Day 90 |
 
 Scope added to existing rows:
+- **P0-8:** also the AI development services meta description ("Proof of concept from $199") and FAQPage JSON-LD; align with `/ai-development-cost/` ("$5,000 to $2M+"); drop the deprecated `HowTo` block while editing.
+- **P0-4:** also 301 `/sitemap.xml` (404 today) to `/sitemap_index.xml`.
+- **P1-9:** also verify and correct Built In (Chile office), GoodFirms ("Vibe Coding"), IndiaMART (course listing), Jobaaj, Tracxn and MCA entity data [Unverifiable from here].
+- **P2-7 (more):** `data-nosnippet` on mega-menu descriptions; self-host the ~43 Google-favicon logos on the AI services page; add Home to the `/tools/software/` breadcrumb.
 - **P0-7:** also align the Clutch rating (4.75 on 25 pages, 4.5 on 4, 5.0 on 1), ERPPlugs "150+" vs "275+", ManageStacks "$15" vs "$11" (3 pages), and source or remove the monitoring-service stats (85%, 5 min, 30+ models).
 - **P0-2:** 22 of the 56 footer links are calculators, so rebalance the footer toward services and products while fixing the ERP calculator link.
 - **P1-2:** the blog index now links to `/page/33/`, which returns 404 since 13 Dec; the last page is `/page/32/`.
@@ -433,6 +439,7 @@ Scope added to existing rows:
 | `Perimattic-SEO-Audit.pdf` | PDF version for sharing |
 | `perimattic-action-tracker.csv` | The action plan as a tracker (paste into Google Sheets) |
 | `chatgpt-audit-cross-check.md` | Point-by-point evaluation of the second (ChatGPT) audit: what was added, what was rejected and why |
+| `gemini-audit-cross-check.md` | The same for the third (Gemini) audit |
 | `data/perimattic-url-inventory.csv` | One row per URL (1,400): section, title, lengths, H1, words, HTML KB, inlinks, click depth, schema types, OG/hreflang/image stats |
 | `data/perimattic-internal-links-not-in-sitemap.csv` | The 107 internal link targets outside the sitemap with status, redirect target and the linking pages |
 | `data/perimattic-near-duplicates.csv` | Page pairs over 50% similar |
