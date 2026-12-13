@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Mosta Group AI sample ad creatives</title>
+<!-- Source for the Mosta sample ad images (Meta and LinkedIn). Render with render.js; each .ad is screenshotted at its native size.
+     Every ad = hook (the buyer's problem) + a drawn "screen" with sample data + an offer box (what Mosta Group AI does, for that buyer) + footer.
+     All numbers and names on the screens are sample data and fictional. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #16264D; --navy-900: #0F1B38; --navy-700: #22356A; --blue: #2F5BFF; --blue-700: #2247D6; --cyan: #19C8E8;
+  --ink: #16264D; --text: #3C4A66; --muted: #5A6478; --line: #E3E8F1; --soft: #F5F7FB; --tint: #EEF3FF;
+  --bad: #D14343; --bad-soft: #FDECEC; --good: #15803D; --good-soft: #E7F7EE; --amber: #B45309; --amber-soft: #FEF3C7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #888; font-family: Montserrat, Arial, sans-serif; color: var(--ink); padding: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.ad { position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; }
+.sq { width: 1080px; height: 1080px; } .pt { width: 1080px; height: 1350px; } .st { width: 1080px; height: 1920px; }
+.dark { background: radial-gradient(900px 600px at 85% 8%, rgba(47,91,255,.45), transparent 70%), linear-gradient(180deg, var(--navy) 0%, var(--navy-900) 100%); color: #fff; }
+.light { background: linear-gradient(180deg, #fff 0%, var(--soft) 100%); color: var(--ink); }
+.pad { padding: 64px 72px 0; }
+.eyebrow { font-weight: 700; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+.light .eyebrow { color: var(--blue); }
+.h { font-weight: 700; letter-spacing: -.025em; line-height: 1.05; margin-top: 16px; }
+.light .h { color: var(--navy); }
+.cap { font-size: 20px; opacity: .7; margin: 12px 72px 0; }
+
+/* Drawn screens */
+.screen { margin: 34px 72px 0; background: #fff; color: var(--ink); border-radius: 22px; box-shadow: 0 28px 70px rgba(4,10,28,.38); overflow: hidden; }
+.light .screen { box-shadow: 0 20px 50px rgba(22,38,77,.14); border: 1px solid var(--line); }
+.sbar { display: flex; align-items: center; gap: 14px; padding: 18px 26px; border-bottom: 1px solid var(--line); }
+.sbar b { font-size: 25px; }
+.sbar span { margin-left: auto; font-size: 18px; color: var(--muted); }
+.dots { display: flex; gap: 7px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #D7DDEA; }
+table.t { width: 100%; border-collapse: collapse; font-size: 22px; }
+table.t th { text-align: left; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 14px 26px 10px; }
+table.t td { padding: 14px 26px; border-top: 1px solid var(--line); font-weight: 500; }
+table.t .num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.flag td { background: var(--bad-soft); }
+.chip { display: inline-block; font-size: 16px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+.chip.bad { background: var(--bad-soft); color: var(--bad); } .chip.good { background: var(--good-soft); color: var(--good); } .chip.amb { background: var(--amber-soft); color: var(--amber); }
+.mbar { display: inline-block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--blue), var(--cyan)); vertical-align: middle; }
+.mbar.bad { background: var(--bad); }
+.alertline { display: flex; align-items: center; gap: 14px; padding: 16px 26px; background: var(--tint); font-size: 20px; font-weight: 600; color: var(--navy); }
+.alertline i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 20px; }
+
+/* Offer box */
+.offer { margin: 30px 72px 0; border-radius: 20px; padding: 24px 30px 22px; }
+.dark .offer { background: rgba(255,255,255,.07); border: 2px solid rgba(25,200,232,.45); }
+.light .offer { background: #fff; border: 2px solid var(--line); }
+.offer h4 { font-size: 21px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--cyan); margin-bottom: 10px; }
+.light .offer h4 { color: var(--blue); }
+.offer li { list-style: none; position: relative; padding-left: 46px; font-size: 28px; line-height: 1.32; margin: 7px 0; font-weight: 500; }
+.offer li::before { content: ''; position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%; background: var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z' fill='%230F1B38'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.light .offer li::before { background-color: var(--tint); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6 11-11-1.4-1.4z' fill='%232F5BFF'/%3E%3C/svg%3E"); }
+.how { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.18); font-size: 23px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.light .how { border-top-color: var(--line); color: var(--text); }
+.how .arr { opacity: .55; }
+
+/* Footer */
+.foot { flex: none; height: 124px; margin-top: auto; display: flex; align-items: center; gap: 24px; padding: 0 60px; background: var(--navy-900); color: #DCE3F2; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 30px; color: #fff; white-space: nowrap; }
+.logo svg { width: 46px; height: 46px; flex: none; }
+.logo b { font-weight: 700; } .logo span { font-weight: 400; } .logo .ai { color: var(--cyan); font-weight: 700; }
+.foot .tag { flex: 1; font-size: 20px; line-height: 1.35; color: #AEB9D3; }
+.pill { background: var(--blue); color: #fff; font-weight: 700; font-size: 26px; padding: 17px 28px; border-radius: 12px; white-space: nowrap; }
+.spacer { flex: 1; min-height: 20px; }
+
+/* A1 importer margin */
+#a1 .h { font-size: 74px; }
+/* A2 customers gone quiet */
+#a2 .h { font-size: 76px; }
+.qrow td:first-child b { display: block; font-size: 22px; } .qrow td:first-child small { font-size: 17px; color: var(--muted); font-weight: 500; }
+.total { display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; background: var(--navy); color: #fff; font-size: 21px; font-weight: 600; }
+.total b { font-size: 34px; color: var(--cyan); }
+/* A3 orders from PDFs */
+#a3 .h { font-size: 76px; }
+.flowpair { margin: 34px 72px 0; display: grid; grid-template-columns: 1fr 70px 1.15fr; align-items: center; }
+.pdf { background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(22,38,77,.16); border: 1px solid var(--line); padding: 22px 24px; transform: rotate(-2.5deg); font-size: 17px; color: var(--text); }
+.pdf .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.pdf .top b { font-size: 21px; color: var(--ink); }
+.pdf .badge { background: var(--bad); color: #fff; font-weight: 700; font-size: 15px; padding: 4px 9px; border-radius: 6px; }
+.pdf .ln { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px dashed #D5DBE7; }
+.pdf .meta { font-size: 15px; color: var(--muted); margin-bottom: 6px; }
+.arrow { display: grid; place-items: center; }
+.arrow svg { width: 56px; height: 56px; }
+.sys { color: var(--ink); background: #fff; border-radius: 16px; box-shadow: 0 20px 50px rgba(22,38,77,.16); border: 1px solid var(--line); overflow: hidden; }
+.sys .sbar b { font-size: 21px; }
+.sys .row { display: flex; align-items: center; gap: 12px; padding: 13px 20px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 500; }
+.sys .row .ok { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--good-soft); color: var(--good); display: grid; place-items: center; font-weight: 700; }
+.sys .row .no { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--amber-soft); color: var(--amber); display: grid; place-items: center; font-weight: 700; }
+.sys .row.hl { background: var(--amber-soft); }
+.sys .row span:last-child { margin-left: auto; font-variant-numeric: tabular-nums; }
+/* A4 brokers */
+#a4 .h { font-size: 70px; }
+.stmts { display: flex; gap: 14px; padding: 22px 26px 6px; }
+.stmt { flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 17px; color: var(--muted); }
+.stmt b { display: block; font-size: 20px; color: var(--ink); margin-bottom: 4px; }
+.match { display: flex; align-items: center; gap: 18px; padding: 14px 26px 18px; }
+.match .big { font-size: 46px; font-weight: 700; color: var(--navy); }
+.match .big small { font-size: 22px; color: var(--muted); font-weight: 500; }
+.prog { flex: 1; height: 16px; border-radius: 8px; background: var(--line); overflow: hidden; } .prog i { display: block; height: 100%; width: 98.6%; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+/* A5 / A9 notifications */
+.phone { width: 560px; border-radius: 56px; background: #0B1430; border: 12px solid #070D20; box-shadow: 0 40px 90px rgba(0,0,0,.45); margin: 34px auto 0; padding: 34px 24px 22px; }
+.phone .time { text-align: center; font-weight: 500; font-size: 84px; color: #fff; line-height: 1; }
+.phone .date { text-align: center; font-size: 24px; color: #AEB9D3; margin: 6px 0 20px; }
+.nt { background: rgba(255,255,255,.95); color: var(--ink); border-radius: 26px; padding: 18px 22px; margin-bottom: 12px; }
+.nt .app { display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.nt .app i { width: 30px; height: 30px; border-radius: 8px; background: var(--navy); display: grid; place-items: center; }
+.nt .app i svg { width: 20px; height: 20px; }
+.nt .app span { margin-left: auto; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.nt b { display: block; font-size: 25px; margin: 8px 0 2px; }
+.nt p { font-size: 22px; line-height: 1.3; color: var(--text); font-weight: 500; }
+.nt.alert b { color: var(--bad); }
+#a5 .h { font-size: 68px; }
+#a5 .phone { width: 520px; margin-top: 26px; padding: 26px 20px 14px; } #a5 .phone .time { font-size: 70px; } #a5 .phone .date { margin-bottom: 14px; }
+#a5 .offer { margin-top: 24px; padding: 18px 28px 16px; } #a5 .offer li { font-size: 26px; margin: 5px 0; }
+#a9 .pad { padding-top: 260px; } #a9 .h { font-size: 84px; }
+#a9 .phone { width: 760px; margin-top: 50px; } #a9 .phone .time { font-size: 104px; }
+#a9 .nt b { font-size: 30px; } #a9 .nt p { font-size: 26px; }
+#a9 .offer { margin-top: 44px; } #a9 .offer li { font-size: 34px; padding-left: 52px; } #a9 .offer li::before { width: 32px; height: 32px; top: 8px; }
+#a9 .how { font-size: 28px; }
+#a9 .brandrow { margin: 34px 72px 0; display: flex; align-items: center; gap: 22px; font-size: 24px; color: #DCE3F2; }
+/* A6 calculator */
+#a6 .h { font-size: 76px; }
+.board { margin: 34px 72px 0; background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 16px 40px 24px; box-shadow: 0 20px 50px rgba(22,38,77,.10); }
+.board .row { display: flex; align-items: baseline; font-size: 40px; padding: 10px 0; border-bottom: 2px dashed var(--line); font-variant-numeric: tabular-nums; }
+.board .op { color: var(--blue); font-weight: 700; width: 56px; } .board .v { flex: 1; font-weight: 700; } .board .l { font-size: 26px; color: var(--muted); font-weight: 500; }
+.board .sum { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; background: var(--navy); border-radius: 16px; padding: 18px 26px; color: #fff; }
+.board .sum .v { font-size: 60px; font-weight: 700; color: var(--cyan); } .board .sum .l { font-size: 24px; color: #fff; text-align: right; line-height: 1.25; font-weight: 600; }
+.ask { margin: 14px 72px 0; font-size: 23px; color: var(--muted); font-weight: 500; }
+/* A7 key person */
+#a7 { background: var(--blue); color: #fff; }
+#a7 .q { padding: 90px 76px 0; font-weight: 700; font-size: 86px; letter-spacing: -.025em; line-height: 1.08; }
+#a7 .q em { font-style: normal; background: var(--navy-900); color: var(--cyan); padding: 0 12px; border-radius: 10px; white-space: nowrap; }
+#a7 .band { margin-top: auto; background: var(--navy-900); padding: 34px 72px 36px; }
+#a7 .band .lead { font-size: 30px; line-height: 1.35; font-weight: 500; } #a7 .band .lead b { color: var(--cyan); }
+#a7 .band .row { display: flex; align-items: center; gap: 24px; margin-top: 26px; } #a7 .band .t { flex: 1; font-size: 20px; color: #AEB9D3; }
+/* A8 local precinct */
+#a8 .h { font-size: 84px; }
+#a8 .sub { font-size: 30px; line-height: 1.35; margin-top: 18px; color: #DCE3F2; font-weight: 500; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px 26px; }
+.kpi { background: var(--soft); border-radius: 14px; padding: 16px 18px; }
+.kpi small { display: block; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.kpi b { display: block; font-size: 38px; margin-top: 4px; }
+.pin { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; color: var(--cyan); margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<!-- A1. Importers / wholesalers: margin after freight and duty -->
+<section class="ad pt dark" id="a1">
+  <div class="pad"><div class="eyebrow">For importers and wholesalers</div>
+  <h1 class="h">What did each product really make, after freight and duty?</h1></div>
+  <div class="screen">
+    <div class="sbar"><div class="dots"><i></i><i></i><i></i></div><b>Landed margin by product</b><span>Last 30 days</span></div>
+    <table class="t">
+      <tr><th>Product</th><th class="num">Sell</th><th class="num">Landed cost</th><th class="num">Margin</th><th></th></tr>
+      <tr><td>Prep bench 1.8m</td><td class="num">$1,240</td><td class="num">$806</td><td class="num">35.0%</td><td><span class="mbar" style="width:120px"></span></td></tr>
+      <tr><td>LED panel 1200</td><td class="num">$96</td><td class="num">$66</td><td class="num">31.3%</td><td><span class="mbar" style="width:106px"></span></td></tr>
+      <tr class="flag"><td><b>Blender 2L pro</b></td><td class="num">$389</td><td class="num">$372</td><td class="num"><b style="color:var(--bad)">4.4%</b></td><td><span class="mbar bad" style="width:16px"></span></td></tr>
+      <tr><td>Pallet wrap 500mm</td><td class="num">$42</td><td class="num">$31</td><td class="num">26.2%</td><td><span class="mbar" style="width:90px"></span></td></tr>
+    </table>
+    <div class="alertline"><i>!</i>Blender 2L: freight up 31% since March. Margin below your 15% floor.</div>
+  </div>
+  <p class="cap">Drawn example · sample data, fictional products</p>
+  <div class="offer"><h4>What Mosta Group AI does for importers</h4><ul>
+    <li>Brings sales, stock, freight and duty together automatically</li>
+    <li>Real margin by product, customer and channel, every week</li>
+    <li>Alerts when a cost change eats a product's margin</li></ul>
+    <div class="how"><b>Free review</b><span class="arr">→</span>working prototype<span class="arr">→</span>then decide</div></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Business advisers who build AI,<br>automation and dashboards</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A2. Wholesalers: customers gone quiet (revenue intelligence) -->
+<section class="ad pt light" id="a2">
+  <div class="pad"><div class="eyebrow">For wholesalers and distributors</div>
+  <h1 class="h">Which of your customers quietly stopped ordering?</h1></div>
+  <div class="screen">
+    <div class="sbar"><div class="dots"><i></i><i></i><i></i></div><b>Customers gone quiet</b><span>Updated this morning</span></div>
+    <table class="t">
+      <tr><th>Customer</th><th class="num">Usually orders</th><th class="num">Last order</th><th class="num">A year</th></tr>
+      <tr class="qrow"><td><b>Harbourside Catering</b><small>Food service · QLD</small></td><td class="num">Every 2 wks</td><td class="num"><span class="chip bad">47 days ago</span></td><td class="num">$96k</td></tr>
+      <tr class="qrow"><td><b>Northside Hardware</b><small>Retail · NSW</small></td><td class="num">Weekly</td><td class="num"><span class="chip bad">29 days ago</span></td><td class="num">$142k</td></tr>
+      <tr class="qrow"><td><b>Coastline Fitouts</b><small>Trade · QLD</small></td><td class="num">Monthly</td><td class="num"><span class="chip amb">38 days ago</span></td><td class="num">$58k</td></tr>
+      <tr class="qrow"><td><b>Brightline Electrical</b><small>Trade · VIC</small></td><td class="num">Every 2 wks</td><td class="num"><span class="chip amb">24 days ago</span></td><td class="num">$41k</td></tr>
+    </table>
+    <div class="total">Usual yearly orders now at risk<b>$337k</b></div>
+  </div>
+  <p class="cap">Drawn example · sample data, fictional customers</p>
+  <div class="offer"><h4>What Mosta Group AI does for wholesalers</h4><ul>
+    <li>Spots customers who've slowed down, before they're gone</li>
+    <li>Flags lines a customer used to buy and has stopped</li>
+    <li>Sends your sales team a short list to call each Monday</li></ul>
+    <div class="how"><b>Free review</b><span class="arr">→</span>working prototype<span class="arr">→</span>then decide</div></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Built on the systems<br>you already use</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A3. Orders typed in from PDFs and emails -->
+<section class="ad pt dark" id="a3">
+  <div class="pad"><div class="eyebrow">For wholesalers and manufacturers</div>
+  <h1 class="h">Still typing customer orders in from PDFs?</h1></div>
+  <div class="flowpair">
+    <div class="pdf"><div class="top"><b>Purchase order 41877</b><span class="badge">PDF</span></div>
+      <div class="meta">From: orders@harbourside.example · 7:42am</div>
+      <div class="ln"><span>SS bench 1.8m</span><span>× 4</span></div>
+      <div class="ln"><span>Pallet wrap 500</span><span>× 30</span></div>
+      <div class="ln"><span>LED panel 1200</span><span>× 12</span></div>
+      <div class="ln"><span>Blender 2L pro</span><span>× 2</span></div></div>
+    <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="#19C8E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <div class="sys"><div class="sbar"><b>Entered in your system</b><span>7:43am</span></div>
+      <div class="row"><span class="ok">✓</span>SS bench 1.8m × 4<span>$4,960</span></div>
+      <div class="row"><span class="ok">✓</span>Pallet wrap × 30<span>$1,260</span></div>
+      <div class="row"><span class="ok">✓</span>LED panel × 12<span>$1,152</span></div>
+      <div class="row hl"><span class="no">!</span>Blender: price differs from contract<span>to Sam</span></div></div>
+  </div>
+  <p class="cap" style="margin-top:22px">Drawn example · sample data, fictional customer</p>
+  <div class="offer"><h4>What Mosta Group AI does</h4><ul>
+    <li>Reads orders and supplier invoices from email and PDF</li>
+    <li>Enters them once, straight into the system you already use</li>
+    <li>Sends only the odd ones to a person to check</li></ul>
+    <div class="how"><b>Free review</b><span class="arr">→</span>working prototype<span class="arr">→</span>then decide</div></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Business advisers who build AI,<br>automation and dashboards</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A4. Mortgage and insurance brokers: commission reconciliation -->
+<section class="ad pt light" id="a4">
+  <div class="pad"><div class="eyebrow">For mortgage and insurance brokerages</div>
+  <h1 class="h">Still checking commission statements line by line?</h1></div>
+  <div class="screen">
+    <div class="sbar"><div class="dots"><i></i><i></i><i></i></div><b>Commission reconciliation</b><span>November</span></div>
+    <div class="stmts">
+      <div class="stmt"><b>Lender A</b>212 lines · PDF</div>
+      <div class="stmt"><b>Aggregator</b>486 lines · CSV</div>
+      <div class="stmt"><b>Insurer B</b>131 lines · PDF</div>
+    </div>
+    <div class="match"><div class="big">818 <small>of 829 matched</small></div><div class="prog"><i></i></div></div>
+    <table class="t">
+      <tr><th>Needs a person</th><th>Adviser</th><th class="num">Amount</th></tr>
+      <tr><td><span class="chip bad">Clawback</span> not expected</td><td>J. Patel</td><td class="num">−$1,840</td></tr>
+      <tr><td><span class="chip amb">Trail missing</span> 2 months</td><td>R. Nguyen</td><td class="num">$612</td></tr>
+      <tr><td><span class="chip amb">Loan not found</span> in CRM</td><td>S. Walsh</td><td class="num">$2,105</td></tr>
+    </table>
+  </div>
+  <p class="cap">Drawn example · sample data, fictional names</p>
+  <div class="offer"><h4>What Mosta Group AI does for brokerages</h4><ul>
+    <li>Reads every lender, aggregator and insurer statement</li>
+    <li>Matches lines to your loans and policies, and flags the gaps</li>
+    <li>Revenue by adviser and product, without the spreadsheet</li></ul>
+    <div class="how"><b>Free review</b><span class="arr">→</span>working prototype<span class="arr">→</span>then decide</div></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Business and accounting expertise,<br>since 2007</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A5. Monday 7am, feed -->
+<section class="ad pt dark" id="a5">
+  <div class="pad"><div class="eyebrow">Reports that run themselves</div>
+  <h1 class="h">Monday, 7:00am. Last week's numbers are already in.</h1></div>
+  <div class="phone"><div class="time">7:00</div><div class="date">Monday</div>
+    <div class="nt"><div class="app"><i>MARK</i>Weekly margin report<span>now</span></div><b>Sent to the leadership team</b><p>Gross margin 31.4% last week. Sales up 6% on the same week last year.</p></div>
+    <div class="nt alert"><div class="app"><i>MARK</i>Margin alert<span>now</span></div><b>3 customers below target margin</b><p>Biggest gap: Harbourside Catering, 9.8%. Tap to see why.</p></div>
+  </div>
+  <div class="offer"><h4>What Mosta Group AI does</h4><ul>
+    <li>Automates the reports, data entry and chasing your team does by hand</li>
+    <li>Live numbers by product, customer and site, tied to your books</li>
+    <li>Works with Xero, MYOB, NetSuite, your CRM and spreadsheets</li></ul></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Free review · see a prototype<br>before you commit</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A6. Calculator -->
+<section class="ad pt light" id="a6">
+  <div class="pad"><div class="eyebrow">The real cost of manual work</div>
+  <h1 class="h">What does copy-and-paste cost your business?</h1></div>
+  <div class="board">
+    <div class="row"><span class="op"></span><span class="v">3</span><span class="l">people doing manual admin</span></div>
+    <div class="row"><span class="op">×</span><span class="v">10 hrs</span><span class="l">a week each</span></div>
+    <div class="row"><span class="op">×</span><span class="v">A$55</span><span class="l">an hour, with on-costs</span></div>
+    <div class="row"><span class="op">×</span><span class="v">46</span><span class="l">working weeks</span></div>
+    <div class="sum"><span class="v">A$75,900</span><span class="l">a year on<br>copy-and-paste</span></div>
+  </div>
+  <p class="ask">Example numbers. Put in your own on our calculator: it takes 20 seconds.</p>
+  <div class="offer"><h4>What Mosta Group AI does about it</h4><ul>
+    <li>Finds the manual work costing you most, and what it's worth to fix</li>
+    <li>Automates orders, invoices, data entry and the reporting pack</li>
+    <li>Inside the systems you already use. No new software for your team</li></ul></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Business advisers who start<br>with the numbers</div><div class="pill">Try the calculator</div></div>
+</section>
+
+<!-- A7. Key-person risk, text-led 1:1 -->
+<section class="ad sq" id="a7">
+  <div class="q">If the one person who builds your reports left tomorrow, would you <em>still know</em> how the business is going?</div>
+  <div class="band">
+    <div class="lead"><b>Mosta Group AI automates your reporting</b> and builds live dashboards from Xero, MYOB, NetSuite and your other systems, so your numbers don't depend on one person.</div>
+    <div class="row">LOGO<div class="t">Free review · founded by the team behind Qubik</div><div class="pill">Book a free review</div></div>
+  </div>
+</section>
+
+<!-- A8. Local precinct: Eagle Farm (one version per precinct) -->
+<section class="ad pt dark" id="a8">
+  <div class="pad"><div class="eyebrow">Brisbane · Eagle Farm and Pinkenba</div>
+  <h1 class="h">Running a warehouse in Eagle Farm?</h1>
+  <p class="sub">We're Brisbane business advisers who build AI, automation and dashboards for importers, wholesalers and manufacturers.</p>
+  <div class="pin"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#19C8E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Free review in person or by video</div></div>
+  <div class="screen">
+    <div class="sbar"><div class="dots"><i></i><i></i><i></i></div><b>This week, on autopilot</b><span>Sample data</span></div>
+    <div class="kpis">
+      <div class="kpi"><small>Orders entered</small><b>412</b></div>
+      <div class="kpi"><small>Sent to a person</small><b>9</b></div>
+      <div class="kpi"><small>Gross margin</small><b>31.4%</b></div>
+    </div>
+    <div class="alertline"><i>!</i>6 stock lines below reorder point. Purchase orders drafted for approval.</div>
+  </div>
+  <div class="offer"><h4>What Mosta Group AI does</h4><ul>
+    <li>Orders and supplier invoices entered automatically</li>
+    <li>Live margin by product and customer, tied to your books</li></ul>
+    <div class="how"><b>Free review</b><span class="arr">→</span>working prototype<span class="arr">→</span>then decide</div></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Brisbane-based, working<br>Australia-wide</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A9. Monday 7am, Stories/Reels 9:16 (top ~14% and bottom ~20% kept clear for the app's buttons) -->
+<section class="ad st dark" id="a9">
+  <div class="pad"><div class="eyebrow">Reports that run themselves</div>
+  <h1 class="h">Monday, 7:00am. Last week's numbers are already in.</h1></div>
+  <div class="phone"><div class="time">7:00</div><div class="date">Monday</div>
+    <div class="nt"><div class="app"><i>MARK</i>Weekly margin report<span>now</span></div><b>Sent to the leadership team</b><p>Gross margin 31.4% last week. Sales up 6% on the same week last year.</p></div>
+    <div class="nt alert"><div class="app"><i>MARK</i>Margin alert<span>now</span></div><b>3 customers below target margin</b><p>Biggest gap: Harbourside Catering, 9.8%.</p></div>
+  </div>
+  <div class="offer"><h4>What Mosta Group AI does</h4><ul>
+    <li>Automates reports, data entry and chasing</li>
+    <li>Live numbers tied to your books</li>
+    <li>Works with the systems you already use</li></ul>
+    <div class="how"><b>Free review</b><span class="arr">→</span>prototype<span class="arr">→</span>then decide</div></div>
+  <div class="brandrow">LOGO</div>
+</section>
+
+<script>
+// Fill in the logo and the small app mark (kept in one place).
+const MARK = '<svg viewBox="8 8 48 48" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="64" y2="0"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#19C8E8"/></linearGradient></defs><path d="M8 56V8h12l18 26-6 9-12-17v30Z" fill="#fff"/><path d="M56 56V8H44L26 34l6 9 12-17v30Z" fill="url(#g)" opacity=".95"/></svg>';
+const LOGO = '<div class="logo">' + MARK + '<span><b>Mosta</b><span>Group</span> <b class="ai">AI</b></span></div>';
+document.body.innerHTML = document.body.innerHTML.replaceAll('LOGO', LOGO).replaceAll('MARK', MARK);
+</script>
+</body>
+</html>

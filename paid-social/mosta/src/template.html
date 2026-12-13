@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid Social Plan · Mosta</title>
+<!-- Built by build.py from this template: {{IMG:..}} and {{LOGO}} are replaced with embedded images so the file works offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #16264D; --deep: #16264D; --deeper: #0F1B38; --blue: #2F5BFF; --blue-ink: #2247D6; --cyan: #19C8E8; --tint: #EEF3FF;
+  --page: #F5F7FB; --surface: #fff; --ink: #16264D; --text: #3C4A66; --muted: #5A6478; --line: #E3E8F1;
+  --note-bg: #FFF6D9; --note-ink: #5E4A00;
+  --font: Montserrat, 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font-family: var(--font); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--blue-ink); }
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -.02em; margin: 0; color: var(--navy); }
+h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 14px; }
+h3 { font-size: 22px; margin: 34px 0 12px; }
+h4 { font-size: 17px; margin: 0 0 8px; }
+p { margin: 0 0 14px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin: 4px 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 780px; margin-bottom: 26px; }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+
+nav.top { position: sticky; top: 0; z-index: 20; background: rgba(15,27,56,.97); backdrop-filter: blur(6px); }
+nav.top .wrap { display: flex; align-items: center; gap: 22px; height: 58px; }
+nav.top .lg { height: 30px; flex: none; }
+nav.top .links { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+nav.top .links::-webkit-scrollbar { display: none; }
+nav.top a { color: #C9D3EA; text-decoration: none; font-size: 13.5px; font-weight: 500; padding: 7px 11px; border-radius: 8px; white-space: nowrap; }
+nav.top a:hover { background: rgba(255,255,255,.08); color: #fff; }
+
+.cover { background: radial-gradient(1000px 600px at 85% 0%, rgba(47,91,255,.55) 0%, transparent 60%), linear-gradient(180deg, var(--deep), var(--deeper)); color: #fff; padding: 86px 0 76px; }
+.cover .eyebrow { color: var(--cyan); }
+.cover h1 { color: #fff; font-size: clamp(36px, 6vw, 64px); font-weight: 700; letter-spacing: -.025em; max-width: 920px; }
+.cover p.sub { font-size: 20px; color: #C9D3EA; max-width: 780px; margin: 22px 0 34px; }
+.cover .meta { display: flex; flex-wrap: wrap; gap: 10px 28px; color: #AEB9D3; font-size: 15px; }
+.cover .meta b { color: #fff; font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+.kpi { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 18px 20px; }
+.kpi .v { font-size: 28px; font-weight: 700; color: var(--cyan); line-height: 1.1; }
+.kpi .l { font-size: 14px; color: #C9D3EA; margin-top: 6px; line-height: 1.4; }
+
+section.block { padding: 72px 0; border-bottom: 1px solid var(--line); }
+section.block.alt { background: var(--surface); }
+section.block.dark { background: var(--deeper); color: #DCE3F2; border-bottom: 0; }
+section.block.dark h2, section.block.dark h3 { color: #fff; }
+section.block.dark .eyebrow { color: var(--cyan); }
+section.block.dark .lede { color: #AEB9D3; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+section.alt .card { background: var(--page); }
+.card.hi { background: var(--tint); border-color: #CCD8FB; }
+.step { font-size: 12.5px; font-weight: 700; color: var(--blue); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.note { background: var(--note-bg); color: var(--note-ink); border-radius: 12px; padding: 14px 18px; font-size: 15px; margin: 18px 0; }
+
+.tbl { width: 100%; overflow-x: auto; margin: 10px 0 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #EEF2F8; color: var(--navy); font-weight: 600; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.nw { white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 700; background: var(--tint); }
+
+.flow { display: grid; grid-template-columns: repeat(3, 1fr); margin: 26px 0 10px; }
+.flow .stage { padding: 22px 28px 22px 24px; background: var(--surface); border: 1px solid var(--line); }
+.flow .stage:first-child { border-radius: 16px 0 0 16px; }
+.flow .stage:last-child { border-radius: 0 16px 16px 0; background: var(--tint); border-color: #CCD8FB; }
+.flow .stage + .stage { border-left: 0; }
+.flow .stage h4 { font-size: 18px; }
+.flow .stage p { font-size: 14.5px; color: var(--muted); margin: 0; }
+.journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 6px; }
+.journey div { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--blue); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; }
+.journey b { display: block; color: var(--navy); font-size: 14.5px; }
+
+.ads { display: grid; gap: 36px; margin-top: 30px; }
+.ad { display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: 34px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+.feed { border: 1px solid #DFE3E6; border-radius: 12px; overflow: hidden; background: #fff; font-family: Arial, Helvetica, sans-serif; color: #1C1E21; box-shadow: 0 10px 30px rgba(22,38,77,.08); }
+.feed .hd { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px; }
+.feed .av { width: 40px; height: 40px; border-radius: 50%; background: var(--deeper); display: flex; align-items: center; justify-content: center; flex: none; }
+.feed .av img { width: 26px; }
+.feed .nm { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.feed .sp { font-size: 12.5px; color: #65676B; }
+.feed .tx { padding: 2px 14px 12px; font-size: 14.5px; line-height: 1.45; white-space: pre-line; }
+.feed .bar { display: flex; align-items: center; gap: 12px; background: #F0F2F5; padding: 10px 14px; }
+.feed .bar .t { flex: 1; min-width: 0; }
+.feed .bar .dm { font-size: 12px; color: #65676B; text-transform: uppercase; }
+.feed .bar .hl { font-weight: 700; font-size: 15px; line-height: 1.3; }
+.feed .bar .ds { font-size: 13px; color: #65676B; }
+.feed .bar .cta { background: #E4E6EB; border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+.ad .info h3 { margin-top: 4px; }
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--tint); color: var(--blue-ink); margin: 0 6px 6px 0; }
+.tag.c { background: #E3F8FC; color: #0B6E80; }
+dl.spec { display: grid; grid-template-columns: 120px 1fr; gap: 8px 16px; margin: 14px 0 0; font-size: 14.5px; }
+dl.spec dt { color: var(--muted); font-weight: 600; }
+dl.spec dd { margin: 0; }
+.ad .why { background: var(--page); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; margin-top: 16px; }
+.story { display: grid; grid-template-columns: 290px 1fr; gap: 34px; align-items: start; }
+
+.form-mock { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; max-width: 430px; box-shadow: 0 10px 30px rgba(22,38,77,.08); }
+.form-mock .fh { background: var(--deep); color: #fff; padding: 18px 20px; }
+.form-mock .fh b { display: block; font-size: 17px; }
+.form-mock .fh span { font-size: 13.5px; color: #C9D3EA; }
+.form-mock .q { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.form-mock .q b { display: block; margin-bottom: 8px; color: var(--navy); }
+.form-mock .opt { display: inline-block; border: 1px solid #CBD3E3; border-radius: 999px; padding: 4px 12px; margin: 0 6px 6px 0; font-size: 13px; }
+.form-mock .opt.x { border-style: dashed; color: var(--muted); }
+.form-mock .fb { padding: 14px 20px; }
+.form-mock .btn { background: var(--blue); color: #fff; text-align: center; border-radius: 10px; padding: 11px; font-weight: 700; }
+
+.chat { max-width: 660px; }
+.msg { background: var(--surface); border: 1px solid var(--line); border-radius: 18px 18px 18px 4px; padding: 16px 18px; margin-bottom: 10px; }
+.msg .who { font-size: 13px; font-weight: 700; color: var(--blue-ink); margin-bottom: 6px; }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.btns span { border: 1.5px solid var(--blue); color: var(--blue-ink); border-radius: 999px; padding: 6px 14px; font-size: 13.5px; font-weight: 600; background: #fff; }
+.branch { border-left: 3px solid var(--cyan); padding: 6px 0 6px 18px; margin: 0 0 14px 6px; font-size: 14.5px; }
+.branch b { color: var(--navy); }
+
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 20px; }
+.timeline .wk { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--blue); border-radius: 12px; padding: 16px; font-size: 14px; }
+.timeline .wk:nth-child(4), .timeline .wk:nth-child(5) { border-top-color: var(--cyan); }
+.timeline .wk b { display: block; font-size: 15.5px; color: var(--navy); margin-bottom: 6px; }
+.timeline ul { padding-left: 18px; margin: 0; }
+
+.scripts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.script { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; font-size: 14.5px; }
+.script b { display: block; color: var(--navy); margin-bottom: 6px; }
+.script q { font-style: italic; color: var(--text); }
+
+.need { counter-reset: n; list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.need li { counter-increment: n; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 16px 62px; position: relative; margin: 0; color: var(--text); }
+.need li::before { content: counter(n); position: absolute; left: 18px; top: 14px; width: 30px; height: 30px; border-radius: 50%; background: var(--cyan); color: var(--deeper); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.need li b { color: var(--navy); }
+
+footer { background: var(--deeper); color: #AEB9D3; padding: 40px 0; font-size: 13.5px; border-top: 1px solid rgba(255,255,255,.08); }
+footer .lg { height: 34px; margin-bottom: 14px; }
+
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .grid2, .grid3, .scripts, .need { grid-template-columns: 1fr; }
+  .ad, .story { grid-template-columns: 1fr; padding: 18px; }
+  .flow { grid-template-columns: 1fr; }
+  .flow .stage:first-child { border-radius: 16px 16px 0 0; }
+  .flow .stage:last-child { border-radius: 0 0 16px 16px; }
+  .flow .stage + .stage { border-left: 1px solid var(--line); border-top: 0; }
+  .timeline, .journey { grid-template-columns: 1fr 1fr; }
+  dl.spec { grid-template-columns: 1fr; gap: 2px; }
+  dl.spec dd { margin-bottom: 8px; }
+}
+@media (max-width: 520px) {
+  .wrap { padding: 0 16px; }
+  .kpis, .timeline, .journey { grid-template-columns: 1fr; }
+  section.block { padding: 52px 0; }
+  .cover { padding: 58px 0 54px; }
+}
+@media print {
+  nav.top { display: none; }
+  body { font-size: 12.5px; background: #fff; }
+  section.block { padding: 28px 0; }
+  .ad, .card, .script, .form-mock, .timeline .wk { break-inside: avoid; }
+  .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <img class="lg" src="{{LOGO}}" alt="Mosta Group AI">
+  <div class="links">
+    <a href="#summary">Summary</a><a href="#approach">Approach</a><a href="#audiences">Who we target</a><a href="#meta">Meta</a><a href="#ads">Sample ads</a><a href="#form">Lead form</a><a href="#linkedin">LinkedIn</a><a href="#list">Target list</a><a href="#plays">Creative plays</a><a href="#budget">Budget &amp; results</a><a href="#timeline">Timeline</a><a href="#need">What we need</a>
+  </div>
+</div></nav>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">Proposal · paid social</div>
+    <h1>LinkedIn and Meta: reaching the businesses that aren't searching yet</h1>
+    <p class="sub">A plan to run LinkedIn and Facebook/Instagram campaigns alongside Google Ads, to bring Mosta Group AI's free Business Improvement Review to importers, wholesalers, manufacturers and brokerages across Australia.</p>
+    <div class="meta"><span>Prepared for <b>Dominic Guinea, Mosta Group AI</b></span><span>Date <b>December 2026</b></span><span>Status <b>Proposal, nothing live yet</b></span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">8 weeks</div><div class="l">Test period, with review points at weeks 4 and 8</div></div>
+      <div class="kpi"><div class="v">~A$70–110/day</div><div class="l">Social budget, rising as winners are found (Google stays at A$25/day)</div></div>
+      <div class="kpi"><div class="v">8–16</div><div class="l">Free reviews held from social in 8 weeks (estimate)</div></div>
+      <div class="kpi"><div class="v">1 project</div><div class="l">In the tens of thousands covers the whole 8-week test</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- SUMMARY -->
+<section class="block alt" id="summary"><div class="wrap">
+  <div class="eyebrow">Summary</div>
+  <h2>The plan on one page</h2>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card">
+      <h4>What we're proposing</h4>
+      <ul>
+        <li><b>Two buyer groups, one message each.</b> Importers, wholesalers and manufacturers (margin by product and customer, orders typed in by hand), and mortgage, insurance and advice firms (commission reconciliation, revenue by adviser).</li>
+        <li><b>LinkedIn as the main social channel:</b> owners, CEOs, CFOs and operations leaders at firms with 10–500 staff, plus a hand-built list of named target companies.</li>
+        <li><b>Meta as a cheaper test</b> for owner-operated importers and wholesalers, with local ads around Brisbane's warehouse precincts and retargeting of every mostagroup.com visitor.</li>
+        <li><b>Dominic as the face of it:</b> short videos, LinkedIn posts and sponsored messages in his name. Mosta is a new name; Dominic's 20 years with Qubik is the trust.</li>
+      </ul>
+    </div>
+    <div class="card hi">
+      <h4>Why it should pay</h4>
+      <ul>
+        <li>The whole 8-week test costs about <b>A$7,000–8,500</b> across Google, LinkedIn and Meta.</li>
+        <li>Mosta's projects <b>typically start from a couple of thousand dollars and range to tens of thousands or more</b>, depending on scope. One mid-sized implementation covers the full test.</li>
+        <li>Sales take time, so the test is judged on <b>cost per qualified lead and cost per review held</b>, not revenue in 8 weeks.</li>
+        <li>Clear rules: what doesn't work stops at week 4 or 6, and what works gets the budget.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>About the numbers:</b> costs and results are estimates from public 2026 advertising benchmarks and our own Meta audience research (October 2026). Australian B2B data is thin and published figures vary by 2–3×. After four weeks we replace them with Mosta's own results.</div>
+</div></section>
+
+<!-- APPROACH -->
+<section class="block" id="approach"><div class="wrap">
+  <div class="eyebrow">Approach</div>
+  <h2>Why social needs a different approach from Google</h2>
+  <p class="lede">On Google, people are already searching for "business process automation". On LinkedIn and Facebook, nobody is. A cold "book a call" ad gets few leads, so we name a problem they recognise, give them something useful, and ask for the free review once they've shown interest.</p>
+  <div class="flow">
+    <div class="stage"><div class="step">Step 1 · Stop the scroll</div><h4>Name their problem</h4><p>"Which of your customers quietly stopped ordering?" The first line names the type of business, so the right people stop and the wrong ones scroll past.</p></div>
+    <div class="stage"><div class="step">Step 2 · A small first step</div><h4>Something useful</h4><p>The manual-work calculator, a short checklist for their industry, a drawn example dashboard, or a 40-second video from Dominic.</p></div>
+    <div class="stage"><div class="step">Step 3 · The ask</div><h4>Free Business Improvement Review</h4><p>Shown again to people who engaged. Every lead hears from a person the same business day.</p></div>
+  </div>
+  <h3>The offer every ad leads to</h3>
+  <p class="muted small">This is the same journey as the website, in the same words.</p>
+  <div class="journey">
+    <div><b>1 · Free review</b>30 minutes. Where AI, automation or better reporting would pay back.</div>
+    <div><b>2 · Initial prototype</b>No charge where suitable. Built with sample data, so they can see it and shape it.</div>
+    <div><b>3 · Detailed scoping</b>Fee agreed upfront, with a measurable business case.</div>
+    <div><b>4 · Implementation</b>Fixed price or milestones, on their existing systems.</div>
+    <div><b>5 · Support</b>Optional, monthly.</div>
+  </div>
+  <p class="small muted">Ads say "see a working prototype before you commit" and the free review. They don't promise savings or quote a fixed price; the price range lives on the website.</p>
+
+  <h3>Which channel does what</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th>LinkedIn</th><th>Meta (Facebook + Instagram)</th></tr>
+    <tr><td><b>Best for</b></td><td>Firms with 10–500 staff. Owners, CEOs, CFOs, finance and operations leaders, brokerage principals</td><td>Owner-operated importers, wholesalers and manufacturers with 10–100 staff</td></tr>
+    <tr><td><b>Targeting</b></td><td>Precise: job title, seniority, company size, industry and named companies</td><td>Loose. Job titles don't work in Australia (our research found about 1,000 people across all relevant titles), so the hook and the form do the filtering. Strong local targeting</td></tr>
+    <tr><td><b>Typical cost</b></td><td>A$10–20 a click · A$150–350 a lead</td><td>A$1.50–5 a click · A$50–150 a lead</td></tr>
+    <tr><td><b>Lead quality</b></td><td>Higher</td><td>Mixed; needs filtering questions</td></tr>
+    <tr><td><b>Role</b></td><td>Main social channel, and the only one for brokerages</td><td>Cheaper test for importers and wholesalers, plus retargeting of every website visitor</td></tr>
+  </table></div>
+</div></section>
+
+<!-- AUDIENCES -->
+<section class="block alt" id="audiences"><div class="wrap">
+  <div class="eyebrow">Who we target</div>
+  <h2>Two buyer groups, matched to the website</h2>
+  <p class="lede">These are the prospects Dominic named, and each already has a page on mostagroup.com for the ads to land on.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="step">Group A</div>
+      <h4>Importers, wholesalers, distributors and manufacturers</h4>
+      <ul class="small">
+        <li><b>Pain:</b> margin after freight and duty, customers who quietly stop ordering, orders and supplier invoices typed in from PDFs, stock and reporting built in spreadsheets</li>
+        <li><b>Who:</b> owners, MDs, CEOs, CFOs and financial controllers, operations and supply chain managers</li>
+        <li><b>Lands on:</b> <a href="https://mostagroup.com/industries/wholesale-and-manufacturing/">/industries/wholesale-and-manufacturing/</a>, <a href="https://mostagroup.com/solutions/revenue-intelligence/">/solutions/revenue-intelligence/</a>, <a href="https://mostagroup.com/use-cases/ai-document-processing/">/use-cases/ai-document-processing/</a></li>
+        <li><b>Channels:</b> LinkedIn and Meta</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="step">Group B</div>
+      <h4>Mortgage and insurance brokerages, and advice practices</h4>
+      <ul class="small">
+        <li><b>Pain:</b> lender, aggregator and insurer commission statements checked by hand, clawbacks and missing trail found late, revenue by adviser rebuilt every month, compliance paperwork</li>
+        <li><b>Who:</b> principals, directors, practice and operations managers, finance managers</li>
+        <li><b>Lands on:</b> <a href="https://mostagroup.com/industries/finance-and-insurance-broking/">/industries/finance-and-insurance-broking/</a></li>
+        <li><b>Channels:</b> LinkedIn first. Meta only for retargeting, because broker targeting there is weak (to be checked in Ads Manager)</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted">General ads (the Monday report, the calculator, the key-person risk) run to both groups and land on <a href="https://mostagroup.com/free-review/">/free-review/</a> or a service page with the calculator.</p>
+</div></section>
+
+<!-- META -->
+<section class="block" id="meta"><div class="wrap">
+  <div class="eyebrow">Meta (Facebook + Instagram)</div>
+  <h2>Meta strategy</h2>
+  <p class="lede">Cheap, filtered leads from owner-operated importers and wholesalers, plus low-cost retargeting of everyone who visits mostagroup.com from Google, LinkedIn or anywhere else.</p>
+  <div class="grid3">
+    <div class="card"><div class="step">Target</div><h4>≤ A$300 per qualified lead</h4><p class="small muted" style="margin:0">Cost per lead A$50–150, with 35%+ qualifying (10+ staff, a real problem)</p></div>
+    <div class="card"><div class="step">Target</div><h4>≤ A$600 per review held</h4><p class="small muted" style="margin:0">The number that matters most in the first 8 weeks</p></div>
+    <div class="card"><div class="step">Budget</div><h4>~A$30/day to start</h4><p class="small muted" style="margin:0">Rising to A$40–50/day from week 3 as winning ads get more budget</p></div>
+  </div>
+  <h3>Campaign structure</h3>
+  <div class="tbl"><table>
+    <tr><th>Campaign</th><th>What it does</th><th class="num">Daily budget</th><th>Starts</th></tr>
+    <tr><td><b>Test</b></td><td>Four ad concepts compete side by side (landed margin, customers gone quiet, orders from PDFs, the calculator); each gets about A$100–150 before we decide</td><td class="num">A$15</td><td class="nw">Week 1</td></tr>
+    <tr><td><b>Local</b></td><td>Ads pinned to warehouse and industrial precincts, starting with Brisbane</td><td class="num">A$8</td><td class="nw">Week 1</td></tr>
+    <tr><td><b>Retargeting</b></td><td>mostagroup.com visitors, video viewers and people who opened the form, shown the free review</td><td class="num">A$7</td><td class="nw">Week 1</td></tr>
+    <tr><td><b>Scale</b></td><td>Winning ads moved here, keeping their likes and comments</td><td class="num">A$10–20</td><td class="nw">Week 3–4</td></tr>
+  </table></div>
+  <h3>Who sees the ads</h3>
+  <div class="grid3">
+    <div class="card"><h4>New audiences</h4><ul class="small">
+      <li>Australia, ages 30–65</li>
+      <li>Small business owners or Page admins, with trade interests (international trade, wholesale, supply chain, procurement): about <b>550–650k</b> people in our October research</li>
+      <li>Only about 3% are real buyers, so the hook and the form questions do the filtering</li>
+      <li>On a Leads campaign Meta treats this as a suggestion (Advantage+ audience)</li></ul></div>
+    <div class="card"><h4>Local precincts</h4><ul class="small">
+      <li><b>Brisbane:</b> Eagle Farm and Pinkenba, Yatala, Larapinta, Wacol, Rocklea, Brendale</li>
+      <li><b>Sydney</b> (from week 3): Wetherill Park, Eastern Creek, Moorebank</li>
+      <li><b>Melbourne</b> (from week 3): Dandenong South, Truganina, Laverton North</li>
+      <li><b>Perth</b> (later): Kewdale</li>
+      <li>Research: Eagle Farm alone is about 41–48k people; 4 pins combined with owner/admin is about 11–12k</li></ul></div>
+    <div class="card"><h4>Warm audiences</h4><ul class="small">
+      <li>Everyone who visited mostagroup.com in the last 180 days, including Google Ads visitors</li>
+      <li>Visitors to the industry and solution pages who didn't enquire (30 days)</li>
+      <li>People who watched half of a Mosta video</li>
+      <li>People who opened the form but didn't submit</li>
+      <li>Later: "lookalikes" of the best leads</li></ul></div>
+  </div>
+</div></section>
+
+<!-- SAMPLE ADS -->
+<section class="block alt" id="ads"><div class="wrap">
+  <div class="eyebrow">Creative</div>
+  <h2>Sample ads</h2>
+  <p class="lede">Every ad has three parts: a <b>hook</b> naming the problem in the buyer's words, a <b>drawn screen</b> showing what the fix looks like, and a <b>"What Mosta Group AI does" box</b> with the next step (free review → working prototype → then decide). All screens are drawn examples with sample data and fictional names, and each ad says so. They work on Meta and, cropped to 1:1 or 1.91:1, on LinkedIn.</p>
+  <div class="ads">
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">Importing and wholesaling? Quick question: what did each product actually make last month, after freight, duty and discounts?
+
+Most businesses we speak to find out at year-end, if at all. We bring sales, stock, freight and duty together into one live view of margin by product, customer and channel, with an alert when a cost change eats into a line.
+
+No new software. See a working prototype before you commit.</div>
+        <img src="{{IMG:01}}" alt="Ad: What did each product really make, after freight and duty?">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Real margin by product, every week</div><div class="ds">Free review · no obligation</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 1</span><span class="tag c">Importers and wholesalers</span>
+        <h3>"What did each product really make, after freight and duty?"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>Group A, new audiences (Meta) · CFOs and owners at wholesale and import firms (LinkedIn)</dd><dt>Format</dt><dd>Image, 4:5 (feed)</dd><dt>Leads to</dt><dd>Lead form, or /industries/wholesale-and-manufacturing/</dd><dt>Test next</dt><dd>"Freight went up 31%. Did your prices?" · "Your best-selling product might be your least profitable."</dd></dl>
+        <div class="why"><b>Why it works:</b> landed margin is a number importers know they should know and usually don't. The red row shows the problem in a second.</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">Your customers rarely tell you they've gone elsewhere. They just order less, then stop.
+
+We watch your order history for you: who's slowed down, which lines they've stopped buying, and how much a year that's worth. Your sales team gets a short list to call every Monday, before the customer is gone.</div>
+        <img src="{{IMG:02}}" alt="Ad: Which of your customers quietly stopped ordering?">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Win back customers before they're gone</div><div class="ds">Free review · no obligation</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 2</span><span class="tag c">Wholesalers and distributors</span>
+        <h3>"Which of your customers quietly stopped ordering?"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>Group A, new audiences and LinkedIn target list</dd><dt>Format</dt><dd>Image, 4:5</dd><dt>Leads to</dt><dd>/solutions/revenue-intelligence/</dd></dl>
+        <div class="why"><b>Why it works:</b> it's about revenue they're losing, not costs. That's the "capture revenue opportunities" half of the Mosta promise, and it's a question owners can't answer from their accounting system.</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">If someone on your team spends the morning typing customer orders in from PDFs and emails, that's the job we'd take off them first.
+
+AI reads the order, checks it against the price list and enters it once, straight into the system you already use. Only the odd ones go to a person.</div>
+        <img src="{{IMG:03}}" alt="Ad: Still typing customer orders in from PDFs?">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Orders entered once, automatically</div><div class="ds">See it working before you commit</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 3</span><span class="tag c">Wholesalers and manufacturers</span>
+        <h3>"Still typing customer orders in from PDFs?"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>Group A, new audiences · operations managers on LinkedIn</dd><dt>Format</dt><dd>Image, 4:5</dd><dt>Leads to</dt><dd>/use-cases/ai-document-processing/</dd></dl>
+        <div class="why"><b>Why it works:</b> it's specific and visual. The before (a PDF) and after (lines in the system, one flagged) explain AI automation without the word "AI" doing the work.</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">Lender statements, aggregator files, insurer PDFs: if someone in your brokerage still checks commission line by line, you're not alone.
+
+We read every statement, match each line to your loans and policies, and flag only the gaps: an unexpected clawback, missing trail, a loan that isn't in the CRM. Revenue by adviser and product, without the spreadsheet.</div>
+        <img src="{{IMG:04}}" alt="Ad: Still checking commission statements line by line?">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Commission reconciled, gaps flagged</div><div class="ds">Business advisers since 2007</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 4</span><span class="tag c">Brokerages and advice</span>
+        <h3>"Still checking commission statements line by line?"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>Group B on LinkedIn (principals, practice and operations managers); Meta retargeting only</dd><dt>Format</dt><dd>Image, 4:5 (Meta) · 1:1 (LinkedIn)</dd><dt>Leads to</dt><dd>/industries/finance-and-insurance-broking/</dd><dt>Test next</dt><dd>"How much trail went missing last year?" · "Month-end for a brokerage shouldn't take a week."</dd></dl>
+        <div class="why"><b>Why it works:</b> it names a job every brokerage does and dislikes, in their own words (trail, clawback, aggregator).</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">Imagine Monday at 7am: last week's margin report is already in the leadership team's inbox, and you get an alert if a customer or product has slipped below target.
+
+Nobody stayed late to build it. We automate the reports, data entry and chasing that eat your team's week, on the systems you already use: Xero, MYOB, NetSuite, your CRM and spreadsheets.</div>
+        <img src="{{IMG:05}}" alt="Ad: Monday, 7:00am. Last week's numbers are already in.">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Reports that run themselves</div><div class="ds">Founded by the team behind Qubik</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 5</span><span class="tag c">Both groups</span>
+        <h3>"Monday, 7:00am. Last week's numbers are already in."</h3>
+        <dl class="spec"><dt>Audience</dt><dd>New audiences and retargeting</dd><dt>Format</dt><dd>Image 4:5 (feed) + 9:16 version for Stories and Reels (Ad 9)</dd><dt>Leads to</dt><dd>Lead form (new audiences) · /free-review/ (retargeting)</dd></dl>
+        <div class="why"><b>Why it works:</b> it shows the outcome, not the technology. Owners picture their own Monday morning.</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">3 people × 10 hours a week × A$55 an hour = about A$75,900 a year spent copying numbers between systems.
+
+That's an example. Put in your own numbers; it takes 20 seconds. If it's worth fixing, we'll show you which two or three processes would pay back first.</div>
+        <img src="{{IMG:06}}" alt="Ad: What does copy-and-paste cost your business?">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Work out your number in 20 seconds</div><div class="ds">Free calculator</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 6</span><span class="tag c">Both groups</span>
+        <h3>"What does copy-and-paste cost your business?"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>New audiences</dd><dt>Format</dt><dd>Image, 4:5</dd><dt>Leads to</dt><dd>The calculator on /services/process-automation/</dd></dl>
+        <div class="why"><b>Why it works:</b> a dollar figure turns "admin" into a cost the owner can see, and the calculator is a small first step before the review.</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">In most growing businesses, the numbers live in one spreadsheet, in one person's head. When they're away, the reporting stops. When they leave, it walks out the door with them.
+
+We automate the reporting and build live dashboards from the systems you already have. Book a free review; we'll tell you honestly whether it's worth fixing.</div>
+        <img src="{{IMG:07}}" alt="Ad: If the one person who builds your reports left tomorrow…">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Don't let your numbers depend on one person</div><div class="ds">Free review · no obligation</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 7</span><span class="tag c">Both groups</span>
+        <h3>"If the one person who builds your reports left tomorrow…"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>New audiences</dd><dt>Format</dt><dd>Text-led image, 1:1. Looks like a post, not an ad</dd><dt>Leads to</dt><dd>Lead form</dd></dl>
+        <div class="why"><b>Why it works:</b> almost every owner knows "that person". It names a risk they feel but rarely say out loud.</div></div>
+    </div>
+
+    <div class="ad">
+      <div class="feed"><div class="hd"><div class="av"><img src="{{MARK}}" alt=""></div><div><div class="nm">Mosta Group AI</div><div class="sp">Sponsored</div></div></div>
+        <div class="tx">Running a warehouse in Eagle Farm or Pinkenba? We're Brisbane business advisers who build AI, automation and live dashboards for importers, wholesalers and manufacturers.
+
+Orders and supplier invoices entered automatically, and real margin by product and customer, on the systems you already use. Free review, in person or by video.</div>
+        <img src="{{IMG:08}}" alt="Ad: Running a warehouse in Eagle Farm?">
+        <div class="bar"><div class="t"><div class="dm">mostagroup.com</div><div class="hl">Free review, in person or by video</div><div class="ds">Brisbane-based, working Australia-wide</div></div><div class="cta">Learn more</div></div></div>
+      <div class="info"><span class="tag">Ad 8</span><span class="tag c">Local · warehouse precincts</span>
+        <h3>"Running a warehouse in Eagle Farm?"</h3>
+        <dl class="spec"><dt>Audience</dt><dd>People in or recently in the precinct (1–2 km pins). One version per precinct: Yatala, Larapinta, Wacol, Rocklea, Brendale; later Sydney and Melbourne</dd><dt>Format</dt><dd>Image, 4:5</dd><dt>Leads to</dt><dd>Lead form</dd></dl>
+        <div class="why"><b>Why it works:</b> seeing your own suburb stops the scroll, and a local adviser who can visit feels more trustworthy than a faraway tech firm.</div></div>
+    </div>
+
+    <div class="ad story">
+      <img src="{{IMG:09}}" alt="Story ad: Monday, 7:00am" style="border-radius:18px;box-shadow:0 10px 30px rgba(22,38,77,.12)">
+      <div class="info"><span class="tag">Ad 9</span><span class="tag c">Stories and Reels</span>
+        <h3>"Monday, 7:00am", full-screen version</h3>
+        <p>The same message as Ad 5, sized 9:16 for Instagram and Facebook Stories and Reels. The top and bottom are left clear for the app's buttons.</p>
+        <p><b>Next step:</b> a 6–10 second animated version with the notifications sliding in one at a time. Movement usually beats a still image in Stories.</p></div>
+    </div>
+  </div>
+
+  <h3>Videos we'd like Dominic to film</h3>
+  <p class="muted">Video usually becomes the best-performing format on both channels. Phone-filmed, 30–45 seconds each, with captions. Two hours is enough for all six.</p>
+  <div class="scripts">
+    <div class="script"><b>V1 · Margin after freight (importers)</b><q>"If you import and wholesale: do you know what each product made last month, after freight, duty and discounts? Most businesses find out at year-end. We bring your sales, stock and freight together so you see real margin by product and customer every week. Free review, link below."</q></div>
+    <div class="script"><b>V2 · Commission statements (brokerages)</b><q>"If someone in your brokerage spends days each month checking commission statements line by line, that's the first job we'd automate. Every lender and insurer statement read, matched to your loans and policies, and only the gaps sent to a person."</q></div>
+    <div class="script"><b>V3 · Customers who've gone quiet</b><q>"Your customers rarely tell you they've left. They order less, then stop. We watch your order history and give your sales team a short list to call each Monday, before they're gone."</q></div>
+    <div class="script"><b>V4 · Business advisers, not an AI agency</b><q>"Everyone's selling AI right now. The difference with us: we've been advising Australian businesses since 2007. We start with your numbers, what each process costs and what fixing it is worth, and you see a working prototype before you commit."</q></div>
+    <div class="script"><b>V5 · The one-person spreadsheet</b><q>"If the one person who builds your reports went on leave tomorrow, would you still know how the business is going? We automate the reporting so it runs itself, on the systems you already use."</q></div>
+    <div class="script"><b>V6 · Will it work with our systems? (retargeting)</b><q>"If you've been on our site and wondered whether it'll work with your systems: it almost always does. Xero, MYOB, NetSuite, your CRM, spreadsheets. Book the free review and we'll check your setup."</q></div>
+  </div>
+</div></section>
+
+<!-- LEAD FORM -->
+<section class="block" id="form"><div class="wrap">
+  <div class="eyebrow">Turning clicks into reviews</div>
+  <h2>Lead form and follow-up</h2>
+  <div class="grid2" style="align-items:start">
+    <div class="form-mock">
+      <div class="fh"><b>Free Business Improvement Review</b><span>30 minutes with a business adviser. We'll tell you honestly where AI, automation or better reporting would pay back.</span></div>
+      <div class="q"><b>How many staff does your business have?</b><span class="opt x">Under 10</span><span class="opt">10–50</span><span class="opt">51–200</span><span class="opt">200+</span></div>
+      <div class="q"><b>Which best describes your business?</b><span class="opt">Importer or wholesaler</span><span class="opt">Manufacturer</span><span class="opt">Retail</span><span class="opt">Mortgage or insurance broking</span><span class="opt">Financial advice</span><span class="opt">Other</span></div>
+      <div class="q"><b>What's costing you most right now?</b><span class="opt">Orders and invoices typed in by hand</span><span class="opt">No clear margin by product or customer</span><span class="opt">Commission reconciliation</span><span class="opt">Slow month-end reporting</span><span class="opt">Systems that don't talk</span></div>
+      <div class="q"><b>When would you like this sorted?</b><span class="opt">Now</span><span class="opt">This quarter</span><span class="opt">Within 6 months</span><span class="opt">Just exploring</span></div>
+      <div class="q"><b>Your details</b><span class="muted small">Name · work email · mobile · company name (typed, not pre-filled) · job title</span></div>
+      <div class="fb"><div class="btn">Review and submit</div></div>
+    </div>
+    <div>
+      <h4>How the form protects lead quality</h4>
+      <ul>
+        <li><b>"Higher intent" form:</b> people review their answers before submitting, which cuts accidental enquiries.</li>
+        <li><b>Staff question:</b> businesses under 10 staff get a polite thank-you and the calculator, not a review offer.</li>
+        <li><b>Typed company name</b> filters out low-effort submissions.</li>
+      </ul>
+      <h4 style="margin-top:22px">What happens after someone enquires</h4>
+      <ol>
+        <li>The lead lands in the <b>same inbox as website enquiries</b> (Dominic and the team), with the ad and audience it came from. LinkedIn and Meta form leads are connected by their built-in notifications or a Zapier/Make link, so nothing sits unseen in an ad account.</li>
+        <li>An automatic email confirms the request and says who will be in touch.</li>
+        <li><b>A person makes contact the same business day.</b> Social leads cool off fast; speed matters more than anything else in this plan.</li>
+        <li>Every lead is rated (qualified? review booked? review held?), so we optimise for real conversations, not form fills.</li>
+      </ol>
+      <h4 style="margin-top:22px">Tracking</h4>
+      <p class="small">The Meta Pixel and LinkedIn Insight Tag are added to mostagroup.com through the theme, respecting the existing cookie notice (the privacy policy already names both). Every ad carries tags naming the exact ad, and each enquiry email shows where it came from. Later, qualified leads are fed back so the platforms learn what a good lead looks like.</p>
+    </div>
+  </div>
+  <h3>Testing rules</h3>
+  <div class="tbl"><table>
+    <tr><th>Situation</th><th>Action</th></tr>
+    <tr><td>An ad has spent ~A$100–150, with cost per lead on target and 40%+ qualified</td><td><b>Promote:</b> move to the Scale campaign and make 3 new versions of its hook</td></tr>
+    <tr><td>An ad has spent 2× target with no qualified lead, or very few people click</td><td><b>Stop</b> it and replace it</td></tr>
+    <tr><td>The same people have seen an ad 3+ times in a week, or its cost per lead rises 30%+</td><td><b>Refresh</b> the image or hook</td></tr>
+    <tr><td>More than 60% of Meta leads are unqualified</td><td>Send traffic to the website instead of the in-app form, or add a revenue question</td></tr>
+    <tr><td class="nw">Week 6: a channel's cost per qualified lead is still more than 2× target</td><td><b>Pause</b> its cold campaigns; keep retargeting</td></tr>
+    <tr><td>One channel clearly wins</td><td>It takes the other channel's budget before any new money is added</td></tr>
+  </table></div>
+</div></section>
+
+<!-- LINKEDIN -->
+<section class="block alt" id="linkedin"><div class="wrap">
+  <div class="eyebrow">LinkedIn</div>
+  <h2>LinkedIn strategy</h2>
+  <p class="lede">LinkedIn reaches finance and operations decision-makers precisely, by job title, company size, industry and named company. It costs more per lead, but more of those leads qualify, and it's the only practical way to reach brokerages.</p>
+  <h3>Who we target</h3>
+  <div class="grid2">
+    <div class="card"><h4>Group A: importers, wholesalers, manufacturers</h4><ul class="small">
+      <li>Australia · companies with 11 to 500 staff</li>
+      <li>Industries: wholesale, import and export, manufacturing, food and beverage manufacturing, retail, distribution</li>
+      <li>Owners, founders, MDs and CEOs, CFOs, financial controllers, COOs, operations and supply chain managers</li></ul></div>
+    <div class="card"><h4>Group B: brokerages and advice practices</h4><ul class="small">
+      <li>Australia · companies with 5 to 200 staff</li>
+      <li>Industries: financial services, insurance; job functions in finance and operations</li>
+      <li>Principals, directors, practice and operations managers, finance managers</li>
+      <li>Excluded: banks, large insurers and lenders (by company list and size), so the ads reach brokerages, not lenders</li></ul></div>
+  </div>
+  <p class="small muted">Both groups exclude IT, software, consulting, accounting and recruitment firms, and Mosta's own competitors.</p>
+  <h3>Campaigns</h3>
+  <div class="tbl"><table>
+    <tr><th>Campaign</th><th>What it is</th><th class="num">Daily budget</th><th>Starts</th></tr>
+    <tr><td><b>Checklists</b></td><td>Two short LinkedIn documents, first pages free and a short form to unlock the rest: "The margin leak checklist for importers and wholesalers" and "The commission reconciliation checklist for brokerages"</td><td class="num">A$15</td><td class="nw">Week 1</td></tr>
+    <tr><td><b>Dominic's posts</b></td><td>Dominic's own posts, promoted. The cheapest reach on LinkedIn, and it builds familiarity with a new brand through a known face</td><td class="num">A$10</td><td class="nw">Week 1</td></tr>
+    <tr><td><b>Target list ads</b></td><td>Ads 1–4 to the "Mosta 300" companies</td><td class="num">A$15</td><td class="nw">Week 1</td></tr>
+    <tr><td><b>Sponsored messages</b></td><td>From Dominic, only to the target list and people who've engaged (below)</td><td class="num">A$15</td><td class="nw">Week 3</td></tr>
+    <tr><td><b>Retargeting</b></td><td>Free review offer to people who opened a checklist, watched a video or visited the site</td><td class="num">A$5</td><td class="nw">Week 3</td></tr>
+  </table></div>
+  <h3>Sponsored messages from Dominic</h3>
+  <p class="muted">These arrive in the LinkedIn inbox as a short conversation with buttons, sent in Dominic's name and marked "Sponsored". They go only to people who already know the name: the target list and people who've engaged with the ads. Expect about 40–65% to open them.</p>
+  <div class="chat">
+    <div class="msg"><div class="who">Dominic Guinea · Founder, Mosta Group AI</div>Hi {first name}, Dominic here. I've spent almost two decades advising Australian businesses through Qubik, and Mosta Group AI is where we now build AI, automation and dashboards for them.<br><br>Quick question for {company}: do you know your real margin by product and customer, after freight?</div>
+    <div class="btns"><span>Yes, every week</span><span>Roughly</span><span>Honestly, no</span><span>Not my area</span></div>
+    <div class="branch"><b>"Roughly" / "Honestly, no" →</b> "You're in good company. We bring sales, stock and freight together so margin by product and customer is there every Monday, with alerts when a line slips. You'd see a working prototype before committing to anything." <em>[Book a free review] [Get the checklist] [What does it cost?]</em></div>
+    <div class="branch"><b>"What does it cost?" →</b> "The review is free, and where suitable so is an initial prototype. Projects typically start from a couple of thousand dollars and range to tens of thousands or more, depending on scope, and we agree the business case before any chargeable work." <em>[Book a review] [Send me the checklist]</em></div>
+    <div class="branch"><b>"Yes, every week" →</b> "Better than most. The next win is usually what feeds those numbers: orders and supplier invoices typed in by hand." <em>[Show me an example] [Book a review]</em></div>
+    <div class="branch"><b>"Not my area" →</b> "Thanks. Who looks after reporting at {company}? Here's a short checklist you could pass on."</div>
+  </div>
+  <p class="small muted">The brokerage version opens with: "How long does commission reconciliation take each month at {company}?" Other versions rotate monthly: companies hiring admin or accounts staff, an invitation to a small Brisbane lunch, and a free prototype idea for the top 50 companies.</p>
+  <h3>Dominic's personal follow-up</h3>
+  <p>LinkedIn shows which target companies are engaging with the ads. Dominic then sends 10–15 personal connection requests a day to people at those companies, each mentioning something real about their business, with no pitch. <b>The order matters:</b> 2–3 weeks of ads first, then Dominic's note, then a sponsored message only to those who didn't reply.</p>
+</div></section>
+
+<!-- TARGET LIST -->
+<section class="block" id="list"><div class="wrap">
+  <div class="eyebrow">Account targeting</div>
+  <h2>The "Mosta 300": a list of qualified companies</h2>
+  <p class="lede">Australian businesses in the two groups, sized 10–500 staff, built mostly from public sources and Qubik's own network.</p>
+  <div class="tbl"><table>
+    <tr><th>Group</th><th>Where we find them</th></tr>
+    <tr><td><b>Importers and wholesalers</b></td><td>LinkedIn Sales Navigator (wholesale and import, 20–500 staff); industry association member directories; exhibitor lists from trade shows in the sector</td></tr>
+    <tr><td><b>Manufacturers</b></td><td>Sales Navigator; manufacturing association member lists; state manufacturing directories</td></tr>
+    <tr><td><b>Mortgage and insurance brokerages</b></td><td>Public broker and member directories from the industry associations; aggregator panel listings; Sales Navigator (brokerages with 5–200 staff)</td></tr>
+    <tr><td><b>Advice practices</b></td><td>ASIC's public Financial Advisers Register, grouped by practice; Sales Navigator</td></tr>
+    <tr><td><b>All groups</b></td><td>Qubik's own clients and contacts (only where marketing consent allows); fast-growth and top private company lists</td></tr>
+  </table></div>
+  <div class="grid3">
+    <div class="card hi"><div class="step">Tier 1 · ~30 companies</div><h4>Everything</h4><p class="small" style="margin:0">Ads, Dominic's personal note, a sponsored message, and a short idea for a free prototype using their own product categories or lender names</p></div>
+    <div class="card"><div class="step">Tier 2 · ~120 companies</div><h4>Ads and messages</h4><p class="small" style="margin:0">Industry ads, sponsored messages and the checklist</p></div>
+    <div class="card"><div class="step">Tier 3 · ~150+ companies</div><h4>Ads only</h4><p class="small" style="margin:0">Industry ads and retargeting</p></div>
+  </div>
+  <p class="small muted" style="margin-top:16px">We target companies, not scraped email addresses. Outreach is one-to-one by LinkedIn and phone, in line with Australian spam and privacy rules. The list starts at about 300 so it's manageable for Dominic and Tomas, and grows once the first tier is worked.</p>
+</div></section>
+
+<!-- CREATIVE PLAYS -->
+<section class="block alt" id="plays"><div class="wrap">
+  <div class="eyebrow">Beyond standard ads</div>
+  <h2>Creative plays</h2>
+  <div class="grid2">
+    <div class="card"><h4>Reach them at the right moment</h4><ul class="small">
+      <li><b>Hiring admin or accounts staff:</b> "Hiring another accounts payable officer? Talk to us first."</li>
+      <li><b>New warehouse or site:</b> "Moving into a bigger warehouse? Your reporting has to grow with it."</li>
+      <li><b>New CFO or COO:</b> a note from Dominic within 30–60 days of their move.</li>
+      <li><b>Freight or supplier price rises in the news:</b> the landed-margin ad, refreshed with the new angle.</li></ul></div>
+    <div class="card"><h4>Timing</h4><ul class="small">
+      <li><b>Days 1–15 of each month:</b> month-end hooks ("It's the 12th. Do you know last month's margin yet?")</li>
+      <li><b>Sunday evenings (Meta):</b> "Doing the numbers on a Sunday night again?"</li>
+      <li><b>20 Dec–10 Jan:</b> video views only, to build cheap retargeting audiences for January</li>
+      <li><b>January:</b> "Start 2027 with numbers you don't have to build by hand."</li>
+      <li><b>April–June:</b> "Don't do another EOFY on spreadsheets."</li></ul></div>
+    <div class="card"><h4>Industry events</h4><p class="small">Ads aimed at the venue during the event and a day or two after, and LinkedIn ads to the attendee list where the organiser allows it. Candidates, with dates to confirm before booking:</p><ul class="small">
+      <li>Food, packaging and manufacturing trade shows (Group A)</li>
+      <li>Mortgage and finance broker conventions, and the insurance brokers' annual convention (Group B)</li></ul></div>
+    <div class="card"><h4>Stand-out touches for the top accounts</h4><ul class="small">
+      <li><b>A free prototype idea:</b> a one-page sketch of their own margin or commission dashboard, using their product categories or lender names, sent by Dominic</li>
+      <li><b>Small Brisbane lunch:</b> 8 owners or finance leads, hosted by Dominic, no pitch</li>
+      <li><b>Monthly live demo:</b> "Inside an importer's margin dashboard" (sample data)</li>
+      <li><b>Case study in every message:</b> the aviation services business that now sees profit by site every fortnight</li></ul></div>
+  </div>
+</div></section>
+
+<!-- BUDGET -->
+<section class="block" id="budget"><div class="wrap">
+  <div class="eyebrow">Investment</div>
+  <h2>Budget and expected results</h2>
+  <div class="tbl"><table>
+    <tr><th>Channel</th><th class="num">Weeks 1–2</th><th class="num">Weeks 3–8</th><th class="num">8 weeks (approx.)</th></tr>
+    <tr><td>Google Ads (running now)</td><td class="num">A$25/day</td><td class="num">A$25/day</td><td class="num">A$1,400</td></tr>
+    <tr><td>LinkedIn</td><td class="num">A$40/day</td><td class="num">A$60/day</td><td class="num">A$3,100</td></tr>
+    <tr><td>Meta</td><td class="num">A$30/day</td><td class="num">A$40–50/day</td><td class="num">A$2,100–2,500</td></tr>
+    <tr><td>Sales Navigator, checklist design, lunch</td><td class="num" colspan="2">one-off and monthly costs</td><td class="num">A$600–1,300</td></tr>
+    <tr class="total"><td>Total</td><td class="num">~A$95/day</td><td class="num">~A$125–135/day</td><td class="num">~A$7,200–8,300</td></tr>
+  </table></div>
+  <p class="small muted">A leaner start (LinkedIn A$30/day, Meta A$20/day, no local or target-list ads until week 4) costs about A$50/day for social. It works, but each test takes about twice as long to give a clear answer.</p>
+  <h3>What we expect over 8 weeks (estimates)</h3>
+  <div class="tbl"><table>
+    <tr><th></th><th class="num">LinkedIn</th><th class="num">Meta</th></tr>
+    <tr><td>Leads</td><td class="num">9–20</td><td class="num">15–40</td></tr>
+    <tr><td>Qualified leads</td><td class="num">6–13</td><td class="num">5–14</td></tr>
+    <tr><td>Free reviews held</td><td class="num">4–8</td><td class="num">4–8</td></tr>
+    <tr><td>Paid scoping or projects started</td><td class="num" colspan="2">1–3 across all channels, often after the 8 weeks</td></tr>
+  </table></div>
+  <div class="grid2">
+    <div class="card hi"><h4>What makes it pay</h4><p class="small" style="margin:0">Projects typically start from a couple of thousand dollars and range to tens of thousands or more. One mid-sized implementation covers the whole 8-week test, Google included. Over six months the plan needs <b>one or two projects</b> across all channels to pay back.</p></div>
+    <div class="card"><h4>What moves the numbers most</h4><p class="small" style="margin:0">How fast leads are contacted, getting Dominic's videos live in weeks 2–3, and proof from the two target groups. Even one sentence from a wholesaler or a brokerage will outperform any ad angle.</p></div>
+  </div>
+</div></section>
+
+<!-- TIMELINE -->
+<section class="block alt" id="timeline"><div class="wrap">
+  <div class="eyebrow">Plan</div>
+  <h2>Timeline</h2>
+  <div class="timeline">
+    <div class="wk"><b>Setup (1–2 weeks)</b><ul><li>Ad accounts, Meta Pixel and LinkedIn Insight Tag</li><li>Meta domain verification</li><li>Two checklists</li><li>Video shoot with Dominic</li><li>Form leads routed to the team inbox</li><li>Mosta 300, tier 1</li></ul></div>
+    <div class="wk"><b>Weeks 1–2</b><ul><li>LinkedIn checklists, Dominic's posts, target list ads</li><li>Meta test, local and retargeting</li><li>Every lead reviewed daily</li></ul></div>
+    <div class="wk"><b>Week 3</b><ul><li>Sponsored messages and LinkedIn retargeting start</li><li>Weakest ads replaced</li><li>Sydney and Melbourne precincts added</li></ul></div>
+    <div class="wk"><b>Week 4 · Review</b><ul><li>Cost per qualified lead across Google, LinkedIn and Meta</li><li>Winning ads scaled</li><li>Form vs website test</li></ul></div>
+    <div class="wk"><b>Week 8 · Decision</b><ul><li>Keep, change or stop each channel</li><li>Budget for months 3–6</li><li>Phase 2: events, live demo, more industries</li></ul></div>
+  </div>
+</div></section>
+
+<!-- WHAT WE NEED -->
+<section class="block dark" id="need"><div class="wrap">
+  <div class="eyebrow">Next steps</div>
+  <h2>What we need from Mosta</h2>
+  <p class="lede">With these in place, setup takes about 1–2 weeks.</p>
+  <ol class="need">
+    <li><b>Dominic's time:</b> 2 hours to film six short videos, 4–6 LinkedIn posts (we'll draft them), and approval to send sponsored messages in his name.</li>
+    <li><b>Accounts:</b> a Mosta Group AI LinkedIn company page and a Facebook page with Meta Business portfolio, admin access for us, and a payment card added to each ad account by you.</li>
+    <li><b>Website tags:</b> OK to add the Meta Pixel and LinkedIn Insight Tag through the theme (we do it), and one DNS record in GoDaddy for Meta domain verification.</li>
+    <li><b>Wording sign-off:</b> the ads, the sponsored message and the checklists, especially the free prototype wording and the price range in the message.</li>
+    <li><b>Proof:</b> OK to mention the aviation case study in ads, and one short quote from a wholesaler or a brokerage if any Qubik client would give one.</li>
+    <li><b>Qubik's network:</b> OK to show ads to, or contact, Qubik clients and contacts where marketing consent allows.</li>
+    <li><b>Who follows up:</b> Dominic now, Amanda later. Same business day, and a booking link if you have one.</li>
+    <li><b>Events:</b> which broker conventions and trade shows the team would actually attend in 2027.</li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">
+  <img class="lg" src="{{LOGO}}" alt="Mosta Group AI">
+  <p>Prepared December 2026 for Mosta Group AI, a Mosta International company. Founded by the team behind Qubik.<br>
+  Cost and result figures are planning estimates based on public 2026 advertising benchmarks and Meta audience research from October 2026; they will be replaced with Mosta's own results after four weeks. Dashboard screens in the sample ads are drawn examples with sample data and fictional names. Event names and dates are to be confirmed before booking.</p>
+</div></footer>
+
+</body>
+</html>
