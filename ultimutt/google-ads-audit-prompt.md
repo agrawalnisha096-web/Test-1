@@ -23,7 +23,7 @@ Use the last 90 days as the main range. Compare against the previous 90 days. Al
 
 ## Step 0: Understand the business first (5 minutes)
 
-Open https://ultimutt.in/ in a new tab. Note: what they sell, main product categories, hero/bestseller products, price points, offers/discounts, shipping/COD policy, minimum order value, whether there's a subscription, trust signals (reviews, ratings), and where they sell besides their own site (Amazon, Flipkart, quick-commerce, offline). Check mobile page speed feel, the checkout flow up to (not including) payment, and whether pincode/delivery checks exist. This context drives what "good" looks like in the account.
+Open https://ultimutt.in/ in a new tab. Note: what they sell, main product categories, hero/bestseller products, price points, offers/discounts, shipping/COD policy, minimum order value, whether there's a subscription, trust signals (reviews, ratings), and where they sell besides their own site (Amazon, Flipkart, quick-commerce, offline). Check mobile page speed feel, the checkout flow up to (not including) payment, and whether pincode/delivery checks exist. Also open their app's Google Play and Apple App Store listings: rating, number of reviews, recent review themes (bugs, delivery complaints), last update date, screenshots, and whether the app offers anything the site doesn't (app-only discounts, subscriptions). This context drives what "good" looks like in the account.
 
 ## Step 1: Account overview
 
@@ -39,7 +39,8 @@ Open https://ultimutt.in/ in a new tab. Note: what they sell, main product categ
 - Flag: duplicate purchase tracking (e.g. Google Ads tag and GA4 import both primary), micro-conversions (page views, add to cart, button clicks) set as primary and inflating results, purchases counted "every" vs "one" wrongly, missing or static values on purchases, conversions with zero recent activity.
 - Enhanced conversions: on/off and status. Consent mode status (Diagnostics). Conversion diagnostics warnings.
 - Compare Google Ads purchases and revenue with what GA4 and (if visible) the store reports for the same period. Give the gap as a %.
-- Linked accounts: GA4, Merchant Center, YouTube, Search Console. Check each is linked and active.
+- App conversions: list every in-app conversion action, its source (Firebase / GA4 for Firebase, or a third-party app attribution partner such as AppsFlyer, Adjust or Branch), whether first_open/install and in-app purchase are tracked, whether purchase values pass through, and their status. Check web and app purchases aren't both counted for the same order.
+- Linked accounts: GA4, Merchant Center, YouTube, Search Console, Firebase and Google Play (and any app attribution partner). Check each is linked and active.
 - Conversion lag: note if recent days look under-reported.
 - Is there any lead/WhatsApp/call/COD-confirmation tracking? Any offline conversion import for COD orders that later get cancelled or returned (RTO)? If not, flag it: in India, COD returns can make ROAS look far better than it is.
 
@@ -82,6 +83,22 @@ Open https://ultimutt.in/ in a new tab. Note: what they sell, main product categ
 
 - Targeting, audiences, placements report (where shown), exclusions (content exclusions, apps, kids' content), frequency, creative formats, view-through vs click-through conversions and whether view-through is inflating results.
 
+## Step 7b: App campaigns
+
+Do this for every App campaign, Android and iOS separately.
+
+- Subtype (App installs, App engagement, App pre-registration), platform, app linked (correct store listing?), status, launch date, budget, spend, installs, in-app actions, in-app conversion value.
+- Bidding: what it optimises for (installs, in-app actions, or in-app action value), target CPI / CPA / ROAS, and whether targets are realistic against actuals. Flag optimising only for installs when purchases are what matter. Rule of thumb: daily budget should be at least ~50x the target CPI, or ~10x the target in-app CPA. Flag campaigns well below that.
+- In-app events selected for optimisation: which ones, how many conversions each gets per day (fewer than ~10/day is a flag), and whether they're the right ones (purchase vs a weak event like "open" or "view product").
+- Unit economics: cost per install, install-to-purchase rate, cost per first purchase, in-app ROAS. Compare cost per app purchase with the web CPA from Search/PMax/Shopping. Is the app cheaper or dearer per customer?
+- Ad groups and assets: how ad groups are themed, number of text lines, images (all ratios), videos (portrait, landscape, square; flag if Google auto-generated them), HTML5. Asset performance labels (Best/Good/Low) and asset reports. Missing formats.
+- Where spend goes: network/placement split (Google Search, Google Play, YouTube, Display, Discover) where shown. Junk placements, games/kids' apps, suspiciously cheap installs.
+- Targeting: locations and "presence" setting, languages, audience signals, and for App engagement campaigns the user lists used. Are existing app users excluded from install campaigns?
+- Deep links: do App engagement ads deep-link to the right product/category screens?
+- iOS: is SKAdNetwork / iOS tracking set up, and how is iOS reported vs Android?
+- Brand cannibalisation: are install campaigns buying people who searched "ultimutt" and would have installed anyway? Check search terms/insights where available.
+- Cross-channel overlap: are app and web campaigns bidding against each other for the same users or search terms?
+
 ## Step 8: Audiences
 
 - Remarketing lists: size, membership duration, whether they're "eligible" for Search/YouTube/Display, and whether they're actually used.
@@ -109,10 +126,11 @@ Produce one report with these sections:
 1. **Executive summary**: 5–8 bullets. Account health score out of 10 with one line on why.
 2. **Key metrics table**: both 90-day periods and the change.
 3. **Findings table**, sorted by severity: ID | Area | Finding | Evidence (screen, date range, numbers) | Impact (₹ wasted or ₹/conversions at stake where you can estimate it, labelled as an estimate) | Severity (Critical / High / Medium / Low) | Confidence (Verified / Inferred / Unverified) | Recommended fix.
-4. **Wasted spend summary**: total ₹ on irrelevant search terms, zero-conversion keywords/products, junk placements, poor geos/times. Show how you got each number.
-5. **Quick wins (this week)**, **30-day fixes**, and **strategic changes (60–90 days)**.
-6. **Tracking verdict**: can we trust the reported conversions and ROAS? Yes / Partly / No, and why.
-7. **Couldn't check**: every step you skipped and why.
-8. **Questions for the client**: things only they can answer (margins by category, target CPA/ROAS, RTO rate, sales on other channels, stock issues, offline/COD data).
+4. **App vs web**: a side-by-side table of spend, customers, cost per customer and ROAS for app campaigns vs web campaigns, and your verdict on where the next rupee should go.
+5. **Wasted spend summary**: total ₹ on irrelevant search terms, zero-conversion keywords/products, junk placements, poor geos/times. Show how you got each number.
+6. **Quick wins (this week)**, **30-day fixes**, and **strategic changes (60–90 days)**.
+7. **Tracking verdict**: can we trust the reported conversions and ROAS? Yes / Partly / No, and why.
+8. **Couldn't check**: every step you skipped and why.
+9. **Questions for the client**: things only they can answer (margins by category, target CPA/ROAS, RTO rate, app vs web customer value and retention, app attribution partner access, sales on other channels, stock issues, offline/COD data).
 
 Be specific and blunt. Prefer real numbers from the account over general best practice. Don't pad the report with generic advice that doesn't tie back to something you saw.
