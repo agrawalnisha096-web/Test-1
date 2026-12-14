@@ -676,32 +676,6 @@ Each action follows **evaluate → change, or pass**: if the data shows an issue
 | 31 | Complete `llms.txt` | [Dev] | No blank entries |
 | 32 | HTML summary pages for white papers; compress the PDFs | [Content/SEO] + [Dev] | Each ranking PDF has a summary page |
 
-## B11. Next data to look at
-
-| Data | What it unlocks |
-|---|---|
-| **Analytics:** landing page × key event (demo, contact, signup) by channel | Leads by section, which settles the domain question (§B3) and shows which pages to prioritise |
-| **Search Console:** combined page × query export (API or Looker Studio) | Exact query-to-page mapping, and confirmation of the overlaps in §B7.4 |
-| **Search Console:** URL Inspection on the Sentinel and MoveStack pages; the Sitemaps report; Core Web Vitals | Exact index status; real-user performance |
-| **Backlink data** (Search Console Links report, Ahrefs or Semrush) | Authority distribution; links worth redirecting |
-| **Partner and certification evidence** | Which badges stay |
-| **Read access to the CMS** | Faster bulk fixes to links, encoding and authors |
-
 ---
-
-## Appendix: How this audit was done
-
-- **Crawl (7 December 2026):**
-  - All 1,400 sitemap URLs, plus 107 internal link targets outside the sitemaps.
-  - For each page: status, redirects, headers, metadata, canonicals, headings, structured data, links, images, word counts and page weight.
-- **Link graph:** unique page-to-page links, inlinks per page, and click depth from the homepage.
-- **Near-duplicates:** five-word shingle similarity between pages within each section.
-- **Performance:** Lighthouse 12, mobile and desktop, on 8 templates. These are lab results; real-user data governs.
-- **Search Console (exported 9–10 December):**
-  - 16-month Pages, Queries, Countries and Devices.
-  - Filtered exports for each of the three products and their feeder pages.
-  - The Page indexing report with all issue lists.
-- **Live re-checks (13–14 December):** responses for redirects, sitemaps, retired product URLs and crawler user agents.
-- **Off-site:** public directory and profile listings. Some platforms block automated checks, so those findings are marked for verification.
 
 I'm happy to walk through any of this, and I can share the underlying URL lists as spreadsheets.
