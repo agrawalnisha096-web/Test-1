@@ -7,7 +7,7 @@ Scripts: `api/` (no tokens; the token is injected by the session proxy; the ad a
 |---|---|---|---|---|
 | Mosta \| Meta \| Test \| Leads | Test \| AU 30-65 \| trade interests x owners/admins | A$15 | Australia, 30–65; (international trade OR wholesale OR supply chain management OR procurement OR freight transport OR distribution OR warehouse) AND (small business owners OR Business Page admins). Advantage+ audience **off** (the API accepted this) | A1, A2, A3, A5 |
 | Mosta \| Meta \| Local \| Leads | Local \| Eagle Farm + Pinkenba 2km | A$8 | Two 2 km pins (Eagle Farm, Pinkenba), people living or recently there, 30–65 | A8 |
-| Mosta \| Meta \| Retargeting \| Leads | Retargeting \| form drop-offs + Page engagers | A$7 | Custom audiences: opened the lead form but didn't submit (90 d), Page engagers (365 d). Website visitors 180 d to be added | A4, A5 |
+| Mosta \| Meta \| Retargeting \| Leads | Retargeting \| form drop-offs + Page engagers | A$7 | Custom audiences: opened the lead form but didn't submit (90 d), Page engagers (365 d). Website visitors 180 d (Pixel) | A4, A5 |
 
 All ads: lead form "Mosta – Free Business Improvement Review v1", CTA "Learn more", copy and headline exactly as in the plan, UTM tags `utm_source=facebook&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.name}}`.
 
@@ -20,5 +20,5 @@ Deviations from the plan, and why:
 
 Blockers at build time:
 - Ad creatives were refused until the app "Mosta Ads Tools" was switched to Live (done 15 Dec); creatives now exist (IDs in api/state.json).
-- Website visitor audience refused until the Custom Audience terms are accepted for the ad account.
+- Website visitors 180 d audience created after the user accepted the Custom Audience terms, and added to the Retargeting ad set.
 - Ads refused: "No payment method". A card must be added to the ad account before ads can be created, even paused ones.
