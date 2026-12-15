@@ -52,3 +52,4 @@ Read-only API check (Graph API v23.0):
 15 Dec 2026, later:
 - The user accepted the Pixel terms and Lead Ads terms and created the Pixel in Events Manager. The system user can't see the Pixel yet (it isn't assigned to "Claude API").
 - Lead form "Mosta – Free Business Improvement Review v1" created via the API (form ID 4858899497770428), higher-intent, with the plan's four questions, name, work email, phone, typed company name and job title. Spec: `paid-social/mosta/meta/lead-form-v1.json`. One thank-you screen for everyone (the under-10 branch isn't set up).
+- Where the first Pixel went: a read-only Claude in Chrome check found it in the user's personal ad account, not in any business portfolio. It's unused (no code on any site) and is left alone; the Mosta Pixel is to be created inside the Mosta Group AI portfolio instead. No other portfolio was changed.
