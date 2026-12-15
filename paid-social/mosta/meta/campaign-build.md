@@ -19,5 +19,6 @@ Deviations from the plan, and why:
 - Scale campaign starts week 3–4.
 
 Blockers at build time:
-- Ad creatives refused: "Ads creative post was created by an app that is in development mode. It must be in public." The app "Mosta Ads Tools" has to be switched to Live.
+- Ad creatives were refused until the app "Mosta Ads Tools" was switched to Live (done 15 Dec); creatives now exist (IDs in api/state.json).
 - Website visitor audience refused until the Custom Audience terms are accepted for the ad account.
+- Ads refused: "No payment method". A card must be added to the ad account before ads can be created, even paused ones.

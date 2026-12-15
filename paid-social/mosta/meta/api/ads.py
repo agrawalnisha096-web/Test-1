@@ -9,8 +9,10 @@ def ad(adset,n,group):
     key=f"ad_{group}_{n}"
     if state.get(key) or not adset: return
     a=copy[n]; nm=names[n]
-    cr=call(AID+"/adcreatives",{"name":f"{group} | {nm}","object_story_spec":{"page_id":PAGE,"link_data":{"image_hash":state["img_"+n],"link":link(n),"message":a["message"],"name":a["headline"],"description":a["description"],"call_to_action":{"type":"LEARN_MORE","value":{"lead_gen_form_id":FORM}}}},"url_tags":TAGS})
+    ck=f"cr_{group}_{n}"
+    cr={"id":state[ck]} if state.get(ck) else call(AID+"/adcreatives",{"name":f"{group} | {nm}","object_story_spec":{"page_id":PAGE,"link_data":{"image_hash":state["img_"+n],"link":link(n),"message":a["message"],"name":a["headline"],"description":a["description"],"call_to_action":{"type":"LEARN_MORE","value":{"lead_gen_form_id":FORM}}}},"url_tags":TAGS})
     if "id" not in cr: return
+    state[ck]=cr["id"]; save()
     r=call(AID+"/ads",{"name":f"{group} | {nm}","adset_id":adset,"creative":{"creative_id":cr["id"]},"status":"PAUSED"})
     if "id" in r: state[key]=r["id"]; save(); print(key,r["id"],link(n))
 for n in ["01","02","03","05"]: ad(state.get("s_test"),n,"Test")

@@ -1,0 +1,58 @@
+[
+ {
+  "n": "01",
+  "message": "Importing and wholesaling? Quick question: what did each product actually make last month, after freight, duty and discounts?\n\nMost businesses we speak to find out at year-end, if at all. We bring sales, stock, freight and duty together into one live view of margin by product, customer and channel, with an alert when a cost change eats into a line.\n\nNo new software. See a working prototype before you commit.",
+  "headline": "Real margin by product, every week",
+  "description": "Free review · no obligation",
+  "leads_to": "Lead form, or /industries/wholesale-and-manufacturing/"
+ },
+ {
+  "n": "02",
+  "message": "Your customers rarely tell you they've gone elsewhere. They just order less, then stop.\n\nWe watch your order history for you: who's slowed down, which lines they've stopped buying, and how much a year that's worth. Your sales team gets a short list to call every Monday, before the customer is gone.",
+  "headline": "Win back customers before they're gone",
+  "description": "Free review · no obligation",
+  "leads_to": "/solutions/revenue-intelligence/"
+ },
+ {
+  "n": "03",
+  "message": "If someone on your team spends the morning typing customer orders in from PDFs and emails, that's the job we'd take off them first.\n\nAI reads the order, checks it against the price list and enters it once, straight into the system you already use. Only the odd ones go to a person.",
+  "headline": "Orders entered once, automatically",
+  "description": "See it working before you commit",
+  "leads_to": "/use-cases/ai-document-processing/"
+ },
+ {
+  "n": "04",
+  "message": "Lender statements, aggregator files, insurer PDFs: if someone in your brokerage still checks commission line by line, you're not alone.\n\nWe read every statement, match each line to your loans and policies, and flag only the gaps: an unexpected clawback, missing trail, a loan that isn't in the CRM. Revenue by adviser and product, without the spreadsheet.",
+  "headline": "Commission reconciled, gaps flagged",
+  "description": "Business advisers since 2007",
+  "leads_to": "/industries/finance-and-insurance-broking/"
+ },
+ {
+  "n": "05",
+  "message": "Imagine Monday at 7am: last week's margin report is already in the leadership team's inbox, and you get an alert if a customer or product has slipped below target.\n\nNobody stayed late to build it. We automate the reports, data entry and chasing that eat your team's week, on the systems you already use: Xero, MYOB, NetSuite, your CRM and spreadsheets.",
+  "headline": "Reports that run themselves",
+  "description": "Founded by the team behind Qubik",
+  "leads_to": "Lead form (new audiences) · /free-review/ (retargeting)"
+ },
+ {
+  "n": "06",
+  "message": "3 people × 10 hours a week × A$55 an hour = about A$75,900 a year spent copying numbers between systems.\n\nThat's an example. Put in your own numbers; it takes 20 seconds. If it's worth fixing, we'll show you which two or three processes would pay back first.",
+  "headline": "Work out your number in 20 seconds",
+  "description": "Free calculator",
+  "leads_to": "The calculator on /services/process-automation/"
+ },
+ {
+  "n": "07",
+  "message": "In most growing businesses, the numbers live in one spreadsheet, in one person's head. When they're away, the reporting stops. When they leave, it walks out the door with them.\n\nWe automate the reporting and build live dashboards from the systems you already have. Book a free review; we'll tell you honestly whether it's worth fixing.",
+  "headline": "Don't let your numbers depend on one person",
+  "description": "Free review · no obligation",
+  "leads_to": "Lead form"
+ },
+ {
+  "n": "08",
+  "message": "Running a warehouse in Eagle Farm or Pinkenba? We're Brisbane business advisers who build AI, automation and live dashboards for importers, wholesalers and manufacturers.\n\nOrders and supplier invoices entered automatically, and real margin by product and customer, on the systems you already use. Free review, in person or by video.",
+  "headline": "Free review, in person or by video",
+  "description": "Brisbane-based, working Australia-wide",
+  "leads_to": "Lead form"
+ }
+]
