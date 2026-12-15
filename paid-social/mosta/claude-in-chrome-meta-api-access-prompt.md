@@ -41,4 +41,10 @@ Final report: the App ID, whether Marketing API was added, the system user name 
 
 ## Results
 
-(Not run yet.)
+15 Dec 2026. The user had no portfolio admin access at first; the app, system user and token were then created, and the token was saved as a network secret for graph.facebook.com in Claude Code's secure form (not in the repo or chat).
+
+Read-only API check (Graph API v23.0):
+- Token user: system user "Claude API". Granted: ads_management, ads_read, business_management, pages_show_list, pages_read_engagement, pages_manage_ads. **Not granted: leads_retrieval, pages_manage_metadata.**
+- Ad account "Mosta Group AI" (…4024): AUD, Australia/Brisbane, active, owned by the Mosta Group AI portfolio. No payment method yet. Account spend limit set to A$600. Nothing spent, no campaigns, no audiences.
+- Page "Mosta Group AI" (ID 1481799938344710): published; Page token available. No Instagram account connected. Lead Ads terms not accepted.
+- Pixel: none. Creating one via the API was refused: "Business has not accepted Pixel Terms of Service" (the user must accept these in Events Manager).
