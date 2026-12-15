@@ -48,3 +48,7 @@ Read-only API check (Graph API v23.0):
 - Ad account "Mosta Group AI" (…4024): AUD, Australia/Brisbane, active, owned by the Mosta Group AI portfolio. No payment method yet. Account spend limit set to A$600. Nothing spent, no campaigns, no audiences.
 - Page "Mosta Group AI" (ID 1481799938344710): published; Page token available. No Instagram account connected. Lead Ads terms not accepted.
 - Pixel: none. Creating one via the API was refused: "Business has not accepted Pixel Terms of Service" (the user must accept these in Events Manager).
+
+15 Dec 2026, later:
+- The user accepted the Pixel terms and Lead Ads terms and created the Pixel in Events Manager. The system user can't see the Pixel yet (it isn't assigned to "Claude API").
+- Lead form "Mosta – Free Business Improvement Review v1" created via the API (form ID 4858899497770428), higher-intent, with the plan's four questions, name, work email, phone, typed company name and job title. Spec: `paid-social/mosta/meta/lead-form-v1.json`. One thank-you screen for everyone (the under-10 branch isn't set up).

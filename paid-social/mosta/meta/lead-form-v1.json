@@ -1,0 +1,150 @@
+{
+  "_note": "Meta lead form as created via Graph API v23.0 on 15 Dec 2026 on the Mosta Group AI Page. Form ID 4858899497770428. No tokens here.",
+  "name": "Mosta – Free Business Improvement Review v1",
+  "locale": "EN_US",
+  "is_optimized_for_quality": "true",
+  "block_display_for_non_targeted_viewer": "true",
+  "questions": [
+    {
+      "type": "CUSTOM",
+      "key": "staff_count",
+      "label": "How many staff does your business have?",
+      "options": [
+        {
+          "key": "under_10",
+          "value": "Under 10"
+        },
+        {
+          "key": "10_50",
+          "value": "10–50"
+        },
+        {
+          "key": "51_200",
+          "value": "51–200"
+        },
+        {
+          "key": "200_plus",
+          "value": "200+"
+        }
+      ]
+    },
+    {
+      "type": "CUSTOM",
+      "key": "business_type",
+      "label": "Which best describes your business?",
+      "options": [
+        {
+          "key": "importer_wholesaler",
+          "value": "Importer or wholesaler"
+        },
+        {
+          "key": "manufacturer",
+          "value": "Manufacturer"
+        },
+        {
+          "key": "retail",
+          "value": "Retail"
+        },
+        {
+          "key": "broking",
+          "value": "Mortgage or insurance broking"
+        },
+        {
+          "key": "advice",
+          "value": "Financial advice"
+        },
+        {
+          "key": "other",
+          "value": "Other"
+        }
+      ]
+    },
+    {
+      "type": "CUSTOM",
+      "key": "biggest_cost",
+      "label": "What's costing you most right now?",
+      "options": [
+        {
+          "key": "manual_orders",
+          "value": "Orders and invoices typed in by hand"
+        },
+        {
+          "key": "no_margin",
+          "value": "No clear margin by product or customer"
+        },
+        {
+          "key": "commission",
+          "value": "Commission reconciliation"
+        },
+        {
+          "key": "slow_reporting",
+          "value": "Slow month-end reporting"
+        },
+        {
+          "key": "systems",
+          "value": "Systems that don't talk"
+        }
+      ]
+    },
+    {
+      "type": "CUSTOM",
+      "key": "timing",
+      "label": "When would you like this sorted?",
+      "options": [
+        {
+          "key": "now",
+          "value": "Now"
+        },
+        {
+          "key": "quarter",
+          "value": "This quarter"
+        },
+        {
+          "key": "six_months",
+          "value": "Within 6 months"
+        },
+        {
+          "key": "exploring",
+          "value": "Just exploring"
+        }
+      ]
+    },
+    {
+      "type": "FULL_NAME"
+    },
+    {
+      "type": "WORK_EMAIL"
+    },
+    {
+      "type": "PHONE"
+    },
+    {
+      "type": "CUSTOM",
+      "key": "company_name",
+      "label": "Company name"
+    },
+    {
+      "type": "JOB_TITLE"
+    }
+  ],
+  "privacy_policy": {
+    "url": "https://mostagroup.com/privacy/",
+    "link_text": "Privacy policy"
+  },
+  "context_card": {
+    "title": "Free Business Improvement Review",
+    "style": "PARAGRAPH_STYLE",
+    "content": [
+      "30 minutes with a business adviser. We'll tell you honestly where AI, automation or better reporting would pay back."
+    ],
+    "button_text": "Continue"
+  },
+  "thank_you_page": {
+    "title": "Thanks, we've got your request",
+    "body": "Someone from the Mosta Group AI team will be in touch within one business day. In the meantime, you can work out what manual work costs your business.",
+    "button_type": "VIEW_WEBSITE",
+    "button_text": "Try the cost calculator",
+    "website_url": "https://mostagroup.com/services/process-automation/"
+  },
+  "follow_up_action_url": "https://mostagroup.com/services/process-automation/"
+}
