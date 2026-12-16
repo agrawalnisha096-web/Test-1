@@ -1,7 +1,7 @@
 [
  {
   "n": "01",
-  "message": "Importing and wholesaling? Quick question: what did each product actually make last month, after freight, duty and discounts?\n\nMost businesses we speak to find out at year-end, if at all. We bring sales, stock, freight and duty together into one live view of margin by product, customer and channel, with an alert when a cost change eats into a line.\n\nNo new software. See a working prototype before you commit.",
+  "message": "Importing and wholesaling? Quick question: what did each product actually make last month, after freight, duty and discounts?\n\nOften it only shows up at year-end, if at all. We bring sales, stock, freight and duty together into one live view of margin by product, customer and channel, with an alert when a cost change eats into a line.\n\nUsually no new software needed. See a working prototype before you commit.",
   "headline": "Real margin by product, every week",
   "description": "Free review · no obligation",
   "leads_to": "Lead form, or /industries/wholesale-and-manufacturing/"
@@ -24,12 +24,12 @@
   "n": "04",
   "message": "Lender statements, aggregator files, insurer PDFs: if someone in your brokerage still checks commission line by line, you're not alone.\n\nWe read every statement, match each line to your loans and policies, and flag only the gaps: an unexpected clawback, missing trail, a loan that isn't in the CRM. Revenue by adviser and product, without the spreadsheet.",
   "headline": "Commission reconciled, gaps flagged",
-  "description": "Business advisers since 2007",
+  "description": "From the team behind Qubik",
   "leads_to": "/industries/finance-and-insurance-broking/"
  },
  {
   "n": "05",
-  "message": "Imagine Monday at 7am: last week's margin report is already in the leadership team's inbox, and you get an alert if a customer or product has slipped below target.\n\nNobody stayed late to build it. We automate the reports, data entry and chasing that eat your team's week, on the systems you already use: Xero, MYOB, NetSuite, your CRM and spreadsheets.",
+  "message": "Imagine Monday at 7am: last week's margin report is already in the leadership team's inbox, and you get an alert if a customer or product has slipped below target.\n\nNobody stayed late to build it. We automate the reports, data entry and chasing that eat your team's week, connecting to the systems you already use: Xero, MYOB, NetSuite, your CRM and spreadsheets.",
   "headline": "Reports that run themselves",
   "description": "Founded by the team behind Qubik",
   "leads_to": "Lead form (new audiences) · /free-review/ (retargeting)"
@@ -50,7 +50,7 @@
  },
  {
   "n": "08",
-  "message": "Running a warehouse in Eagle Farm or Pinkenba? We're Brisbane business advisers who build AI, automation and live dashboards for importers, wholesalers and manufacturers.\n\nOrders and supplier invoices entered automatically, and real margin by product and customer, on the systems you already use. Free review, in person or by video.",
+  "message": "Running a warehouse in Eagle Farm or Pinkenba? We're the team behind Qubik, now building AI, automation and live dashboards for importers, wholesalers and manufacturers.\n\nOrders and supplier invoices entered automatically, and real margin by product and customer, connected to the systems you already use. Free review, in person or by video.",
   "headline": "Free review, in person or by video",
   "description": "Brisbane-based, working Australia-wide",
   "leads_to": "Lead form"

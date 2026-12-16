@@ -4,11 +4,11 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const PRECINCTS = [
-  { slug: 'yatala', eyebrow: 'South-east Queensland · Yatala', h: 'Running a warehouse in Yatala?' },
-  { slug: 'larapinta', eyebrow: 'Brisbane · Larapinta', h: 'Running a warehouse in Larapinta?' },
+  { slug: 'yatala', eyebrow: 'Gold Coast · Yatala', h: 'Running a warehouse in Yatala?' },
+  { slug: 'larapinta', eyebrow: 'Logan · Larapinta', h: 'Running a warehouse in Larapinta?' },
   { slug: 'wacol', eyebrow: 'Brisbane · Wacol', h: 'Running a warehouse in Wacol?' },
   { slug: 'rocklea', eyebrow: 'Brisbane · Rocklea', h: 'Running a warehouse in Rocklea?' },
-  { slug: 'brendale', eyebrow: 'Brisbane north · Brendale', h: 'Running a warehouse in Brendale?' },
+  { slug: 'brendale', eyebrow: 'Moreton Bay · Brendale', h: 'Running a warehouse in Brendale?' },
 ];
 
 (async () => {
