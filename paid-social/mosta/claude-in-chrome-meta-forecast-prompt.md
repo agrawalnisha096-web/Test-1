@@ -1,0 +1,24 @@
+# Claude in Chrome prompt: read Meta's delivery forecast (read-only)
+
+Meta no longer returns its daily results forecast through the API (Dec 2026: "daily_outcomes_curve field is deprecated"), so this reads it from Ads Manager.
+
+---
+
+Read-only task. Don't change, publish, turn on, duplicate or delete anything. Don't click "Publish", "Review and publish" or any on/off toggle. Never enter or read payment details, passwords or tokens. If a page asks you to accept anything, stop and tell me.
+
+1. Open https://adsmanager.facebook.com/adsmanager/manage/adsets?act=2406686870154024 and check the account at the top left is "Mosta Group AI".
+2. For each of these ad sets, open it in edit view (click the name, or the pencil "Edit" icon), wait for the right-hand panel to load, and read the "Estimated daily results" (sometimes "Audience definition" and "Estimated daily results") box. Don't change any field. Close the edit panel without saving; if asked about unsaved changes, choose to discard/close.
+   - Test | AU 30-65 | trade interests x owners/admins
+   - Local | Eagle Farm + Pinkenba 2km
+   - Local | Wacol 2km
+   - Retargeting | form drop-offs + Page engagers
+3. For each, report: daily budget shown, estimated audience size, estimated daily reach (range), estimated daily leads/results (range), and any warning text (for example "audience too narrow" or "budget too low").
+4. Also report any ad with a review status other than "In review" or "Active/Paused" (for example "Rejected" or "Learning limited").
+
+Final report: a short table with those numbers per ad set, and anything you stopped on.
+
+---
+
+## Results
+
+(Not run yet.)
