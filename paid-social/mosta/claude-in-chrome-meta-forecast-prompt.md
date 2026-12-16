@@ -21,4 +21,9 @@ Final report: a short table with those numbers per ad set, and anything you stop
 
 ## Results
 
-(Not run yet.)
+16 Dec 2026, read-only run, nothing changed:
+- Meta showed **no "Estimated daily results"** box on any ad set (only audience size); no forecast is available before launch.
+- Audience sizes matched the API: Test 548k–644k; Eagle Farm + Pinkenba 72k–84k ("Small: delivery may be affected"); Wacol 89k–104k ("Small"); Retargeting under 1,000 (matching can take up to 3 days).
+- Daily budgets: Test A$19 (Meta may spend up to A$33.25 on a single day), Local A$2.70 (up to A$4.72), Retargeting A$3 (up to A$5.25). No "budget too low" warnings.
+- Ads: 10 "In review"; the two A5 feed + Stories ads show "Off" in Ads Manager (API: paused, creative active). None rejected.
+- Open items for the user: "1 additional task to review" under Locations on the ad sets (not opened); a banner asking for contact details for ad notices.
