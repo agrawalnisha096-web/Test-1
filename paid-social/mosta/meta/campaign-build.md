@@ -33,3 +33,7 @@ Card assigned to the ad account; all 12 ads created via `api/ads.py`, every camp
 - Retargeting (A$3): A4, A5 (feed + Stories)
 
 Before switching anything on: lead routing to the team inbox, plus a test lead through Meta's Lead Ads Testing Tool. Account spending limit is still A$600.
+
+## 16 Dec 2026: lead routing
+
+Meta's built-in lead alerts chosen. Lead access and email alerts set up by the user for Dominic and the user. A test lead was submitted to form 4858899497770428 via the API (`/test_leads`); Meta confirms one exists. The token can't read leads (no `leads_retrieval`), so arrival is checked by the user in email and Leads Center.
