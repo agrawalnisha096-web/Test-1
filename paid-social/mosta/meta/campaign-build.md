@@ -49,3 +49,4 @@ Following the four-part review (`review/meta-launch-review.html`). Scripts: `api
 - **All ad sets**: exclude "Submitted a lead form 90d" (Meta's maximum for form audiences); Advantage detailed-targeting expansion set off; placements Facebook feed + Instagram feed only (Retargeting also Stories and Reels for the 9:16 version); no Audience Network or Messenger.
 - **UTMs** now `utm_source={{site_source_name}}` so Instagram isn't labelled Facebook.
 - **Ads**: 10 new v2 ads created (3 Prospecting, 6 Local, 1 Retargeting) on form v2; the 12 v1 ads archived. A5 uses the Page-backed Instagram identity (no Instagram account connected).
+- **No in-person reviews** (user decision relayed by the website session, 16 Dec): A8 image, copy and headline now say "Free review by video or phone"; plan updated and republished. Six new paused local ads (v3, `api/local_v3.py`) replace the v2 local ads, which are archived.
