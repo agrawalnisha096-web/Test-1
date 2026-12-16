@@ -37,3 +37,15 @@ Before switching anything on: lead routing to the team inbox, plus a test lead t
 ## 16 Dec 2026: lead routing
 
 Meta's built-in lead alerts were chosen, but a later check (see `claude-in-chrome-meta-lead-alerts-prompt.md`) found Meta has **no email alert setting** for this Page. Leads are stored in Leads Center; a developer will add Zapier to email each lead. Until then Leads Center is checked by hand. Dominic still needs lead access. A test lead was submitted to form 4858899497770428 via the API (`/test_leads`); Meta confirms one exists. The token can't read leads (no `leads_retrieval`), so arrival is checked by the user in email and Leads Center.
+
+
+## 16 Dec 2026: review fixes applied (everything still PAUSED, nothing spent)
+
+Following the four-part review (`review/meta-launch-review.html`). Scripts: `api/form2.py`, `api/restructure.py`.
+
+- **Lead form v2** (ID in `api/state.json` as `form_v2`): custom disclaimer ("By submitting, you agree that Mosta Group AI may contact you by phone and email about your free review…"), optional unticked marketing tick-box, Meta-prefilled Email and Company name, job title dropped, "Something else" added to biggest cost, thank-you promises same business day and says under-10-staff businesses get the calculator instead of a review (Meta's API can't branch endings by answer). Calculator link carries UTMs. Form v1 is no longer used by any ad.
+- **Creative fixes** (images re-rendered, copy in `src/template.html`): sample-data captions on A5, A8 and A9; "since 2007" and "Brisbane business advisers" replaced with "From the team behind Qubik" / "We're the team behind Qubik, now building…"; "Works with/on the systems you already use" softened to "Connects to"; "No new software" → "Usually no new software needed"; A1's "Most businesses we speak to" removed; A2's clipped total row removed; precinct labels corrected (Gold Coast · Yatala, Logan · Larapinta, Moreton Bay · Brendale). Plan and PDF rebuilt.
+- **Structure**: Test renamed Prospecting, A$23/day, ads A1–A3 (A5 moved out); Local: Eagle Farm + Pinkenba A$5/day, the other five precincts paused in reserve at A$2.70; Retargeting A$5/day, ages 25–65, custom-audience expansion off, ad A5 only (A4 dropped from Meta for now); to stay off until the Pixel has run ~14 days.
+- **All ad sets**: exclude "Submitted a lead form 90d" (Meta's maximum for form audiences); Advantage detailed-targeting expansion set off; placements Facebook feed + Instagram feed only (Retargeting also Stories and Reels for the 9:16 version); no Audience Network or Messenger.
+- **UTMs** now `utm_source={{site_source_name}}` so Instagram isn't labelled Facebook.
+- **Ads**: 10 new v2 ads created (3 Prospecting, 6 Local, 1 Retargeting) on form v2; the 12 v1 ads archived. A5 uses the Page-backed Instagram identity (no Instagram account connected).
