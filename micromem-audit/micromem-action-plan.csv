@@ -1,0 +1,19 @@
+id,priority,window,action,owner,depends_on,success_metric,status
+P0-1,P0,Weeks 1-2,Verify GSC + Bing Webmaster Tools; submit sitemap; export 404 + crawled-not-indexed; inspect top 10 URLs,[SEO],,Coverage baseline captured; legacy URL list,Not started
+P0-2,P0,Weeks 1-2,301 all legacy URLs with traffic/links (incl. /blogs/ posts) to nearest new page; decide republish vs redirect,[Dev],P0-1,0 legacy 404s with impressions or backlinks,Not started
+P0-3,P0,Weeks 1-2,Organization schema: legalName; foundingDate; disambiguatingDescription; knowsAbout; subOrganization (Captus); full sameAs,[Dev]/[SEO],P0-4,Rich Results Test passes,Not started
+P0-4,P0,Weeks 1-2,NAP cleanup: MapQuest x2; D&B; ZoomInfo; Crunchbase; The Org; Google Business Profile; Bing Places; Apple Business Connect,[Marketing],,All listings match 134 W 29th St,Not started
+P0-5,P0,Weeks 1-2,Rewrite 15 over-length titles + slogan H1s around buyer terms; trim 18 descriptions to <=160,[Content/SEO],,Titles <=60 chars; CTR baseline,Not started
+P0-6,P0,Weeks 1-2,Hero video: light mobile encode / poster-only on mobile; long cache for /brand and og-image,[Dev],,Mobile home <=1 MB; CrUX LCP good,Not started
+P0-7,P0,Weeks 1-2,Confirm Cloudflare AI Crawl Control allows GPTBot; OAI-SearchBot; ClaudeBot; PerplexityBot; Google-Extended; Bingbot,[Web/Cloudflare],,Verified-bot hits in logs,Not started
+P1-8,P1,Weeks 3-8,MSK case study as full HTML page (Article schema; quote; scope; timeline) with client sign-off,[Content]+[Sales],P0-5,Indexed; cited for Epic-readiness prompts,Not started
+P1-9,P1,Weeks 3-8,3-5 more HTML case studies (robotics; signage/Captus; retail/hospitality; education),[Content]+[Sales],,>=4 HTML case studies,Not started
+P1-10,P1,Weeks 3-8,Healthcare hub + sub-pages: Epic device readiness; clinical mobility; carts & workstations; hospital-grade hardware; medical-grade displays; hospital AV & wayfinding,[Content/SEO],P1-8,Healthcare cluster impressions in GSC,Not started
+P1-11,P1,Weeks 3-8,Expand industry + solution pages to ~900-1200 words with process; FAQ (5-8 real Qs); FAQPage + Service schema,[Content],,Words/page; FAQ blocks live,Not started
+P1-12,P1,Weeks 3-8,Rewrite partner FAQs answer-first with specifics (tier; certified staff; NYC staging; lead times),[Content],,Answer-first FAQs on 9 pages,Not started
+P1-13,P1,Weeks 3-8,Internal links: >=5 in-body inbound links per industry page; link /about/ from home,[SEO],P1-10,In-body inbound >=5 per industry page,Not started
+P2-14,P2,Weeks 6-12,Launch /insights/ with 8 question-led articles (BlogPosting; author; Key Takeaways; FAQ),[Content],P1-10,8 articles; AI-referral sessions in GA4,Not started
+P2-15,P2,Weeks 6-12,Captus Systems decision: consolidate on micromem.com or cross-link + 'a MicroMem company' in copy/schema,[Leadership]+[SEO],,Decision logged,Not started
+P2-16,P2,Weeks 6-12,Third-party mentions: partner locators; co-marketed case studies; trade press; procurement listings,[Marketing],P1-9,>=10 new referring domains,Not started
+P2-17,P2,Weeks 6-12,Monthly 20-prompt AEO panel across ChatGPT/Perplexity/Gemini/Copilot/AI Overviews + GA4 AI-referrer channel,[Analytics],,Mention rate vs Derive MoM,Not started
+P2-18,P2,Weeks 6-12,Optional /llms.txt listing key pages and case studies,[Dev],P1-8,n/a,Not started
