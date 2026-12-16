@@ -50,3 +50,7 @@ Following the four-part review (`review/meta-launch-review.html`). Scripts: `api
 - **UTMs** now `utm_source={{site_source_name}}` so Instagram isn't labelled Facebook.
 - **Ads**: 10 new v2 ads created (3 Prospecting, 6 Local, 1 Retargeting) on form v2; the 12 v1 ads archived. A5 uses the Page-backed Instagram identity (no Instagram account connected).
 - **No in-person reviews** (user decision relayed by the website session, 16 Dec): A8 image, copy and headline now say "Free review by video or phone"; plan updated and republished. Six new paused local ads (v3, `api/local_v3.py`) replace the v2 local ads, which are archived.
+
+## 16 Dec 2026: read-back after all fixes
+
+All 3 campaigns, 8 ad sets and 10 ads PAUSED; A$0 spent; spending limit A$600. Prospecting A$23, Eagle Farm A$5, five reserve precincts A$2.70, Retargeting A$5 (ages 25–65, custom-audience expansion off). Every ad set: Facebook feed + Instagram feed (Retargeting also Stories/Reels), excludes form submitters, detailed-targeting expansion no longer reported. Live ads: Prospecting A1–A3 (v2), Retargeting A5 (v2), Local A8 × 6 (v3, "Free review by video or phone"); all on form v2 with `{{site_source_name}}` UTMs. Older ads archived (not listed among active ads).
