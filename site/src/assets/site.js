@@ -117,25 +117,40 @@
       var ud = {}; if (lead.email) ud.email = lead.email.toLowerCase(); if (/^\+\d{8,15}$/.test(ph)) ud.phone_number = ph;
       if (typeof window.gtag === 'function' && (ud.email || ud.phone_number)) window.gtag('set', 'user_data', ud);
       conv(ADS && ADS.lead, { transaction_id: lead.id });
+      if (window.MOSTA_META && typeof window.fbq === 'function') window.fbq('track', 'Lead', {}, { eventID: 'lead-' + (lead.id || Date.now()) });
     }
   }
 
-  /* Cookie notice (opt-out): only when the Ads tag is on */
-  var choice = null;
-  try { choice = localStorage.getItem('mg_consent'); } catch (e) {}
-  if (ADS && !choice) {
+  /* Cookie notice (opt-out): shown when any ad tag is on (Google Ads, Meta Pixel, LinkedIn Insight Tag) */
+  var TRACKING = !!(ADS || window.MOSTA_META || window.MOSTA_LI);
+  var applyConsent = function (v) {
+    var g = v === 'denied' ? 'denied' : 'granted';
+    if (typeof window.gtag === 'function') window.gtag('consent', 'update', { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+    if (typeof window.fbq === 'function') window.fbq('consent', v === 'denied' ? 'revoke' : 'grant');
+  };
+  var showNotice = function () {
+    if (document.querySelector('.cookie')) return;
     var bar = document.createElement('div');
     bar.className = 'cookie'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Cookie notice');
-    bar.innerHTML = '<p>We use cookies to measure our ads. <a href="/privacy/">Privacy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
+    var who = [ADS ? 'Google' : '', window.MOSTA_META ? 'Meta' : '', window.MOSTA_LI ? 'LinkedIn' : ''].filter(Boolean);
+    var names = who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0];
+    bar.innerHTML = '<p>We use cookies from ' + names + ' to measure our ads and show them to past visitors. <a href="/privacy/">Privacy</a></p><div class="cookie-btns"><button type="button" class="btn btn-ghost" data-c="denied">Decline</button><button type="button" class="btn btn-primary" data-c="granted">OK</button></div>';
     document.body.appendChild(bar);
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-c]'); if (!b) return;
       var v = b.getAttribute('data-c');
       try { localStorage.setItem('mg_consent', v); } catch (e2) {}
-      if (v === 'denied' && typeof window.gtag === 'function') window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+      applyConsent(v);
       bar.remove();
     });
-  }
+  };
+  var choice = null;
+  try { choice = localStorage.getItem('mg_consent'); } catch (e) {}
+  if (TRACKING && !choice) showNotice();
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest('[data-cookie-settings]'); if (!l) return;
+    e.preventDefault(); showNotice();
+  });
 
   /* Forms */
   document.querySelectorAll('form.lead-form').forEach(function (form) {
@@ -222,7 +237,12 @@
       c.querySelector('[data-o=hrs]').textContent = f(hrs) + ' hours a year, about ' + (hrs / (38 * 46)).toFixed(1) + ' of a full-time role';
       c.querySelector('[data-o=ten]').textContent = 'A$' + f(cost / 10);
     };
-    c.addEventListener('input', run); run();
+    var sent = false;
+    c.addEventListener('input', function () {
+      run();
+      if (!sent && window.MOSTA_META && typeof window.fbq === 'function') { sent = true; window.fbq('trackCustom', 'CalculatorUsed'); }
+    });
+    run();
   });
 
   /* Home problem picker: all six cards are in the HTML; this only switches which one shows */
