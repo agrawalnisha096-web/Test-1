@@ -54,3 +54,10 @@ Following the four-part review (`review/meta-launch-review.html`). Scripts: `api
 ## 16 Dec 2026: read-back after all fixes
 
 All 3 campaigns, 8 ad sets and 10 ads PAUSED; A$0 spent; spending limit A$600. Prospecting A$23, Eagle Farm A$5, five reserve precincts A$2.70, Retargeting A$5 (ages 25–65, custom-audience expansion off). Every ad set: Facebook feed + Instagram feed (Retargeting also Stories/Reels), excludes form submitters, detailed-targeting expansion no longer reported. Live ads: Prospecting A1–A3 (v2), Retargeting A5 (v2), Local A8 × 6 (v3, "Free review by video or phone"); all on form v2 with `{{site_source_name}}` UTMs. Older ads archived (not listed among active ads).
+
+## 16 Dec 2026: pre-Christmas trial switched ON (user approved)
+
+- Live: Prospecting (A$23/day, A1–A3) and Local Eagle Farm + Pinkenba (A$5/day, A8). Retargeting and the five reserve precincts stay paused.
+- Hard limits: account spending limit lowered from A$600 to **A$200** (Meta stops all ads at that total); both live ad sets end **8pm 23 Dec 2026 (Brisbane)**. Payment method attached, account active, A$0 spent at switch-on.
+- Note: Meta can spend up to ~75% over a daily budget on a single day (averaging out over the week), so a single day may exceed A$28; the A$200 account limit caps the trial total.
+- Leads: the user checks Leads Center twice a day until Zapier is live. Daily summary scheduled 5:37pm Brisbane, 17–23 Dec; everything set back to paused after the 23 Dec end.
