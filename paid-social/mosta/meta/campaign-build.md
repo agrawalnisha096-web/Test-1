@@ -61,3 +61,4 @@ All 3 campaigns, 8 ad sets and 10 ads PAUSED; A$0 spent; spending limit A$600. P
 - Hard limits: account spending limit lowered from A$600 to **A$200** (Meta stops all ads at that total); both live ad sets end **8pm 23 Dec 2026 (Brisbane)**. Payment method attached, account active, A$0 spent at switch-on.
 - Note: Meta can spend up to ~75% over a daily budget on a single day (averaging out over the week), so a single day may exceed A$28; the A$200 account limit caps the trial total.
 - Leads: the user checks Leads Center twice a day until Zapier is live. Daily summary scheduled 5:37pm Brisbane, 17–23 Dec; everything set back to paused after the 23 Dec end.
+- 16 Dec, 7:53pm Brisbane: first Meta Pixel PageView received from a real visitor; tracking confirmed working. Website-visitor audience now filling (still below Meta's usable size).
