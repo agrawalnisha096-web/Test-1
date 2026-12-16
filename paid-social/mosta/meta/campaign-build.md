@@ -23,3 +23,13 @@ Blockers at build time:
 - Ad creatives were refused until the app "Mosta Ads Tools" was switched to Live (done 15 Dec); creatives now exist (IDs in api/state.json).
 - Website visitors 180 d audience created after the user accepted the Custom Audience terms, and added to the Retargeting ad set.
 - Ads refused: "No payment method". A card must be added to the ad account before ads can be created, even paused ones.
+
+## 16 Dec 2026: ads created
+
+Card assigned to the ad account; all 12 ads created via `api/ads.py`, every campaign, ad set and ad PAUSED, nothing spent. Ads show IN_PROCESS (Meta processing/review) right after creation.
+
+- Test (A$19): A1, A2, A3, A5 (feed + Stories)
+- Local (6 × A$2.70): A8 per precinct (Eagle Farm + Pinkenba, Yatala, Larapinta, Wacol, Rocklea, Brendale)
+- Retargeting (A$3): A4, A5 (feed + Stories)
+
+Before switching anything on: lead routing to the team inbox, plus a test lead through Meta's Lead Ads Testing Tool. Account spending limit is still A$600.
