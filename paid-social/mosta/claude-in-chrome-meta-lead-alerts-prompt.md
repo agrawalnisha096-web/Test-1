@@ -34,4 +34,8 @@ Final report: a short table with each place, what lead alert options existed, wh
 
 ## Results
 
-(Not run yet.)
+16 Dec 2026, run on the user's login. Nothing switched on or off.
+- None of the six places has a lead alert setting (Business Suite notifications, the Page's notifications, personal "Pages you manage", ad account notifications, Leads Center gear/Reminders). Meta's built-in email alerts for leads can't be relied on for this Page.
+- Lead access list showed three people; Dominic was not among them.
+- The API test lead is in Leads Center ("Intake").
+- Decision: send each lead by email through Zapier or Make, and check that Dominic has lead access.
