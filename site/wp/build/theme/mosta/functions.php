@@ -6,7 +6,8 @@
  * and a settings page for contact details, lead recipients and the CRM webhook (stored in WordPress, never in code).
  */
 defined('ABSPATH') || exit;
-define('MOSTA_VER', '1.0.9');
+define('MOSTA_VER', '1.1.0');
+define('MOSTA_META_PIXEL', '1165169979762220'); // public Pixel ID; override or switch off in Settings
 
 /* ---------- Theme setup ---------- */
 add_action('after_setup_theme', function () {
@@ -80,6 +81,28 @@ add_action('wp_head', function () {
            . "window.MOSTA_ADS=" . wp_json_encode($cfg) . ";</script>\n";
         echo '<script async src="https://www.googletagmanager.com/gtag/js?id=' . esc_attr($ads) . '"></script>' . "\n";
     }
+    if (is_user_logged_in()) {
+        return;
+    }
+    // Meta Pixel: PageView on every page. Visitors who declined in the cookie notice get consent revoked before init,
+    // so nothing is sent. No advanced matching. Lead and CalculatorUsed events are sent from site.js.
+    $px = mosta_opt('meta_pixel', MOSTA_META_PIXEL);
+    if (preg_match('/^[0-9]{8,20}$/', $px)) {
+        echo "<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};"
+           . "if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
+           . "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');"
+           . "(function(){var c=null;try{c=localStorage.getItem('mg_consent');}catch(e){}if(c==='denied')fbq('consent','revoke');})();"
+           . "fbq('init'," . wp_json_encode($px) . ");fbq('track','PageView');window.MOSTA_META=true;</script>\n";
+    }
+    // LinkedIn Insight Tag: only when a partner ID is set in Settings, and not for visitors who declined.
+    $li = mosta_opt('linkedin_id');
+    if (preg_match('/^[0-9]{4,12}$/', $li)) {
+        echo "<script>window.MOSTA_LI=true;(function(){var c=null;try{c=localStorage.getItem('mg_consent');}catch(e){}if(c==='denied')return;"
+           . "window._linkedin_partner_id=" . wp_json_encode($li) . ";window._linkedin_data_partner_ids=window._linkedin_data_partner_ids||[];"
+           . "window._linkedin_data_partner_ids.push(window._linkedin_partner_id);"
+           . "var s=document.getElementsByTagName('script')[0],b=document.createElement('script');b.type='text/javascript';b.async=true;"
+           . "b.src='https://snap.licdn.com/li.lms-analytics/insight.min.js';s.parentNode.insertBefore(b,s);})();</script>\n";
+    }
 }, 1);
 
 /* Browsers re-check pages after 10 minutes (the host's default was 31 days). */
@@ -149,6 +172,9 @@ add_action('admin_init', function () {
         $out['ads_id']         = strtoupper(preg_replace('/[^A-Za-z0-9-]/', '', $in['ads_id'] ?? ''));
         $out['ads_lead_label'] = preg_replace('/[^A-Za-z0-9_-]/', '', $in['ads_lead_label'] ?? '');
         $out['ads_call_label'] = preg_replace('/[^A-Za-z0-9_-]/', '', $in['ads_call_label'] ?? '');
+        $mp = strtolower(trim($in['meta_pixel'] ?? ''));
+        $out['meta_pixel']     = $mp === 'off' ? 'off' : preg_replace('/[^0-9]/', '', $mp);
+        $out['linkedin_id']    = preg_replace('/[^0-9]/', '', $in['linkedin_id'] ?? '');
         return $out;
     }]);
 });
@@ -164,6 +190,8 @@ function mosta_settings_page() {
         'ads_id'         => ['Google Ads tag ID', 'e.g. AW-123456789. From Google Ads → Goals → Conversions. Blank = no tracking.'],
         'ads_lead_label' => ['Lead conversion label', 'The part after the slash in send_to for the "Mosta lead form" conversion, e.g. AbC-D_efG123.'],
         'ads_call_label' => ['Phone click conversion label', 'The label for the "Mosta phone click" conversion.'],
+        'meta_pixel'     => ['Meta Pixel ID', 'Blank = the built-in Mosta Pixel (' . MOSTA_META_PIXEL . '). Type off to switch the Pixel off.'],
+        'linkedin_id'    => ['LinkedIn Insight Tag partner ID', 'Numbers only, from LinkedIn Campaign Manager → Data → Insight Tag. Blank = off.'],
     ];
     echo '<div class="wrap"><h1>Mosta Group AI settings</h1><form method="post" action="options.php">';
     settings_fields('mosta');
