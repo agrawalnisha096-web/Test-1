@@ -36,4 +36,4 @@ Before switching anything on: lead routing to the team inbox, plus a test lead t
 
 ## 16 Dec 2026: lead routing
 
-Meta's built-in lead alerts chosen. Lead access and email alerts set up by the user for Dominic and the user. A test lead was submitted to form 4858899497770428 via the API (`/test_leads`); Meta confirms one exists. The token can't read leads (no `leads_retrieval`), so arrival is checked by the user in email and Leads Center.
+Meta's built-in lead alerts were chosen, but a later check (see `claude-in-chrome-meta-lead-alerts-prompt.md`) found Meta has **no email alert setting** for this Page. Leads are stored in Leads Center; a developer will add Zapier to email each lead. Until then Leads Center is checked by hand. Dominic still needs lead access. A test lead was submitted to form 4858899497770428 via the API (`/test_leads`); Meta confirms one exists. The token can't read leads (no `leads_retrieval`), so arrival is checked by the user in email and Leads Center.

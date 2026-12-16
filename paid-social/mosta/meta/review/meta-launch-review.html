@@ -1,0 +1,218 @@
+<title>Meta launch review</title>
+<meta name="claude:search" content="A pre-launch review of a small business's Meta (Facebook and Instagram) lead ads: a verdict, a ranked fix list with owners, a recommended launch setup, a first-14-days plan and expected results. Reads like a consultant's audit report with a checklist and scorecards.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--mute:light-dark(#4a4f4c,#a9bdb2);--line:light-dark(#d9dedb,#1d3a2c);--em:#00a86b;--emd:light-dark(#007a4e,#3fd69a);--pink:light-dark(#ffd6e0,#3a1d26);--pinkink:light-dark(#5a1022,#ffd6e0);--card:light-dark(#f4f7f5,#0a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}
+.hero{background:var(--em);color:#04140d;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .lede{font-size:19px;max-width:62ch}
+.hero .meta{font-size:14px;opacity:.85;margin-top:10px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.area{background:#fff;border-radius:6px;padding:16px;color:#0b0b0b}
+.area b{display:block;font-size:13px;margin-bottom:4px}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 8px;border-radius:4px;margin-bottom:8px}
+.t-no{background:#0b0b0b;color:#fff}.t-fix{background:#ffd6e0;color:#5a1022}.t-ok{background:#04140d;color:#3fd69a}
+.pinkband{background:var(--pink);color:var(--pinkink)}
+.pinkband h2,.pinkband h3{color:var(--pinkink)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-block:12px;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--em);outline:none}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:3}
+.tw{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{font-weight:800;color:var(--emd);width:2.2em}
+.own{font-size:13px;font-weight:700;white-space:nowrap}
+.steps{display:grid;gap:10px;margin-top:12px}
+.step{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;padding:12px 14px;background:var(--card);border-radius:6px}
+.step .d{font-weight:800;color:var(--emd)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--card);border-radius:3px;position:relative}
+.fill{position:absolute;top:0;bottom:0;background:var(--em);border-radius:3px}
+.note{font-size:14px;color:var(--mute)}
+ul{margin:6px 0 12px;padding-left:1.2em}li{margin:4px 0}
+.cols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.box{border:1px solid var(--line);border-radius:6px;padding:16px}
+code{font-size:14px;overflow-wrap:anywhere}
+a{color:var(--emd)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 5.5em;font-size:13px}.step{grid-template-columns:4.2em minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<section class="band hero"><div class="wrap">
+<h1>Don't switch on yet. Fix nine things and launch on Monday 12 January.</h1>
+<p class="lede">Four independent reviews of the Mosta Group AI Meta ads (account setup, creatives, strategy, and funnel/tracking/compliance) agree: the approach is right and the account is built cleanly, but launching now would run into the Christmas shutdown with no lead alerts, a privacy policy that doesn't mention Meta, and eight ad sets too small to learn anything. Everything is still paused and nothing has been spent.</p>
+<div class="grid" style="margin-top:18px">
+<div class="area"><span class="tag t-fix">Ready with fixes</span><b>Account setup</b>Clean build, all paused, matches the record. Retargeting can't run yet; no exclusions; A$600 cap.</div>
+<div class="area"><span class="tag t-fix">Ready after 3 fixes</span><b>Creatives</b>Low–medium policy risk. Missing sample-data label on ad 5/9; "since 2007" and "Brisbane business advisers" credit Qubik's history to Mosta.</div>
+<div class="area"><span class="tag t-no">Restructure first</span><b>Strategy</b>Right role for Meta. Eight ad sets on ~A$30/day is too fragmented. Launch 12 Jan, not into the shutdown.</div>
+<div class="area"><span class="tag t-no">Not ready</span><b>Funnel, tracking, compliance</b>No lead alerts; privacy policy silent on Meta; form doesn't say people will be contacted.</div>
+</div>
+<p class="meta">Review date 16 December 2026 · read-only reviews (no changes to the ad account or site) · not legal advice: privacy and consent wording should be confirmed by a professional.</p>
+</div></section>
+
+<nav class="scroll band" style="padding-block:10px" aria-label="Sections">
+<a href="#fix">Fix list</a><a href="#setup">Launch setup</a><a href="#days">First 14 days</a><a href="#expect">Expected results</a><a href="#creative">Creative fixes</a><a href="#funnel">Funnel &amp; compliance</a><a href="#account">Account detail</a><a href="#good">What's working</a><a href="#later">After launch</a>
+</nav>
+
+<section class="band" id="fix"><div class="wrap">
+<h2>Before launch: nine fixes, with owners</h2>
+<p>All nine block the switch-on. Most are quick; "Claude" means I can do it through the API or in the repo once you say go.</p>
+<div class="tw"><table class="stack"><thead><tr><th>#</th><th>Fix</th><th>Why</th><th>Owner</th></tr></thead><tbody id="fixes"></tbody></table></div>
+<p class="note">Correction to my own build notes: I had recorded that Meta's built-in lead alerts were set up. The later check showed this Page has no email alert setting at all. The notes now say so.</p>
+</div></section>
+
+<section class="band pinkband" id="setup"><div class="wrap">
+<h2>Recommended launch setup (from 12 January)</h2>
+<p>Fewer, larger ad sets so Meta gets enough data, retargeting held until the Pixel has run for two weeks, and the extra precincts kept in reserve. About A$28/day for weeks 1–2, within the plan's ~A$30.</p>
+<div class="tw"><table class="stack"><thead><tr><th>Campaign</th><th>Budget</th><th>Who sees it</th><th>Ads</th><th>When</th></tr></thead><tbody id="setupRows"></tbody></table></div>
+<p class="note" style="color:inherit;opacity:.85">Placements for all: Facebook and Instagram feeds, Stories and Reels; no Audience Network or Messenger. Every ad set excludes people who have already submitted the form. Targeting expansion (detailed targeting and custom audience) switched off so the filters actually hold.</p>
+</div></section>
+
+<section class="band" id="days"><div class="wrap">
+<h2>First 14 days, with decision rules</h2>
+<div class="steps" id="steps"></div>
+<p class="note" style="margin-top:12px">The A$600 spending limit is reached around day 21 at this budget, so the day-14 review decides whether to raise it.</p>
+</div></section>
+
+<section class="band" id="expect" style="background:var(--card)"><div class="wrap">
+<h2>Realistic results: a channel decision in 8 weeks, not winning ads in 2</h2>
+<p>About A$2,100–2,500 over 8 weeks. Low confidence: there's no reliable published Australian B2B benchmark for Meta lead ads (one 2025 B2B figure is about US$145 per lead on Facebook; an all-industry 2026 median is about US$27). The plan's A$50–150 per lead is plausible to optimistic.</p>
+<div class="bars" id="bars"></div>
+<ul style="margin-top:14px">
+<li><b>Week 2:</b> tells you about delivery, click-through, form completion and how quickly leads are followed up. Not cost per lead.</li>
+<li><b>Week 4:</b> a rough cost per lead and share of qualified leads.</li>
+<li><b>Week 8:</b> keep, change or stop Meta as a channel. The ≤A$300 per qualified lead target looks realistic; ≤A$600 per review held is a stretch.</li>
+</ul>
+</div></section>
+
+<section class="band" id="creative"><div class="wrap">
+<h2>Creative fixes</h2>
+<p>The set is honest and consistent: problem-first hooks, the same offer everywhere, drawn screens labelled as sample data, no prices, savings claims or before/after images. Expected order, best to worst: A3 (orders from PDFs), A1 (landed margin), A2 (customers gone quiet), A5/A9 (Monday 7am), A8 (local), A4 (brokers, wrong audience on Meta).</p>
+<div class="cols">
+<div class="box"><h3>Must fix</h3><ul>
+<li><b>A5 and A9:</b> add "Drawn example · sample data" to the phone notifications (they show figures and a named customer with no label).</li>
+<li><b>A4:</b> "Business advisers since 2007" and "since 2007" in the image credit Qubik's history to Mosta. Use "From the team behind Qubik".</li>
+<li><b>A8 (all six):</b> "We're Brisbane business advisers…" has the same problem. Suggested: "We're the team behind Qubik, building AI, automation and dashboards for importers, wholesalers and manufacturers." Also check Larapinta (labelled "Brisbane", may be City of Logan).</li>
+</ul></div>
+<div class="box"><h3>Should fix</h3><ul>
+<li>Soften promises: "No new software" (A1) → "Usually no new software"; "on the systems you already use" → "connects to the systems you already use"; drop "Most businesses we speak to…".</li>
+<li>A2: the "$337k at risk" total row renders as a dark strip; remove it. Check the fictional customer names don't match real Australian businesses.</li>
+<li>A5/A9 draw phone lock-screen notifications, a medium risk under Meta's "non-existent functionality" rule. Watch its review; have a plain 4:5 version ready.</li>
+<li>A8's screen mentions "purchase orders drafted", which no copy offers; the "Sample data" label is tiny.</li>
+<li>A4 only suits people who visited the broker page; don't show it to all retargeting.</li>
+</ul></div>
+</div>
+<p class="note">Minor: small caption text at phone size (A1 densest); image buttons say "Book a free review" while the real button says "Learn more"; A9's logo sits in the bottom 20% that Reels covers. Held-back ads: A6's maths omits "× 46 weeks" in the copy; A7's headline is 43 characters.</p>
+</div></section>
+
+<section class="band" id="funnel" style="background:var(--card)"><div class="wrap">
+<h2>Funnel, tracking and compliance</h2>
+<div class="cols">
+<div class="box" style="background:var(--bg)"><h3>Lead form (version 2)</h3><ul>
+<li>Custom disclaimer: "By submitting, you agree Mosta Group AI may contact you by phone and email about your review." Plus an optional, unticked marketing checkbox.</li>
+<li>Conditional ending: under 10 staff get the calculator, not a review promise.</li>
+<li>Use Meta's prefilled Email and Company name fields; add "Something else" to "biggest cost"; consider dropping job title.</li>
+<li>Thank-you promise to match the plan (same business day), with a booking link if you have one.</li>
+</ul></div>
+<div class="box" style="background:var(--bg)"><h3>Lead handling</h3><ul>
+<li>Leads are captured safely in Leads Center (kept about 90 days); only the alert is missing.</li>
+<li>Zapier in a Mosta-owned account with 2FA, sending to a shared inbox plus Dominic, ideally through Outlook/Microsoft 365, with the ad and ad set names in each email.</li>
+<li>Until it's live: a named person checks Leads Center twice a day.</li>
+<li>Give Dominic lead access; check who "John" is on the access list.</li>
+</ul></div>
+<div class="box" style="background:var(--bg)"><h3>Privacy and tracking</h3><ul>
+<li>Privacy policy: add Facebook/Instagram lead forms, the Meta Pixel and retargeting, Zapier, and Meta as an overseas recipient.</li>
+<li>Pixel (website session): honour the existing opt-out with <code>fbq('consent','revoke')</code>; the banner should mention Meta retargeting.</li>
+<li>UTMs: use <code>{{site_source_name}}</code> so Instagram isn't labelled Facebook; add UTMs to the thank-you link.</li>
+<li>Website copy: "in person" (A8) vs "video or phone" (/free-review/); "fixed price" vs "where suitable"; confirm permission for the Qubik testimonial and the aviation case study.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="account"><div class="wrap">
+<h2>Account detail: clean build, three gaps</h2>
+<p>Account active, AUD, Brisbane time, card attached, A$600 limit, A$0 spent. 3 campaigns, 8 ad sets and 12 ads, all paused, no review feedback or issue flags, every ad on the right form with the same UTM tags, and the live setup matches the build record.</p>
+<ul>
+<li><b>Retargeting can't run yet:</b> all three audiences are below Meta's usable size, the Pixel has never fired, and custom-audience expansion is on, so it would mostly reach cold users.</li>
+<li><b>Test targeting isn't strict:</b> detailed-targeting expansion is on, so the interests × owners layering is only a suggestion.</li>
+<li><b>No exclusions:</b> people who have already enquired will keep seeing ads.</li>
+<li><b>A5 showing "Off":</b> through the API it's identical to the others (paused, creative active). Likely reviewed at publish; check it passes after switch-on.</li>
+<li><b>"1 additional task to review" under Locations:</b> not visible through the API; probably Meta's Australian financial-services question. Open it in Ads Manager and answer it; tell me if it asks anything else.</li>
+<li>Ads use a Page-backed Instagram identity (no Instagram account connected). The form shows 2 leads, both tests; exclude them from reporting.</li>
+</ul>
+</div></section>
+
+<section class="band pinkband" id="good"><div class="wrap">
+<h2>What's working</h2>
+<div class="cols">
+<ul>
+<li>Meta's role is right: a cheap, filtered test for owner-operated importers and wholesalers, with the hook and the form doing the filtering.</li>
+<li>Clean, documented build; everything paused; spending capped.</li>
+<li>Higher-intent lead form with qualifying questions; leads are captured.</li>
+</ul>
+<ul>
+<li>Honest creative: drawn screens with sample data, no invented results, one consistent offer.</li>
+<li>All eight landing pages load fast with clear calls to action.</li>
+<li>Strong problem-first hooks (A1–A3) in the buyer's own words.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="later"><div class="wrap">
+<h2>Can follow in weeks 1–3</h2>
+<ul>
+<li>Pixel live on the site, then retargeting from about week 3.</li>
+<li>Meta domain verification (GoDaddy TXT record).</li>
+<li>Instagram account connected to the Page; 4–6 Page posts so the Page doesn't look empty (1 follower today).</li>
+<li>Lead-quality loop: stages in Leads Center or a lead sheet from day one; later send stages back to Meta through the Conversions API.</li>
+<li>Dominic's videos (V1–V6) as new creative from week 2–3.</li>
+</ul>
+<p class="note">Detailed reports from each reviewer are in the repo under <code>paid-social/mosta/meta/review/</code> (01 account setup, 02 creatives, 03 strategy, 04 funnel, tracking and compliance).</p>
+</div></section>
+
+<script>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fixes=[
+["Launch Mon 12 Jan 2027, not now","The plan already says video views only 20 Dec–10 Jan; leads would sit uncalled over the shutdown and burn most of the A$600 limit.","You"],
+["Lead alerts working, tested end to end, with a named follow-up owner","Meta has no email alert for this Page. Zapier (developer) emails each lead; until then someone checks Leads Center twice a day.","Developer + you"],
+["Privacy policy names Meta lead forms, the Pixel, retargeting and Zapier","The form links to a policy that never mentions Meta. Should be checked by a privacy professional.","Website session"],
+["Lead form v2: contact consent wording, under-10 ending, easier fields","Supports calls and emails under the Spam Act and Do Not Call rules; stops promising reviews to businesses under 10 staff.","Claude"],
+["Creative fixes: sample-data label on A5/A9, remove 'since 2007' and 'Brisbane business advisers'","Breaks the plan's own honesty rules and credits Qubik's history to Mosta.","Claude"],
+["Merge ad sets: one prospecting (A$23), one local (A$5), retargeting paused","Eight ad sets on ~A$30/day can't learn; precinct ad sets would get a lead every 3–8 weeks.","Claude"],
+["Placements, exclusions and targeting expansion","Drop Audience Network and Messenger; exclude form submitters; switch off expansion so the filters hold.","Claude"],
+["Answer the Ads Manager 'Locations' task and add contact details","Unknown requirement on the ad sets; contact details get you rejection and billing notices.","You"],
+["Give Dominic lead access; check 'John' on the list","Dominic isn't on the lead access list yet.","You"]];
+document.getElementById('fixes').innerHTML=fixes.map((f,i)=>`<tr><td class="n">${i+1}</td><td><b>${esc(f[0])}</b></td><td>${esc(f[1])}</td><td class="own">${esc(f[2])}</td></tr>`).join('');
+const setup=[
+["Prospecting (Test)","A$23/day","Australia, 30–65; trade interests AND small-business owners or Page admins; Advantage+ audience off","A1, A2, A3 (A7 in reserve)","12 Jan"],
+["Local","A$5/day","Eagle Farm + Pinkenba 2 km pins (other five precincts paused in reserve)","A8 Eagle Farm","12 Jan (optional)"],
+["Retargeting","A$5/day","Website visitors, form openers, Page engagers; expansion off","A5 (and Dominic's video later)","When the Pixel has run 14+ days (about week 3)"]];
+document.getElementById('setupRows').innerHTML=setup.map(r=>`<tr>${r.map((c,i)=>`<td>${i==0?'<b>'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('');
+const steps=[
+["Before","Run the fix list; send a test lead with Meta's testing tool; brief whoever follows up. Don't launch with any blocker open."],
+["Day 0","Switch on Prospecting (and Local) at 8–9am Monday. Within 4 hours check delivery has started and nothing is rejected."],
+["Days 1–3","Daily check of spend, click-through and form opens. Call every lead within a business hour and log whether they qualify. No edits for 72 hours unless an ad is rejected."],
+["Days 4–5","First read per ad (3,000+ impressions each). Pause an ad if its click-through is below 0.5% while the best is 1%+, or its cost per form open is more than twice the best."],
+["Day 7","Scorecard: about A$190 spent, 1–4 leads expected. If 60%+ of the first five leads are unqualified, drop the Page-admins behaviour and the warehouse/freight interests, or the placement bringing the junk."],
+["Days 8–10","Swap in A7 for any paused ad. Any ad at A$300 spent with no leads: pause it."],
+["Day 14","Review (about A$390 spent). Go: cost per lead ≤A$150 with 1+ qualified and 70%+ contacted → raise the limit to A$1,500. Hold: A$150–250 → two more weeks unchanged. Rework: over A$250 with none qualified → change the hook or offer first."]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><div class="d">${esc(s[0])}</div><div>${esc(s[1])}</div></div>`).join('');
+const bars=[["Leads",15,35,"15–35"],["Qualified leads",5,12,"5–12"],["Reviews held",2,6,"2–6"]];
+const max=40;
+document.getElementById('bars').innerHTML=bars.map(b=>`<div class="bar"><span>${esc(b[0])}</span><span class="track"><span class="fill" style="left:${b[1]/max*100}%;width:${(b[2]-b[1])/max*100}%"></span></span><b>${esc(b[3])}</b></div>`).join('')+'<p class="note">Ranges over 8 weeks at about A$2,100–2,500 (strategy review estimate).</p>';
+}</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
