@@ -1,0 +1,11 @@
+[
+ {"n":"10","name":"A10 Q How do I use AI","image":"10-question-how-to-use-ai-4x5.png",
+  "message":"How do I actually use AI in my business?\n\nGood question, and the honest answer depends on how your business runs.\n\nWe'll spend 30 minutes looking at your orders, admin and reporting, and show you where AI would genuinely help and where it wouldn't.\n\nFree, for businesses with 10 to 100 staff.",
+  "headline":"Where AI fits in your business","description":"Free 30-minute review"},
+ {"n":"11","name":"A11 Q Too small for AI","image":"11-question-too-small-for-ai-4x5.png",
+  "message":"Is my business too small for AI?\n\nIf you've got 10 or more staff and someone's spending hours each week on admin, probably not.\n\nWe'll tell you honestly whether it's worth it. If it isn't, we'll say so. If it is, you'll see a working prototype before you commit to anything.\n\nFree 30-minute review.",
+  "headline":"Not too small to benefit","description":"Free review · no obligation"},
+ {"n":"12","name":"A12 Job nobody wants","image":"12-job-nobody-wants-4x5.png",
+  "message":"What's the job nobody in your office wants to do?\n\nEvery business has one. Typing orders off emails. Chasing the same invoices every week. Building the Monday report from three spreadsheets.\n\nTell us which one it is. We'll show you whether software can take it over, and build a working version on your own data before you decide anything.\n\nFree 30-minute review, for businesses with 10 to 100 staff.",
+  "headline":"Hand over the job nobody wants","description":"Free review · no obligation"}
+]

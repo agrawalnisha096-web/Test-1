@@ -146,6 +146,21 @@ tr.flag td { background: var(--bad-soft); }
 .kpi small { display: block; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .kpi b { display: block; font-size: 38px; margin-top: 4px; }
 .pin { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 600; color: var(--cyan); margin-top: 18px; }
+
+/* A10–A12: question-led and task-led ads (Dec 2026) */
+.srch { margin: 70px 72px 0; background: #fff; color: var(--ink); border-radius: 999px; display: flex; align-items: center; gap: 24px; padding: 40px 46px; font-size: 44px; font-weight: 600; box-shadow: 0 22px 60px rgba(4,10,28,.35); }
+.light .srch { border: 2px solid var(--line); box-shadow: 0 16px 44px rgba(22,38,77,.14); }
+.srch svg { flex: none; width: 52px; height: 52px; }
+.srch .cur { display: inline-block; width: 3px; height: 44px; background: var(--blue); margin-left: 4px; vertical-align: -8px; }
+.ans { margin: 80px 72px 0; font-size: 72px; font-weight: 700; letter-spacing: -.02em; line-height: 1.12; }
+.light .ans { color: var(--navy); }
+.ans span { color: var(--cyan); } .light .ans span { color: var(--blue); }
+.notes { margin: 56px 60px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 30px; }
+.note { background: #FFE58A; color: #3A2E00; border-radius: 6px; padding: 30px 26px; min-height: 236px; font-size: 33px; font-weight: 600; line-height: 1.25; box-shadow: 0 14px 30px rgba(22,38,77,.18); }
+.note:nth-child(1){transform:rotate(-2deg)} .note:nth-child(2){transform:rotate(1.5deg);background:#FFD6E0} .note:nth-child(3){transform:rotate(-1deg)}
+.note:nth-child(4){transform:rotate(1.2deg);background:#CFF3FA} .note:nth-child(5){transform:rotate(-1.8deg)} .note:nth-child(6){transform:rotate(2deg);background:#FFD6E0}
+#a10 .offer, #a11 .offer { margin-top: 64px; } #a10 .offer li, #a11 .offer li { font-size: 32px; margin: 12px 0; } #a10 .pad, #a11 .pad, #a12 .pad { padding-top: 84px; }
+.ask2 { margin: 56px 72px 0; font-size: 34px; font-weight: 500; line-height: 1.35; color: var(--text); }
 </style>
 </head>
 <body>
@@ -324,6 +339,45 @@ tr.flag td { background: var(--bad-soft); }
     <div class="how"><b>Free review</b><span class="arr">→</span>working prototype<span class="arr">→</span>then decide</div></div>
   <div class="spacer"></div>
   <div class="foot">LOGO<div class="tag">Brisbane-based, working<br>Australia-wide</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A10. Question: how do I use AI in my business -->
+<section class="ad pt dark" id="a10">
+  <div class="pad"><div class="eyebrow">For businesses with 10 to 100 staff</div></div>
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>how do I use AI in my business<i class="cur"></i></span></div>
+  <p class="ans">Good question. The honest answer <span>depends on how your business runs.</span></p>
+  <div class="offer"><h4>The free 30-minute review</h4><ul>
+    <li>We look at your orders, admin and reporting</li>
+    <li>Where AI would genuinely help, and where it wouldn't</li>
+    <li>A working prototype before you commit</li></ul></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">From the team<br>behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A11. Question: is my business too small for AI -->
+<section class="ad pt light" id="a11">
+  <div class="pad"><div class="eyebrow">A question we hear a lot</div></div>
+  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5BFF" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>is my business too small for AI<i class="cur"></i></span></div>
+  <p class="ans">If you've got <span>10 or more staff</span> and someone spends hours each week on admin, probably not.</p>
+  <div class="offer"><h4>The free 30-minute review</h4><ul>
+    <li>We tell you honestly whether it's worth it</li>
+    <li>If it isn't, we'll say so</li>
+    <li>If it is, you see a working prototype first</li></ul></div>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">From the team<br>behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- A12. Task: the job nobody wants -->
+<section class="ad pt light" id="a12">
+  <div class="pad"><div class="eyebrow">Every business has one</div>
+  <h1 class="h" style="font-size:74px">What's the job nobody in your office wants to do?</h1></div>
+  <div class="notes">
+    <div class="note">Type orders in off emails</div><div class="note">Chase the same invoices again</div><div class="note">Build the Monday report from 3 spreadsheets</div>
+    <div class="note">Re-key supplier invoices</div><div class="note">Answer the same customer emails</div><div class="note">Update the stock spreadsheet</div>
+  </div>
+  <p class="ask2">Tell us which one. We'll show you whether software can take it over, and build a working version on your own data before you decide anything.</p>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Free review · businesses<br>with 10 to 100 staff</div><div class="pill">Book a free review</div></div>
 </section>
 
 <!-- A9. Monday 7am, Stories/Reels 9:16 (top ~14% and bottom ~20% kept clear for the app's buttons) -->
