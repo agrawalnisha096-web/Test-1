@@ -2,7 +2,7 @@
 // Usage: node paid-social/mosta/src/render-automation.js
 const path = require('path');
 const { chromium } = require('playwright');
-const NAMES = { f1: 'f1-we-automate-repetitive-work-4x5' };
+const NAMES = { f1: 'f1-automate-your-business-tasks-4x5' };
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 2100 }, deviceScaleFactor: 1 });
