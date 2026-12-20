@@ -2,7 +2,7 @@
 // Usage: node paid-social/mosta/src/render-consult.js
 const path = require('path');
 const { chromium } = require('playwright');
-const NAMES = { d1: 'd1-ai-consultant-steps-4x5', d2: 'd2-business-people-build-ai-4x5', d3: 'd3-chat-who-to-ask-4x5', d4: 'd4-brisbane-ai-consultant-4x5' };
+const NAMES = { d1: 'd1-ai-consultant-steps-4x5', d1b: 'd1b-ai-development-company-steps-4x5', d2: 'd2-business-people-build-ai-4x5', d3: 'd3-chat-who-to-ask-4x5', d4: 'd4-brisbane-ai-consultant-4x5' };
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 2100 }, deviceScaleFactor: 1 });
