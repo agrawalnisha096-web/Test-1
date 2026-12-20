@@ -4,6 +4,7 @@ Branch: `micromem`. Client site: https://www.micromem.com
 
 | File | What it is | Date |
 |---|---|---|
+| `MicroMem-Search-AI-Visibility-Situation-and-Opportunity.pdf` | **Client-facing brief (5 pages):** situation, competitors, category opportunity, recommendation. Source HTML and render script in `source/` | Dec 20, 2026 |
 | `micromem-seo-aeo-audit.md` | Site audit (technical, content, AEO), competitor analysis (Derive, CDW and the real search competitors), answer-engine visibility test, prioritized recommendations | Dec 16, 2026 |
 | `micromem-category-seo-aeo-strategy.md` | Category-level strategy: how the market searches, vocabulary traps, who owns the category in AI answers, trends, eight plays, first 12 assets | Dec 19, 2026 |
 | `micromem-crawl-2026-12-16.csv` | Per-page crawl data for all 28 sitemap URLs | Dec 16, 2026 |

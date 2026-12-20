@@ -23,7 +23,7 @@
 5. **On the competitors:**
    - **Derive Technologies is the right name.** It's the closest direct competitor: NYC-based, healthcare-led, a Zebra and Barco partner, with an e-procurement portal. It's also well ahead on content and AEO.
    - **CDW is right for deals but wrong as an SEO benchmark.** It sells the same SKUs and holds the GPO contracts, but it wins search with millions of catalog pages. MicroMem shouldn't try to match that.
-   - **The competitors MicroMem actually meets in search change by product line:** MCPC and Derive (healthcare IT and Epic), SMG3Rx and EGI (clinical mobility and carts), IVCi, CrownTV and Connexient (AV, signage and wayfinding in NY), and RobotLAB and IVCi (cleaning robots). **IVCi is the one to watch.** It's a New York AV integrator that added cleaning robots in September 2025, so it overlaps **two** of MicroMem's four solution lines.
+   - **The competitors MicroMem actually meets in search change by product line:** MCPC and Derive (healthcare IT and Epic), SMG3Rx and EGI (clinical mobility and carts), IVCi, CrownTV and Connexient (AV, signage and wayfinding in NY), and RobotLAB and IVCi (cleaning robots). **IVCi is the one to watch.** It's a New York AV integrator that added cleaning robots in September 2025, so it's the only competitor found that overlaps both MicroMem's AV and robotics lines in New York (Derive overlaps the two healthcare-hardware lines instead).
 
 6. **Top five actions:**
    1. Fix the brand entity: Organization schema, consistent NAP, and directory cleanup.
@@ -230,7 +230,7 @@ These 14 queries ran through a web search tool on Dec 16, 2026 (US). They show w
 | **Clinical mobility (Zebra)** | **SMG3Rx** ("Clinical Mobility as a Platform", Zebra-based), Zebra itself, Derive | Zebra's own pages take most of the results; partners win with case studies. |
 | **Carts, workstations, hospital-grade hardware** | CDW, Connection, Staples (SKU queries); **EGI**, Capsa, Ergotron direct (solution queries) | Compete on solution queries only: "medical cart deployment", "Epic workstation standards". |
 | **AV, digital signage, wayfinding (NY)** | **IVCi** (Hauppauge, NY), **CrownTV** (682 URLs, NY healthcare signage location pages), **Connexient** (NYC, MediNav wayfinding), IDS Sign Systems, 22Miles, Mappedin, and **Captus Systems** (MicroMem's own) | MicroMem's signage page is 378 words up against location-page and content programmes. |
-| **Robotic facility automation** | **RobotLAB** (931 URLs, 336 posts), **IVCi** (KEENON cleaning robots since Sept 2025) | IVCi is the one competitor that overlaps **two** MicroMem lines (AV and robots) in New York. |
+| **Robotic facility automation** | **RobotLAB** (931 URLs, 336 posts), **IVCi** (KEENON cleaning robots since Sept 2025) | IVCi is the only competitor found that overlaps both MicroMem's AV and robotics lines in New York. |
 | **NYC public-sector / MWBE hardware** | Compulink (MBE, NYS OGS), BlackHawk Data, CDW-G | Only relevant if MicroMem sells to public-sector buyers. [Unverified relevance] |
 
 ### 6.5 Competitor matrix (summary)
