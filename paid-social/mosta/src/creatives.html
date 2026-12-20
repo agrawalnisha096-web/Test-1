@@ -238,6 +238,18 @@ tr.flag td { background: var(--bad-soft); }
 .ev.a { background: var(--amber-soft); color: var(--amber); border-left: 5px solid var(--amber); }
 .ev.g { background: var(--good-soft); color: var(--good); border-left: 5px solid var(--good); }
 .ev.t1 { height: 104px; } .ev.t2 { height: 150px; } .ev.t3 { height: 76px; }
+
+/* Consultant theme (Dec 2026) */
+.steps { margin: 44px 72px 0; display: flex; flex-direction: column; gap: 16px; }
+.steps > div { display: grid; grid-template-columns: 70px 1fr; gap: 22px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 22px; padding: 22px 26px; }
+.dark .steps > div { background: rgba(255,255,255,.07); border-color: rgba(25,200,232,.35); }
+.steps i { font-style: normal; width: 70px; height: 70px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 32px; font-weight: 700; display: grid; place-items: center; }
+.steps b { display: block; font-size: 32px; color: var(--navy); } .dark .steps b { color: #fff; }
+.steps span { font-size: 25px; color: var(--text); font-weight: 500; } .dark .steps span { color: #C9D3EA; }
+.hero { margin: 40px 72px 0; font-size: 96px; font-weight: 700; letter-spacing: -.03em; line-height: 1.02; }
+.light .hero { color: var(--navy); } .hero span { color: var(--cyan); } .light .hero span { color: var(--blue); }
+.loc { margin: 40px 72px 0; display: flex; align-items: center; gap: 22px; font-size: 30px; font-weight: 600; }
+.loc svg { width: 54px; height: 54px; flex: none; }
 </style>
 </head>
 <body>
@@ -658,6 +670,65 @@ tr.flag td { background: var(--bad-soft); }
   </div>
   <p class="cap" style="color:var(--muted);opacity:1">Illustration</p>
   <p class="punch" style="margin-top:24px;font-size:72px">Give the boring bits <span>to AI.</span></p>
+  <div class="spacer"></div>
+  <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- D1. Looking for an AI consultant: how the review works -->
+<section class="ad pt light" id="d1">
+  <div class="pad"><div class="eyebrow">For businesses with 10 to 100 staff</div></div>
+  <p class="hero">Looking for an <span>AI consultant?</span></p>
+  <div class="steps">
+    <div><i>1</i><div><b>Free 30-minute review</b><span>By video or phone. You tell us how the business runs.</span></div></div>
+    <div><i>2</i><div><b>We find the jobs worth handing to AI</b><span>And tell you straight if it's not worth it.</span></div></div>
+    <div><i>3</i><div><b>See it working first</b><span>A working version on your own data before you commit.</span></div></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- D2. AI agency that understands business -->
+<section class="ad pt dark" id="d2">
+  <div class="pad"><div class="eyebrow">Need an AI agency?</div></div>
+  <p class="hero" style="font-size:88px">Business people <span>who build AI.</span></p>
+  <p class="sub2" style="margin-top:30px;font-size:34px">From the team behind Qubik. We've helped Australian businesses run better since 2007. Now we build AI that fits how you work.</p>
+  <div class="offer" style="margin-top:40px"><h4>Why talk to us</h4><ul>
+    <li>We work with any AI tool, so we recommend what's right for you</li>
+    <li>We don't sell software</li>
+    <li>Free 30-minute review, by video or phone</li></ul></div>
+  <div class="spacer"></div>
+  <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- D3. Chat: who do we talk to about AI? (illustration) -->
+<section class="ad pt light" id="d3">
+  <div class="pad"><div class="eyebrow">Sound familiar?</div></div>
+  <div class="chat">
+    <div class="top"><div class="av">AL</div><div><b>Alex (Business partner)</b><span>Illustration</span></div></div>
+    <div class="body">
+      <div class="bub out">We really need to look at AI. Do you know anyone?</div>
+      <div class="bub in">Not really. Everyone I've talked to just wants to sell us their software</div>
+      <div class="bub out">I just want someone to tell us what's actually worth doing</div>
+    </div>
+  </div>
+  <p class="punch" style="font-size:70px">Talk to an AI consultant <span>who works with any tool.</span></p>
+  <div class="spacer"></div>
+  <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- D4. Brisbane AI consultant (for local ad sets) -->
+<section class="ad pt dark" id="d4">
+  <div class="pad"><div class="eyebrow">Brisbane businesses</div></div>
+  <p class="hero">Looking for an AI consultant <span>in Brisbane?</span></p>
+  <div class="loc"><svg viewBox="0 0 24 24" fill="#19C8E8"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>10 Eagle Street, Brisbane. Working Australia-wide.</div>
+  <div class="offer" style="margin-top:40px"><h4>The free 30-minute review</h4><ul>
+    <li>We look at your orders, admin and reporting</li>
+    <li>Where AI would genuinely help, and where it wouldn't</li>
+    <li>A working version before you commit</li></ul></div>
   <div class="spacer"></div>
   <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
   <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
