@@ -1,4 +1,4 @@
-# 20 Dec 2026: add D1 "AI consultant", D1b "AI development company", E1 and E2 (AI agents) to the Prospecting ad set (s_test), form v3.
+# 20 Dec 2026: add D1 "AI consultant", D1b "AI development company", E1 and E2 (AI agents) and F1 (automation) to the Prospecting ad set (s_test), form v3.
 # Requested by the user via the website session; nothing else is paused or changed (budget, A$200 limit, 23 Dec end unchanged).
 import sys,os,time,base64; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
@@ -12,10 +12,13 @@ E1=("Looking for someone to build AI agents for your business?\n\nAn AI agent do
     "We're the team behind Qubik, now building AI for Australian businesses with 10 to 100 staff. Free 30-minute review by video or phone.")
 E2=("Could an AI agent do your order entry? Probably. The hard part is finding someone to build it properly.\n\nTell us the job. In a free "
     "30-minute review we'll tell you straight whether it's worth it and, where it suits, show you one working with sample data before you commit.")
+F1=("Want to automate your business tasks?\n\nData entry, invoices, orders, reports, follow-ups. We set up AI automation that does them "
+    "for you, connected to the software you already use.\n\nFree 30-minute review by video or phone.")
 P=[("d1","d1-ai-consultant-steps-4x5.png","Prospecting | D1 AI consultant | v5",msg("AI consultant"),"Talk to an AI consultant"),
    ("d1b","d1b-ai-development-company-steps-4x5.png","Prospecting | D1b AI development company | v5",msg("AI development company"),"Talk to an AI development company"),
    ("e1","e1-ai-agents-what-they-do-4x5.png","Prospecting | E1 AI agents what they do | v5",E1,"AI agents, built for your business"),
-   ("e2","e2-chat-ai-agent-4x5.png","Prospecting | E2 Chat AI agent | v5",E2,"We build AI agents")]
+   ("e2","e2-chat-ai-agent-4x5.png","Prospecting | E2 Chat AI agent | v5",E2,"We build AI agents"),
+   ("f1","f1-automate-your-business-tasks-4x5.png","Prospecting | F1 Automate your business tasks | v5",F1,"Automate your business tasks")]
 for n,f,name,text,hl in P:
     ik,ck,ak="img5_"+n,"cr5_"+n,"ad5_"+n
     if not state.get(ik):
