@@ -168,7 +168,7 @@ tr.flag td { background: var(--bad-soft); }
 .ask2 { margin: 56px 72px 0; font-size: 34px; font-weight: 500; line-height: 1.35; color: var(--text); }
 
 /* Format tests (Dec 2026): chat, without/with split, big statement, get/don't get */
-.chat { margin: 44px 72px 0; background: #fff; border-radius: 28px; box-shadow: 0 20px 50px rgba(22,38,77,.14); border: 1px solid var(--line); overflow: hidden; }
+.chat { flex: none; margin: 44px 72px 0; background: #fff; border-radius: 28px; box-shadow: 0 20px 50px rgba(22,38,77,.14); border: 1px solid var(--line); overflow: hidden; }
 .chat .top { display: flex; align-items: center; gap: 18px; padding: 22px 30px; border-bottom: 1px solid var(--line); background: var(--soft); }
 .chat .av { width: 58px; height: 58px; border-radius: 50%; background: #C9D3EA; color: var(--navy); font-weight: 700; font-size: 24px; display: grid; place-items: center; }
 .chat .top b { font-size: 26px; } .chat .top span { display: block; font-size: 18px; color: var(--muted); font-weight: 500; }
@@ -202,6 +202,42 @@ tr.flag td { background: var(--bad-soft); }
 .gd .yes li::before { content: '✓'; position: absolute; left: 0; top: 8px; width: 36px; height: 36px; border-radius: 50%; background: var(--cyan); color: var(--navy-900); font-size: 22px; font-weight: 700; display: grid; place-items: center; }
 .gd .no li { color: #B5BFD6; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
 .gd .no li::before { content: '✕'; position: absolute; left: 0; top: 8px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.1); color: #9AA6C2; font-size: 20px; font-weight: 700; display: grid; place-items: center; }
+
+/* Round 2 formats (Dec 2026) */
+.who { font-size: 18px; font-weight: 700; color: var(--muted); margin: 6px 0 -8px 10px; }
+.av.grp { background: var(--tint); color: var(--blue); }
+.inbox { flex: none; margin: 40px 72px 0; background: #fff; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(22,38,77,.14); overflow: hidden; }
+.inbox .top { display: flex; align-items: baseline; gap: 16px; padding: 22px 30px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.inbox .top b { font-size: 28px; } .inbox .top span { font-size: 20px; color: var(--blue); font-weight: 700; }
+.mrow { display: grid; grid-template-columns: 18px 1fr auto; gap: 16px; align-items: center; padding: 17px 30px; border-top: 1px solid var(--line); }
+.mrow:first-of-type { border-top: 0; }
+.mrow i { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); }
+.mrow b { display: block; font-size: 22px; } .mrow span { font-size: 21px; color: var(--text); }
+.mrow em { font-style: normal; font-size: 18px; color: var(--muted); font-weight: 600; }
+.mrow.fade { opacity: .45; }
+.lock { text-align: center; margin-top: 70px; }
+.lock .clk { font-size: 150px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.lock .dt { font-size: 28px; font-weight: 500; opacity: .8; margin-top: 8px; }
+.ntf { margin: 0 72px; display: flex; flex-direction: column; gap: 14px; margin-top: 48px; }
+.ntf > div { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.12); border-radius: 26px; padding: 20px 26px; display: grid; grid-template-columns: 52px 1fr auto; gap: 18px; align-items: center; }
+.ntf .ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 26px; font-weight: 700; color: #fff; }
+.ntf b { display: block; font-size: 22px; } .ntf span { font-size: 23px; opacity: .85; }
+.ntf em { font-style: normal; font-size: 17px; opacity: .6; align-self: start; }
+.wanted { margin: 50px 72px 0; background: #FFFDF7; border: 3px solid var(--navy); border-radius: 8px; padding: 40px 44px 34px; position: relative; box-shadow: 10px 10px 0 var(--navy); }
+.wanted .w1 { font-size: 26px; font-weight: 700; letter-spacing: .3em; color: var(--bad); }
+.wanted h2 { font-size: 66px; font-weight: 700; letter-spacing: -.02em; color: var(--navy); margin: 6px 0 18px; line-height: 1.05; }
+.wanted li { list-style: none; font-size: 30px; font-weight: 500; color: var(--text); padding: 9px 0 9px 34px; position: relative; border-top: 1px dashed #CCD3E2; }
+.wanted li::before { content: '–'; position: absolute; left: 0; color: var(--navy); font-weight: 700; }
+.wanted .hrs { margin-top: 18px; font-size: 26px; font-weight: 700; color: var(--navy); }
+.stamp { position: absolute; right: 34px; top: 34px; transform: rotate(8deg); border: 4px solid var(--blue); color: var(--blue); border-radius: 12px; padding: 10px 20px; font-size: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: rgba(255,255,255,.85); }
+.cal { margin: 40px 72px 0; background: #fff; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(22,38,77,.14); padding: 20px; display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; }
+.cal h6 { font-size: 22px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; text-align: center; padding-bottom: 6px; }
+.cal .col { display: flex; flex-direction: column; gap: 8px; }
+.ev { border-radius: 10px; padding: 12px 12px; font-size: 21px; font-weight: 600; line-height: 1.2; }
+.ev.o { background: var(--bad-soft); color: var(--bad); border-left: 5px solid var(--bad); }
+.ev.a { background: var(--amber-soft); color: var(--amber); border-left: 5px solid var(--amber); }
+.ev.g { background: var(--good-soft); color: var(--good); border-left: 5px solid var(--good); }
+.ev.t1 { height: 104px; } .ev.t2 { height: 150px; } .ev.t3 { height: 76px; }
 </style>
 </head>
 <body>
@@ -520,6 +556,108 @@ tr.flag td { background: var(--bad-soft); }
       <li>Locked into one software company</li>
       <li>Jargon</li></ul></div>
   </div>
+  <div class="spacer"></div>
+  <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- C1. Chat: owner and bookkeeper (illustration) -->
+<section class="ad pt light" id="c1">
+  <div class="pad"><div class="eyebrow">Month end, again</div></div>
+  <div class="chat">
+    <div class="top"><div class="av">JO</div><div><b>Jo (Bookkeeper)</b><span>Illustration</span></div></div>
+    <div class="body">
+      <div class="time">Thursday 4:47 pm</div>
+      <div class="bub out">How did we go last month?</div>
+      <div class="bub in">Still entering supplier bills. Should have numbers next week</div>
+      <div class="bub out">Next week??</div>
+    </div>
+  </div>
+  <p class="punch">Your numbers shouldn't <span>take a week.</span></p>
+  <p class="sub2">AI reads your supplier bills and enters them into Xero or MYOB. Your bookkeeper just checks.</p>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- C2. Team group chat: same customer questions (illustration) -->
+<section class="ad pt light" id="c2">
+  <div class="pad"><div class="eyebrow">Every day, same questions</div></div>
+  <div class="chat">
+    <div class="top"><div class="av grp">WH</div><div><b>Warehouse team</b><span>Illustration</span></div></div>
+    <div class="body">
+      <div class="who">Priya</div><div class="bub in">Another customer asking where their order is</div>
+      <div class="who">Ben</div><div class="bub in">That's the 9th today</div>
+      <div class="who">Priya</div><div class="bub in">Can someone answer the ones in the inbox? I'm on the forklift</div>
+    </div>
+  </div>
+  <p class="punch">Let your own AI <span>answer the easy ones.</span></p>
+  <p class="sub2">It knows your products, prices and orders. Tricky questions still come to your team.</p>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- C3. Inbox full of order emails (sample data) -->
+<section class="ad pt light" id="c3">
+  <div class="pad"><div class="eyebrow">Monday morning</div></div>
+  <div class="inbox">
+    <div class="top"><b>Orders inbox</b><span>38 unread</span></div>
+    <div class="mrow"><i></i><div><b>Harbour Foods</b><span>New order, PO 4471 (PDF attached)</span></div><em>7:58</em></div>
+    <div class="mrow"><i></i><div><b>Westside Hardware</b><span>Re: order for this week, 3 changes</span></div><em>7:41</em></div>
+    <div class="mrow"><i></i><div><b>K. Nguyen</b><span>Order attached, please confirm</span></div><em>7:12</em></div>
+    <div class="mrow"><i></i><div><b>Coastal Cafe Group</b><span>Weekly order, 4 sites</span></div><em>Sun</em></div>
+    <div class="mrow"><i></i><div><b>Riverside Supply</b><span>PO 88213, urgent</span></div><em>Sun</em></div>
+    <div class="mrow fade"><i></i><div><b>+ 33 more</b><span>Sample data</span></div><em></em></div>
+  </div>
+  <p class="punch" style="font-size:72px">Someone has to type all these in. <span>Or no one does.</span></p>
+  <p class="sub2">We build AI that reads order emails and PDFs and enters them in your system. Your team just checks.</p>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- C4. Phone lock screen notifications (sample) -->
+<section class="ad pt dark" id="c4">
+  <div class="lock"><div class="clk">8:12</div><div class="dt">Monday</div></div>
+  <div class="ntf">
+    <div><div class="ic" style="background:#2F5BFF">@</div><div><b>Orders inbox</b><span>38 new order emails</span></div><em>now</em></div>
+    <div><div class="ic" style="background:#B45309">$</div><div><b>Accounts</b><span>14 invoices overdue, need chasing</span></div><em>8:05</em></div>
+    <div><div class="ic" style="background:#15803D">S</div><div><b>Sam</b><span>The weekly report will be late, sorry</span></div><em>7:50</em></div>
+    <div><div class="ic" style="background:#D14343">?</div><div><b>Website chat</b><span>6 customers waiting</span></div><em>7:31</em></div>
+  </div>
+  <p class="punch" style="color:#fff;margin-top:60px">What if these <span style="color:var(--cyan)">sorted themselves out?</span></p>
+  <p class="sub2">We build AI for Australian businesses with 10 to 100 staff. Free 30-minute review.</p>
+  <div class="spacer"></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- C5. Job ad: the role nobody wants -->
+<section class="ad pt light" id="c5">
+  <div class="pad"><div class="eyebrow">AI agents, explained simply</div></div>
+  <div class="wanted">
+    <div class="w1">Position vacant</div>
+    <h2>Office all-rounder</h2>
+    <ul><li>Type in orders from emails and PDFs</li><li>Chase unpaid invoices</li><li>Enter supplier bills</li><li>Answer the same customer questions</li></ul>
+    <div class="hrs">Hours: nights, weekends, public holidays.</div>
+    <div class="stamp">Or we build it</div>
+  </div>
+  <p class="sub2" style="margin-top:56px;font-size:34px;color:var(--navy);font-weight:600">That's what an AI agent is: software that does the repetitive jobs, so your people do the rest.</p>
+  <div class="spacer"></div>
+  <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
+  <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
+</section>
+
+<!-- C6. Calendar: where the week goes (illustration) -->
+<section class="ad pt light" id="c6">
+  <div class="pad"><div class="eyebrow">Your team's week</div>
+  <h1 class="h" style="font-size:70px">Where does the week go?</h1></div>
+  <div class="cal">
+    <div class="col"><h6>Mon</h6><div class="ev o t2">Type in weekend orders</div><div class="ev a t2">Build weekly report</div><div class="ev o t3">Customer emails</div></div>
+    <div class="col"><h6>Tue</h6><div class="ev o t1">Type in orders</div><div class="ev a t2">Chase invoices</div><div class="ev o t1">Customer emails</div></div>
+    <div class="col"><h6>Wed</h6><div class="ev o t1">Type in orders</div><div class="ev a t2">Enter supplier bills</div><div class="ev o t1">Customer emails</div></div>
+    <div class="col"><h6>Thu</h6><div class="ev o t1">Type in orders</div><div class="ev a t2">Chase invoices</div><div class="ev o t1">Customer emails</div></div>
+    <div class="col"><h6>Fri</h6><div class="ev o t1">Type in orders</div><div class="ev a t1">Update stock sheet</div><div class="ev o t3">Customer emails</div><div class="ev g t3">Grow the business</div></div>
+  </div>
+  <p class="cap" style="color:var(--muted);opacity:1">Illustration</p>
+  <p class="punch" style="margin-top:24px;font-size:72px">Give the boring bits <span>to AI.</span></p>
   <div class="spacer"></div>
   <div class="proof"><div><b>Since 2007</b>Helping Australian businesses</div><div><b>Since 2013</b>Xero partner</div><div><b>Free</b>30-minute review, video or phone</div></div>
   <div class="foot">LOGO<div class="tag">Australian AI team<br>From the team behind Qubik</div><div class="pill">Book a free review</div></div>
