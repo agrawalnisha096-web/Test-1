@@ -1,8 +1,8 @@
 # Akhanda Yoga Institute (akhandayoga.com): SEO / AEO scoping and market opportunity
 
-**Prepared:** 21 December 2026 · **Scope:** pre-engagement scoping (no Search Console, analytics or keyword-tool access yet)
-**Evidence base:** a live crawl of all 39 sitemap URLs plus robots.txt, sitemap.xml and response headers (21 Dec 2026), status checks on 30+ legacy and linked URLs, and Google search results for the site and for the niche's main queries.
-**Confidence labels:** **[Verified]** = checked directly on the live site today · **[Inferred]** = a reasoned conclusion from verified facts · **[Unverified]** = needs client data (GSC, GA4, keyword tool) to confirm.
+**Prepared:** 21 December 2026 · **Scope:** pre-engagement scoping (keyword and ranking data from DataForSEO; no Search Console or analytics access yet)
+**Evidence base:** a live crawl of all 39 sitemap URLs plus robots.txt, sitemap.xml and response headers (21 Dec 2026), status checks on 30+ legacy and linked URLs, Google search results for the site and the niche's main queries, and **DataForSEO** data: ranked keywords for 4 markets, Google Ads volumes for 73 niche keywords (US + worldwide), keyword difficulty, competitor domains and traffic estimates, and live Google SERPs for 18 queries in the US and India.
+**Confidence labels:** **[Verified]** = checked directly on the live site today · **[Inferred]** = a reasoned conclusion from verified facts · **[Unverified]** = needs client data (GSC, GA4) to confirm.
 
 ---
 
@@ -10,16 +10,17 @@
 
 Akhanda Yoga has an unusually strong asset for this niche: a living lineage teacher (Dr. Yogrishi Vishvketu) with outside credentials, two ashrams near Rishikesh, a full ladder of offers (online membership → 200/300-hr YTT → Classical Kundalini and Pranayama trainings → retreats → 1:1 mentorship), and course pages long enough (2,000–4,600 words) to compete. The site is a new Next.js build that renders server-side and has a sensible base of structured data.
 
-As far as I can tell from outside, organic search is leaking through four holes:
+The site's organic footprint today is very small: **36 ranking keywords and ~46 estimated visits a month in the US**, and no teacher-training, Kundalini or pranayama keyword in the top 20 in any market (DataForSEO, §5.1). Organic search is leaking through five holes:
 
 1. **The platform migration dropped its redirects.** Google still indexes, and ranks, old Shopify-era URLs (`/pages/ashram-online`, `/pages/classical-kundalini-yoga-teacher-training`, `/pages/yoga-faculty`, `/faculty/*`, `/ayo`, `/credits`, `/series-workshops`). Every one I tested returns **404**. Their link equity and rankings are being thrown away. **[Verified: 404s and presence in Google results]**
 2. **The blog doesn't exist to search engines.** `/blogs` renders zero posts in its HTML (they load client-side from `api.akhandayoga.com`). No post is in the sitemap. Any `/blogs/<anything>` URL returns **HTTP 200 "Story Not Found"**, which is a soft 404. A `site:` search finds no blog posts. That leaves no informational content for Google or AI engines to cite. **[Verified: rendering, sitemap, soft 404 · Inferred: posts not indexed]**
 3. **Enrolment and navigation links are broken.** Nine internal links on live pages point to 404s, including the **enrol link on the 200-hour YTT page** (`/ytt-200/enroll`). **[Verified]**
-4. **The templates are generating weak snippets.** On 16 course and product pages the meta description is the first 160 characters of body copy, with words fused together ("Teachings**With**", "INDIA**Join**") and a literal `&nbsp;` in the text. The 300-hour YTT page's title and H1 are its URL slug. **[Verified]**
+4. **The brand is split across domains.** On the live "akhanda yoga" and "yogrishi vishvketu" searches, Google shows akhandayogaonline.com and a Kajabi store, not akhandayoga.com (T9). **[Verified]**
+5. **The templates are generating weak snippets.** On 16 course and product pages the meta description is the first 160 characters of body copy, with words fused together ("Teachings**With**", "INDIA**Join**") and a literal `&nbsp;` in the text. The 300-hour YTT page's title and H1 are its URL slug. **[Verified]**
 
-The market is crowded at the head ("200 hour yoga teacher training Rishikesh" is a wall of BookRetreats / BookYogaRetreats listings and hundreds of local schools), but Akhanda's differentiators sit in **less contested, higher-intent pockets**: *Classical* Kundalini (as distinct from the Yogi Bhajan / 3HO lineage), a pranayama specialism, a jungle ashram near Rishikesh, festival-dated retreats (Holi, New Year), and an "online ashram" membership. That's where I'd start. **[Inferred from SERP composition; search volumes still need a keyword tool]**
+The market is crowded at the head ("200 hour yoga teacher training Rishikesh" is a wall of BookRetreats / BookYogaRetreats listings and hundreds of local schools), but Akhanda's differentiators sit in **less contested, higher-intent pockets**: Kundalini teacher training from a classical lineage, a pranayama specialism, ashram stays near Rishikesh, and a teachings library on topics the founder is uniquely qualified to write about. DataForSEO confirms the opening. Almost every teacher-training and retreat term has **keyword difficulty under 10**. The teachings cluster (kundalini awakening, types of pranayama, agnihotra) adds ~48,000 low-difficulty searches a month worldwide. Sizing works out to roughly **~1,700–5,000 visits a month** against ~230 today, as opportunity, not forecast (§5.4). One correction: "Classical Kundalini" itself has no search volume. It's the message on the page, while "kundalini yoga teacher training" is the keyword. **[Verified: volumes and difficulty · Inferred: sizing]**
 
-**The first 30 days are mostly repair, not new content:** a 301 redirect map, a crawlable blog, fixed links and fixed templates. These are low-cost engineering fixes that recover existing equity before anything new is built.
+**The first 30 days are mostly repair, not new content:** a 301 redirect map, a crawlable blog, fixed links and templates, and a decision on the brand domains. These are low-cost engineering fixes that recover existing equity before anything new is built.
 
 ---
 
@@ -104,8 +105,12 @@ robots.txt is Cloudflare-managed and blocks GPTBot, ClaudeBot, Google-Extended, 
 - **My recommendation:** a deliberate decision with the founder. If brand recall in AI assistants matters more than training-data control, allow Google-Extended, Applebot-Extended and GPTBot on marketing pages and keep Ashram Online content out. **[Judgment call]**
 - No `/llms.txt`. It's low priority and experimental, but cheap to add.
 
-### T9. Booking split across domains. Severity: low/medium
-Retreat Guru hosts Anand Prakash bookings at `akhanda-anand-prakash-yoga-retreats.secure.retreat.guru`, and its programme pages rank for the Kundalini TTC query alongside the old `/pages/` URL. **[Verified]** Make sure the akhandayoga.com page is the canonical description of each programme and that the Retreat Guru listing links back.
+### T9. Brand split across domains. Severity: high
+Akhanda runs at least four public web properties: **akhandayoga.com** (main site), **akhandayogaonline.com** (the on-demand class library, its own canonical, 26 US ranking keywords), **akhandayogainstitute.mykajabi.com** (a Kajabi store) and a Retreat Guru booking subdomain. In live Google results on 21 Dec for **"akhanda yoga"** and **"yogrishi vishvketu"**, the Akhanda results came from akhandayogaonline.com and the Kajabi store, and **akhandayoga.com wasn't in the top 30**. **[Verified]** Each domain builds authority separately, and an AI engine sees four partial "Akhanda" entities instead of one.
+
+**Evaluate, then decide:** either fold the class library into akhandayoga.com (e.g. `/online/…`) with 301s, or keep it separate and tie the domains together with a clear one-way hierarchy (Organization `sameAs`, cross-links, one "official site"). Retire or `noindex` the Kajabi storefront if the akhandayoga.com store replaces it. This is a business and platform decision, so it needs the client's input.
+
+Retreat Guru also hosts Anand Prakash bookings Anand Prakash bookings at `akhanda-anand-prakash-yoga-retreats.secure.retreat.guru`, and its programme pages rank for the Kundalini TTC query alongside the old `/pages/` URL. **[Verified]** Make sure the akhandayoga.com page is the canonical description of each programme and that the Retreat Guru listing links back.
 
 ---
 
@@ -124,31 +129,59 @@ Retreat Guru hosts Anand Prakash bookings at `akhanda-anand-prakash-yoga-retreat
 
 ## 5. Market and niche opportunity
 
-### 5.1 Market context (directional only)
-Third-party market-size reports disagree by close to 10× (e.g. yoga teacher training: $1.6B for 2026 per Stratistics MRC vs $12.8B for 2025 per Marketintelo, which also puts a separate "YTT travel" segment at $11.6B). Use them for direction, not sizing. The common thread is that India and Asia-Pacific hold the largest share and destination training is a large slice. **[Verified that the reports say this; the figures themselves are Unverified]**
+### 5.1 Where Akhanda stands today (DataForSEO, 21 Dec 2026)
+| Market | Keywords akhandayoga.com ranks for (top 100) | Estimated organic visits / month | Top-10 rankings | Label |
+|---|---|---|---|---|
+| United States | 36 | ~46 | 9 (mostly brand + "anand prakash yoga ashram") | Verified (DataForSEO Labs) |
+| United Kingdom | 17 | ~2 | 1 | Verified |
+| Canada | 6 | ~9 | 2 | Verified |
+| India | 38 | ~170* | 2 ("anand prakash ashram / yoga ashram") | Verified |
 
-### 5.2 How the search results look
-| Query family (examples) | Who ranks today | Akhanda's position | Read |
-|---|---|---|---|
-| **200-hr YTT Rishikesh** ("200 hour yoga teacher training rishikesh", "+ 2027", "+ month") | BookRetreats month/style pages dominate; BookYogaRetreats; hundreds of local schools. | Not seen on page 1 in my checks. | **Red ocean.** Win through aggregator listings and reviews, not the head term on your own site. |
-| **Classical Kundalini TTC** ("classical kundalini yoga teacher training india") | Retreat Guru (Akhanda's own listing), **Akhanda's legacy `/pages/` URL (now 404)**, BookYogaRetreats, SikhNet (3HO lineage). | **Already ranking, on a dead URL.** | **Best near-term win.** Few schools own "classical" Kundalini as distinct from 3HO. |
-| **300-hr / advanced YTT India / Himalayas** | BookRetreats; Himalayan Institute (US); Retreat Guru. | Not seen. | Medium. Differentiate on "apprenticeship with a living master" and RYT-500 pathway. |
-| **Pranayama teacher training / certification** | Udemy, Yoga Medicine (18 hr, $495), Online Yoga School (50 hr), My Vinyasa Practice (20 CEU), Kripalu. | Not seen. | **Underserved at depth.** Competitors are 18–50 hr CE courses; Akhanda runs 14-day in-person immersions (Foundations + Mastery). |
-| **Ashram stay Rishikesh** ("best yoga ashram in rishikesh to stay") | TravelTriangle, Tripoto, IndianHoliday listicles; BookRetreats; Parmarth Niketan, Sivananda. | Not seen. | Earned placement in listicles + a strong ashram page with LodgingBusiness schema. |
-| **Seasonal/experience retreats** (Holi retreat India, New Year yoga retreat India, silent retreat India, Ayurveda treatment Rishikesh) | Aggregators and travel blogs; little school-owned content. | Pages exist (Holi, New Year 2027, Silent, Ayurveda) but titles and descriptions are weak (T4). | **Quick wins** once the templates are fixed. Dated, specific, low competition. |
-| **Online ashram / live online classes with an Indian teacher** | Sivananda Online ($79/mo), Himalayan Institute membership, Ananda India, Rishikesh Yogkulam, Kaivalyadhama, Yoga International. | Legacy `/pages/ashram-online` still surfaces (404). | **Category to define.** "Ashram Online" is a distinctive, ownable name; 800+ classes and a free trial are strong proof points. |
-| **Founder / brand** ("Yogrishi Vishvketu", "Vishva-ji", "Akhanda Yoga") | Akhanda pages plus Yoga Alliance, Kripalu, Retreat Guru, Simon & Schuster. | Owns the brand SERP, partly through 404ing legacy URLs. | Protect it: redirects, Person schema, `sameAs`, Wikidata. |
+\*India's raw figure is ~7,300, but ~7,100 of it is "akhanda 2", a Telugu film that shares the name. I've excluded it.
 
-**[Verified: who appears in Google results, 21 Dec 2026, US results · Unverified: search volumes and Akhanda's actual positions; both need GSC and a keyword tool]**
+**What this means:**
+- **No teacher-training, Kundalini or pranayama keyword ranks in the top 20 in any market.** The best training ranking is "yoga teacher training in india rishikesh" at **#50** in Canada. The visibility the site has comes from the ashram name and generic "Rishikesh ashram / yoga retreat" terms at positions 12–35. **[Verified]**
+- **A URL that isn't in the sitemap does much of the work:** `/primary-retreat` (live, returns 200) ranks for "india ashram rishikesh" (#12 US), "yoga ashram india" (#12 US) and seven retreat terms. It isn't in the sitemap and nothing links to it. **[Verified]**
+- **The brand is split across three domains.** In live Google results for **"akhanda yoga"** and **"yogrishi vishvketu"**, the Akhanda results come from **akhandayogaonline.com** (the class-library site, with its own canonical) and **akhandayogainstitute.mykajabi.com** (a Kajabi store). In those two pulls **akhandayoga.com did not appear in the top 30.** DataForSEO's index still had it at #1–3 for "akhanda yoga". akhandayogaonline.com ranks for 26 US keywords on its own (e.g. "5 koshas yoga" #9, "yoga kundalini tantra" #15). **[Verified: SERP pulls · Inferred: the main domain is losing its own brand SERP]**
 
-### 5.3 Where I'd focus (opportunity, not forecast)
-1. **Recover what already ranks:** legacy-URL equity, the Classical Kundalini TTC term, the founder and brand SERP. Lowest effort, fastest payback.
-2. **Own the "Classical" niches:** Classical Kundalini (a clear, respectful explainer of how it differs from 3HO Kundalini, with lineage, safety and gradual awakening) and pranayama as a teachable specialism. These are topics where an AI engine needs a source and few credible ones exist. **[Inferred]**
-3. **Win the money terms off-site:** BookRetreats, BookYogaRetreats and Retreat Guru own the "200 hour YTT Rishikesh" results. A complete, review-rich listing on each is worth more than another on-site page. Reviews must be solicited honestly from real graduates; no incentives, per platform rules.
-4. **Make course pages AI-extractable:** a fixed "key facts" block at the top of every programme (dates, price, location, accreditation, level, prerequisites, accommodation, meals, daily schedule) plus current CourseInstance + Offer schema.
-5. **Build the online-ashram category:** comparison-intent content ("online yoga ashram vs yoga app") and a crawlable sample of Ashram Online classes and teachers.
+**Benchmarks (US organic, DataForSEO estimates):** Arhanta Yoga ~8,100 visits/mo from 7,300 keywords, almost all from a teachings blog (chakras, yin yoga, pranayama, mudras). Parmarth Niketan ~565. Sivananda India ~200. Rishikesh Yogpeeth ~180. Kundaliniyoga.edu.in ~140. akhandayoga.com ~46. **The Rishikesh schools that win in search do it with teaching content, not course pages.** **[Verified estimates]**
 
-I'm deliberately **not** sizing traffic yet. Without GSC and keyword-tool volumes any click number would be invented. Sizing comes in phase 1 (§7).
+### 5.2 Demand by cluster (Google Ads search volume, monthly average)
+Full keyword list with volumes, CPC, difficulty and current rank: `akhanda-keyword-opportunity-2026-12-21.csv`.
+
+| Cluster | US / mo | Worldwide / mo | Keyword difficulty (US, 0–100) | Who ranks now | Read |
+|---|---|---|---|---|---|
+| **A. Teacher training** (21 terms: YTT India/Rishikesh, 200/300/500-hr, Kundalini TT, pranayama TT, yoga nidra TT) | 2,580 | 12,080 | Mostly **0–6**; "yoga teacher training india" 24, "…rishikesh" 39 | Local school sites (prashmanayoga, indianfederationyoga, himalayanyogshala), BookRetreats, BookYogaRetreats | **Low difficulty, high value** (CPC $2–4). Winnable with fixed course pages + supporting content. |
+| **B. Ashram, retreat, Ayurveda** (18 terms) | 2,410 | **28,040** | 0–6 for most; "ashram in rishikesh" 40, "yoga retreat rishikesh" 27, "ayurveda retreat india" 35 | Tripadvisor, Agoda, MakeMyTrip, travel blogs, Parmarth, BookRetreats | **Largest commercial pool, mostly India-based searchers.** "ashram in rishikesh" alone is 9,900/mo worldwide. |
+| **C. Practice & teachings** (kundalini yoga, kundalini awakening, pranayama, types of pranayama, agnihotra) | **50,350** | **212,540** | "kundalini awakening" **7**, "types of pranayama" **2**, "agnihotra" **2**; "kundalini yoga" 34, "pranayama" 46 | Blogs, wellness publishers, YouTube | **The biggest opportunity, and the main way AI engines learn who the authority is.** This is the lane Arhanta uses. |
+| **D. Online** (online/live yoga classes, YTT online, membership) | 6,730 | 23,720 | "live online yoga classes" 51, "yoga teacher training online" 27 | Large platforms, aggregators | Competitive. Lead with Ashram Online's unique angle rather than generic terms. |
+| **E. Brand & founder** | 160 | 1,680 | n/a | Split across 3 Akhanda domains + YouTube | **Consolidate first** (see T9). |
+
+**[Verified: DataForSEO Google Ads volumes and Labs difficulty, 21 Dec 2026. Volumes are Google's bucketed estimates.]**
+
+**Three corrections to my first-pass read:**
+1. **"Classical Kundalini" has no measurable search volume**, and neither does "kundalini yoga without yogi bhajan". It's a positioning message for the page, not a keyword to target. The searchable terms are **"kundalini yoga teacher training"** (880 WW, difficulty 1) and the large informational pair **"kundalini yoga"** (74,000 WW) / **"kundalini awakening"** (33,100 WW, difficulty 7). **[Verified]**
+2. **Seasonal retreats are small but very seasonal.** "new year yoga retreat" runs 20–1,000/mo with a Nov–Dec peak; "holi in rishikesh" peaks at ~1,900 in the Holi month. Worth doing as annual pages, but they aren't a growth engine. "holi retreat india" and "new year retreat india" show zero volume. **[Verified]**
+3. **Pranayama demand is informational, not training.** "pranayama teacher training" is only 110/mo worldwide, but "pranayama" is 90,500 and "types of pranayama" 8,100 (difficulty 2). Use teaching content to bring searchers in, then route them to the Foundations / Mastery immersions. **[Verified]**
+
+### 5.3 AEO: what the live results show
+- **Google shows an AI Overview on 17 of 18 target queries in the US and 15 of 18 in India.** Those 36 pulls covered training, retreat, ashram, pranayama and brand terms. **[Verified]** For these queries the AI answer is the first thing a searcher sees.
+- I couldn't read which sources the AI Overviews cite. DataForSEO's live SERP endpoint returned masked Google redirect links in place of URLs on 21 Dec, so citation tracking needs a re-run or a manual check (R8). **[Unverified]**
+- **People Also Ask** appears on the training queries. These are the questions answer-first page sections should cover.
+- Market-size reports for yoga teacher training disagree by close to 10× (Stratistics MRC $1.6B for 2026 vs Marketintelo $12.8B for 2025), so I use them as context only. **[Verified that the reports say this; figures Unverified]**
+
+### 5.4 Opportunity sizing (opportunity, not forecast)
+Clusters A + B + the C terms with difficulty under 10 come to roughly **~21,000 US / ~88,000 worldwide searches a month**. That excludes the head terms "kundalini yoga" and "pranayama".
+- Moving the A and B pages from "not ranking" to **positions 3–8** typically earns **2–6% CTR** before AI-Overview losses. That's **~800–2,400 visits a month worldwide**, against ~230 across the four markets today.
+- Add the low-difficulty informational terms (kundalini awakening, types of pranayama, agnihotra; ~48,000 WW) and the range widens to **~1,700–5,000 visits a month**.
+- These are ranges to size effort, not forecasts. AI Overviews on most of these queries will push real CTR toward the lower end. Validate against GSC once access is granted. **[Inferred]**
+
+### 5.5 Where I'd focus
+1. **Repair and consolidate (days 1–30):** redirects, a crawlable blog, `/primary-retreat` into the sitemap, and **one brand domain.** Decide the role of akhandayogaonline.com and the Kajabi store (see T9).
+2. **Training pages that can win (cluster A):** every A term I measured has difficulty under 10 except "yoga teacher training india" (24) and "…rishikesh" (39). Fixed course pages with key-facts blocks, current Course schema and a Kundalini TT page targeting "kundalini yoga teacher training (india / rishikesh)".
+3. **A teachings library (cluster C):** kundalini awakening (safely, from a classical lineage), types of pranayama, agnihotra (Akhanda already sells a chanting book), the five koshas (already ranks #9 on akhandayogaonline.com). Written or reviewed by Dr. Vishvketu, with Person schema. This builds the citations AI engines draw on.
+4. **Ashram and retreat (cluster B):** a strong "ashram stay near Rishikesh" page per ashram with LodgingBusiness schema, plus outreach to the Tripadvisor/travel-blog listicles that own "best ashram in rishikesh".
+5. **Aggregators for the hardest terms:** complete, review-rich BookRetreats / BookYogaRetreats / Retreat Guru listings. Reviews must be honest and unincentivised.
 
 ---
 
@@ -166,7 +199,7 @@ I'm deliberately **not** sizing traffic yet. Without GSC and keyword-tool volume
 Owners are role placeholders. Every action is **evaluate → change or pass**, with a success metric.
 
 ### Phase 0: Access (week 0)
-Google Search Console (domain property), GA4, the Cloudflare / Next.js repo or a dev contact, the CMS, Retreat Guru and Google Business Profile logins, plus a keyword tool (Ahrefs/Semrush/DataForSEO).
+Google Search Console (domain property), GA4, the Cloudflare / Next.js repo or a dev contact, the CMS, Retreat Guru, Kajabi and Google Business Profile logins. (Keyword data is already covered by DataForSEO.) For Search Console, adding our existing read-only service account as a user on the akhandayoga.com property is enough.
 
 ### Phase 1: Repair and baseline (days 1–30)
 | ID | Action | Owner | Success metric |
@@ -178,7 +211,9 @@ Google Search Console (domain property), GA4, the Cloudflare / Next.js repo or a
 | R5 | Schema clean-up: one Course block per page, upcoming CourseInstances, Offer with price/currency, expanded `sameAs`, LodgingBusiness on ashram pages | [Dev] + [SEO] | Rich Results Test passes; no past-only instances |
 | R6 | Server-render the `/courses`, `/events-calendar`, `/products` hubs | [Dev] | ≥300 words + links to every live programme in raw HTML |
 | R7 | AI-crawler policy decision with the founder (T8); add `/llms.txt` | [Founder] + [SEO] | Written decision; robots.txt reflects it |
-| R8 | Baseline: GSC 16-month export, keyword research for the §5.2 clusters, AI-answer audit (ChatGPT, Perplexity, Gemini, AI Overviews) on 30 seed prompts | [SEO] | Baseline report with real volumes and an opportunity size |
+| R8 | Baseline: GSC 16-month export (validates §5.4 sizing), keyword *targeting* map from the §5.2 CSV, AI-answer audit (ChatGPT, Perplexity, Gemini, AI Overview citations) on 30 seed prompts | [SEO] | Baseline report; every A/B/C keyword mapped to one URL |
+| R9 | Domain decision (T9): akhandayogaonline.com + Kajabi store → consolidate or tie together | [Founder] + [SEO] + [Dev] | akhandayoga.com back in the top 3 for "akhanda yoga" and "yogrishi vishvketu" |
+| R10 | Add `/primary-retreat` (already ranking) to the sitemap and internal links, or 301 it to the best ashram page | [SEO] + [Dev] | Its retreat rankings move from 12–35 toward the top 10 |
 
 ### Phase 2: Position (days 31–60)
 - **P1:** "Key facts" block + answer-first intro on the 13 programme pages; titles/descriptions rewritten per target query.
@@ -204,11 +239,14 @@ Google Search Console (domain property), GA4, the Cloudflare / Next.js repo or a
 4. What does the founder think about AI training crawlers (T8)?
 5. Which programmes matter most for revenue in 2027, so we can weight the work toward them?
 6. Who owns the Retreat Guru and aggregator listings?
+7. What are akhandayogaonline.com and the Kajabi store for today? Are they staying, and which platform holds Ashram Online members?
+8. What is `/primary-retreat`? It ranks but isn't linked from anywhere.
 
 ---
 
 ## Sources
 - Live crawl of akhandayoga.com: robots.txt, sitemap.xml, 39 sitemap pages, response headers, legacy and linked URL status checks (21 Dec 2026). Raw per-page data: `akhanda-page-crawl-2026-12-21.csv`.
+- DataForSEO (21 Dec 2026): Labs ranked keywords (US, IN, UK, CA), domain rank overview, competitors, bulk traffic estimation, bulk keyword difficulty; Google Ads search volume (US + worldwide); live Google organic SERPs (US + IN, desktop, depth 30). Keyword table: `akhanda-keyword-opportunity-2026-12-21.csv`. Total API cost ≈ $0.70.
 - Google results checked 21 Dec 2026: `site:akhandayoga.com` queries; [BookRetreats 200-hr YTT Rishikesh](https://bookretreats.com/s/ttc/200-hours-yoga-teacher-training/rishikesh/january-2027); [Retreat Guru: Classical Kundalini TTC](https://retreat.guru/events/9080-68/classical-kundalini-yoga-teacher-training-sadhana-program-2); [BookRetreats Kundalini TTC India](https://bookretreats.com/s/ttc/kundalini-yoga/india); [Yoga Medicine pranayama TT](https://yogamedicine.com/courses/pranayama-yoga-teacher-training-online/); [Online Yoga School pranayama TT](https://courses.onlineyoga.school/courses/pranayama-teacher-training); [TravelTriangle Rishikesh ashrams](https://traveltriangle.com/blog/ashrams-in-rishikesh/); [Sivananda Bahamas online](https://online.sivanandabahamas.org/rukmini-chaitanya/); [Himalayan Institute membership](https://himalayaninstitute.org/online/mission-membership/).
 - Founder entity: [Yoga Alliance teacher profile](https://r.yogaalliance.org/TeacherPublicProfile?tid=72712); [Yoga Alliance YACEP profile](https://r.yogaalliance.org/YACEPPublicProfile?cepid=5535); [Kripalu](https://kripalu.org/node/39646); [Simon & Schuster author page](https://simonandschuster.ca/authors/Yogrishi-Vishvketu/155567800); [Retreat Guru teacher profile](https://retreat.guru/teachers/746-1313/dr-yogrishi-vishvketu).
 - Market context: [Stratistics MRC via GII](https://www.giiresearch.com/report/smrc1946114-yoga-teacher-training-market-forecasts-global.html); [Marketintelo YTT](https://marketintelo.com/report/yoga-teacher-training-market); [Marketintelo YTT travel](https://marketintelo.com/report/yoga-teacher-training-travel-market); [Grand View Research](https://www.grandviewresearch.com/industry-analysis/yoga-market).
