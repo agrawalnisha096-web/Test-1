@@ -3,6 +3,8 @@
 *24 December 2026. Covers phases 7–10: ecosystems, B2B demand, countries, and trends. Phases 11–12 have not been run.
 Spend: $7.72 of the $10 cap (362 calls, 0 failed). Pass 3 cost $1.38, against an estimate of about $2.00.*
 
+*Update: Pass 4 is done. Read `final-decision-memo.md` first.*
+
 Labels: **Measured** = read from a live results page. **Estimate** = DataForSEO vendor figure. **Calculated** = my
 arithmetic. **Reported** = from web search summaries; I did not open the pages. **Judgment** = my reading.
 
@@ -47,7 +49,7 @@ Results pages for these terms are held by established tools, agencies, publisher
 
 | Offer | Likely buyer | How often | Price signals | View |
 |---|---|---|---|---|
-| **Small playtest and feedback report** | Solo and small studios before a demo or launch | 1–3 times per game | [PlaytestCloud](https://playtestcloud.com/pricing): reported $3,000 minimum for one-off projects | **Test first.** The gap below $3,000 looks real, but cheaper rivals were not surveyed |
+| **Small playtest and feedback report** | Solo and small studios before a demo or launch | 1–3 times per game | [PlaytestCloud](https://playtestcloud.com/pricing): reported $3,000 minimum for one-off projects | ~~Test first~~ **Corrected in Pass 4:** freelancers reportedly sell reports for about $15–$50, so there is no open gap |
 | Steam page and positioning review | Small Steam developers | Once or twice per game | "steam capsule art" CPC $10.34; no service prices checked | Test second. Fits an SEO and growth background |
 | Market tracker or niche reports | Studios choosing a game | Monthly | [Gamalytic](https://gamalytic.com/pricing): reported $25 and $75 a month | Hard. Cheap, established rivals |
 | Creator outreach | Developers near launch | Per launch | [Keymailer](https://www.g2.com/products/keymailer/pricing): reported about $25 a month at entry | Hard. Needs a creator network |

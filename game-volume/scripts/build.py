@@ -19,7 +19,7 @@ def tab(n,h,rows,note,w=None):
     for i,x in enumerate(w or [30]+[14]*(len(h)-1),1): ws.column_dimensions[CL(i)].width=x
     return ws
 led=list(csv.DictReader(open(LEDGER)))
-ws=tab('Method & spend',['UTC','Endpoint','Batch','Parameters','Est. USD','Actual USD','Items','Status','Raw file'],[[r['utc'],r['endpoint'],r['tag'],r['params'],float(r['est_usd']),float(r['cost_usd']),r['items'],r['status'],r['raw_file']] for r in led],'Every paid API call. Phases covered: 1-10. Phases 11-12 NOT executed.',[24,44,20,60,10,10,8,14,40])
+ws=tab('Method & spend',['UTC','Endpoint','Batch','Parameters','Est. USD','Actual USD','Items','Status','Raw file'],[[r['utc'],r['endpoint'],r['tag'],r['params'],float(r['est_usd']),float(r['cost_usd']),r['items'],r['status'],r['raw_file']] for r in led],'Every paid API call. Phases covered: 1-12.',[24,44,20,60,10,10,8,14,40])
 n=len(led)+3
 for i,(a,b) in enumerate([('Spent so far (USD)',f"=SUM(F4:F{n})"),('Project cap (USD)',10),('Remaining (USD)','=L4-L3'),('Calls',f"=COUNTA(A4:A{n})"),('Failed calls',f'=L6-COUNTIF(H4:H{n},"20000*")')],3): ws[f'K{i}']=a; ws[f'L{i}']=b
 ws.column_dimensions['K'].width=22
@@ -144,8 +144,10 @@ for rw in ws.iter_rows(min_row=4):
 ws=tab('Viral decay',['Game','Peak month','Peak volume','3 months later','6 months later','12 months later'],[[a_,f'{b_[0]}-{b_[1]:02d}',v_,x_,y_,z_] for a_,b_,v_,x_,y_,z_ in decay()],'Share of peak volume remaining. Games chosen by judgment. "peak" and "repo" are also ordinary words.',[24]+[14]*5)
 for rw in ws.iter_rows(min_row=4):
     for c in rw[3:]: c.number_format='0%'
-order=['Launch URLs','SERP by group','Template test','Constraints','Demand summary']
-wb._sheets.sort(key=lambda w:order.index(w.title) if w.title in order else 9)
+from p4 import add
+add(wb,tab,C,LL,bag)
+order=['Concept scoring','Revenue scenarios','Traffic scenarios','Scenario inputs','Break-even','Demand funnel','AI exposure','Ten keywords','Priorities and gaps','Launch URLs','SERP by group','Template test','Constraints','Demand summary']
+wb._sheets.sort(key=lambda w:order.index(w.title) if w.title in order else 99)
 wb.active=0
 out=ROOT+'/Game_Discovery_Market_Research.xlsx'; wb.save(out)
 print(len(K),len(C),spent(),len(led),len(LL)); [print(l[:7]) for l in LL]
