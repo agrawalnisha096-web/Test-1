@@ -19,7 +19,7 @@ def tab(n,h,rows,note,w=None):
     for i,x in enumerate(w or [30]+[14]*(len(h)-1),1): ws.column_dimensions[CL(i)].width=x
     return ws
 led=list(csv.DictReader(open(LEDGER)))
-ws=tab('Method & spend',['UTC','Endpoint','Batch','Parameters','Est. USD','Actual USD','Items','Status','Raw file'],[[r['utc'],r['endpoint'],r['tag'],r['params'],float(r['est_usd']),float(r['cost_usd']),r['items'],r['status'],r['raw_file']] for r in led],'Every paid API call in Pass 1. Phases covered: 1, 2, 5 and a 20-query early sample of phase 4. Phases 3, 6-12 NOT executed.',[24,44,20,60,10,10,8,14,40])
+ws=tab('Method & spend',['UTC','Endpoint','Batch','Parameters','Est. USD','Actual USD','Items','Status','Raw file'],[[r['utc'],r['endpoint'],r['tag'],r['params'],float(r['est_usd']),float(r['cost_usd']),r['items'],r['status'],r['raw_file']] for r in led],'Every paid API call. Phases covered: 1-6. Phases 7-12 NOT executed.',[24,44,20,60,10,10,8,14,40])
 n=len(led)+3
 for i,(a,b) in enumerate([('Spent so far (USD)',f"=SUM(F4:F{n})"),('Project cap (USD)',10),('Remaining (USD)','=L4-L3'),('Calls',f"=COUNTA(A4:A{n})"),('Failed calls',f'=L6-COUNTIF(H4:H{n},"20000*")')],3): ws[f'K{i}']=a; ws[f'L{i}']=b
 ws.column_dimensions['K'].width=22
@@ -67,18 +67,47 @@ for rw in ws.iter_rows(min_row=4):
 tab('All sites traffic',['Domain','Est. US organic visits/mo','Ranking keywords','Referring domains','Source'],[[d,round(v['etv'] or 0),v['count'],RD.get(d),'brief' if d in SEEDS else 'live SERP' if d in FOUND else 'round-2 overlap'] for d,v in sorted(tr.items(),key=lambda z:-(z[1]['etv'] or 0))],'Vendor estimate for one country (US, English). Zero or tiny values can mean outside the vendor index.')
 tab('Competitor keywords',['Domain','Keyword','Volume/mo','Position','Est. visits/mo','Fit','KD','URL'],kwr,SRC,[24,40,12,10,14,22,8,70]); tab('Competitor pages',['Domain','URL','Est. visits/mo','Keywords'],pgr,SRC,[24,90,14,12])
 mo=sorted({k for h in H.values() for k in h}); tab('Site history',['Domain']+[f'{y}-{a:02d}' for y,a in mo],[[d]+[round(h.get(k) or 0) for k in mo] for d,h in H.items()],'Estimated US organic visits by month. Not directly comparable with the current snapshot in other tabs (different index date).',[28]+[10]*len(mo))
-ws=tab('SERP evidence',['Query','Family','Hypothesis','Rank','Domain','Result class','Class note','Title','Breadcrumb','URL as returned'],[[r[k] for k in('query','family','hypothesis','rank','domain','cls','note','title','breadcrumb','url')] for r in R],'Google US, English, desktop, 2026-12-24. Google wrapped most URLs as google.com/goto, so domains come from breadcrumbs. Classified from titles/domains; pages were not opened.',[30,14,12,7,28,20,34,55,50,40])
-cl=['playable_portal','outbound_directory','interactive_tool','editorial','community','video','store','official_help']; vol={u['keyword']:u['volume'] for u in universe().values()}
-ws=tab('SERP summary',['Query','Hypothesis','Volume/mo']+cl+['Features seen'],[],'Results per class in the top 10. Purposive sample of 20 queries: do not extrapolate to the market.',[32,12,12]+[13]*8+[60])
-for j,q in enumerate(F,4): ws.append([q,F[q][0][1],vol.get(norm(q))]+[f"=COUNTIFS('SERP evidence'!$A$4:$A$203,$A{j},'SERP evidence'!$F$4:$F$203,{CL(i)}$3)" for i in range(4,12)]+[', '.join(x for x in F[q][1] if x!='organic')])
+from p2_serps import *
+from p2_score import serps,cls as cls2
+from p2_mods import RXM,mods,OKF
+from p2_keywords import T as TT,PAT,overview
+from launch import launch
+X=serps(); ev=[];ORD=['playable_portal','direct_game','independent_directory','major_database','interactive_tool','editorial','community','video','store','official']
+for g,q,dv,r in X:
+    for i in r['items']:
+        if i['type']=='organic':
+            d,c=cls2(i); ev.append([f'{q} [{dv}]',g,i['rank_group'],d,c,i.get('title'),i.get('breadcrumb'),i['url']])
+tab('SERP evidence',['Query [device]','Group','Rank','Domain','Result class','Title','Breadcrumb','URL as returned'],ev,'Google US, English, 2026-12-24. 131 live pages (103 desktop, 28 mobile). Google wrapped most URLs, so domains come from breadcrumbs and social results have no domain. Classified from titles/domains; pages were not opened.',[42,16,7,28,22,55,50,40])
+vol={u['keyword']:u['volume'] for u in universe().values()}; n=len(ev)+3
+ws=tab('SERP summary',['Query [device]','Group','Volume/mo']+ORD+['Features seen'],[],'Results per class in the top 10. Purposive sample: do not extrapolate to the market.',[42,16,12]+[13]*10+[60])
+for j,(g,q,dv,r) in enumerate(X,4): ws.append([f'{q} [{dv}]',g,vol.get(norm(q))]+[f"=COUNTIFS('SERP evidence'!$A$4:$A${n},$A{j},'SERP evidence'!$E$4:$E${n},{CL(i)}$3)" for i in range(4,14)]+[', '.join(x for x in r['item_types'] if x!='organic')])
+gs=[]; 
+for g,*_ in X:
+    if g not in gs: gs.append(g)
+ws=tab('SERP by group',['Group','Pages checked']+[f'{c} share' for c in ORD]+['Volume-weighted directory share'],[],'Count-weighted share of top-10 results by class; last column weights each query by search volume (blank volumes excluded).',[20,12]+[14]*11)
+for j,g in enumerate(gs,4):
+    ws.append([g,f"=COUNTIF('SERP summary'!$B$4:$B${len(X)+3},A{j})"]+[f"=COUNTIFS('SERP evidence'!$B$4:$B${n},$A{j},'SERP evidence'!$E$4:$E${n},\"{c}\")/COUNTIF('SERP evidence'!$B$4:$B${n},$A{j})" for c in ORD]+[f"=IFERROR(SUMPRODUCT(('SERP summary'!$B$4:$B${len(X)+3}=A{j})*'SERP summary'!$C$4:$C${len(X)+3}*'SERP summary'!$F$4:$F${len(X)+3})/10/SUMIFS('SERP summary'!$C$4:$C${len(X)+3},'SERP summary'!$B$4:$B${len(X)+3},A{j}),\"\")"])
+    for c in ws[j][2:]: c.number_format='0%'
+EE=[c for c in C if c['fit'] in OKF]
+for c in EE: c['mods']=mods(c['keyword'])
+mr=[]
+for nm,_ in RXM:
+    S_=[c for c in EE if nm in c['mods']]; k=sorted(c['kd'] for c in S_ if c['kd'] is not None); mr.append([nm,len(S_),sum(c['volume'] for c in S_),k[len(k)//2] if k else None,'; '.join(f"{c['keyword']} ({c['volume']:,})" for c in sorted(S_,key=lambda c:-c['volume'])[:5])])
+tab('Constraints',['Constraint','Distinct searches','Volume/mo (dedup)','Median KD','Largest examples'],sorted(mr,key=lambda z:-z[2]),'One search can carry several constraints, so rows overlap and must not be summed. '+SRC,[32,12,14,10,110])
+tab('Constraint combinations',['Search','Constraints','How many','Volume/mo','KD'],[[c['keyword'],' + '.join(c['mods']),len(c['mods']),c['volume'],c['kd']] for c in sorted(EE,key=lambda c:-c['volume']) if len(c['mods'])>=2],'Only observed searches; nothing speculative. '+SRC,[50,70,10,12,8])
+o=overview(); vv=lambda k:((o.get(k) or {}).get('keyword_info') or {}).get('search_volume') or 0
+tab('Template test raw',['Tier','Title']+PAT,[[t,x]+[vv(p.format(x)) for p in PAT] for t in TT for x in TT[t]],'138 titles x 10 page patterns. Titles chosen by judgment into three popularity tiers. 0 = no volume reported. '+SRC,[10,30]+[16]*10)
+ws=tab('Template test',['Pattern','Hits: total','Hits: % of titles >=100/mo','Mid: total','Mid: % >=100/mo','Small: total','Small: % >=100/mo'],[],'Share of titles where the page pattern has at least 100 searches a month (46 titles per tier).',[30]+[16]*6)
+for j,p in enumerate(PAT):
+    q=CL(3+j); row_=[p.replace('{}','X')]
+    for k in range(3):
+        a_,b_=4+46*k,49+46*k; row_+= [f"=SUM('Template test raw'!{q}{a_}:{q}{b_})",f"=COUNTIF('Template test raw'!{q}{a_}:{q}{b_},\">=100\")/46"]
+    ws.append(row_)
+    for c in 'CEG': ws[f'{c}{ws.max_row}'].number_format='0%'
+LL=launch()
+tab('Launch URLs',['Tier','Proposed URL','Target search','Volume/mo (12-mo avg)','Pre-spike volume (median Jan-Jul 2026)','KD','Independent directories in top 10 (if checked)','Data needed','Evidence note'],LL,'Provisional. Volumes are per target search, not traffic. KD understates difficulty where publishers hold the page.',[22,44,38,14,16,8,16,46,60])
+order=['Launch URLs','SERP by group','Template test','Constraints','Demand summary']
+wb._sheets.sort(key=lambda w:order.index(w.title) if w.title in order else 9)
+wb.active=0
 out=ROOT+'/Game_Discovery_Market_Research.xlsx'; wb.save(out)
-P={q for q in F if F[q][0][1] in('play','pair-play') and q!='fun websites'}
-for nme,S in(('play',P),('find',set(F)-P)):
-    c=collections.Counter(r['cls'] for r in R if r['query'] in S); print(nme,len(S),{k:f'{v/len(S)/10:.0%}' for k,v in c.items()})
-print('missing vol',[q for q in F if vol.get(norm(q)) is None],{q:vol.get(norm(q)) for q in F})
-print(len(low),len(lt),len(cm),len(K),len(C),spent(),len(led))
-print('LOW','; '.join(f"{c['keyword']} {c['volume']}" for c in low[:100])); print('LT','; '.join(f"{c['keyword']} {c['volume']}" for c in lt[:60])); print('CM','; '.join(f"{c['keyword']} {c['volume']}/{c['cpc']}" for c in cm[:40]))
-for g in('games like','split screen|couch|co op','chromebook|low end|steam deck','crossplay'):
-    for f in('directory_compatible','factual_check'):
-        S=[c for c in C if re.search(g,c['keyword']) and c['fit']==f]; print(g,f,len(S),sum(c['volume'] for c in S))
-print(det)
+print(len(K),len(C),spent(),len(led),len(LL)); [print(l[:7]) for l in LL]

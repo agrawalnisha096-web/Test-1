@@ -3,6 +3,8 @@
 *24 December 2026. Google, US, English, desktop. Covers phases 1, 2 and 5, plus a 20-query early sample of phase 4.
 Phases 3 and 6–12 have not been run. Spend: $4.81 of the $10 cap (130 calls, 0 failed).*
 
+> **Update:** Pass 2 revised several conclusions here, including dropping crossplay lookups. Read `pass-2-memo.md` first.
+
 Labels: **Measured** = read from a live results page. **Estimate** = DataForSEO vendor figure. **Calculated** = my
 arithmetic on those. **Judgment** = my reading.
 
