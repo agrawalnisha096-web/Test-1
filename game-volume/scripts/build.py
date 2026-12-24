@@ -19,7 +19,7 @@ def tab(n,h,rows,note,w=None):
     for i,x in enumerate(w or [30]+[14]*(len(h)-1),1): ws.column_dimensions[CL(i)].width=x
     return ws
 led=list(csv.DictReader(open(LEDGER)))
-ws=tab('Method & spend',['UTC','Endpoint','Batch','Parameters','Est. USD','Actual USD','Items','Status','Raw file'],[[r['utc'],r['endpoint'],r['tag'],r['params'],float(r['est_usd']),float(r['cost_usd']),r['items'],r['status'],r['raw_file']] for r in led],'Every paid API call. Phases covered: 1-6. Phases 7-12 NOT executed.',[24,44,20,60,10,10,8,14,40])
+ws=tab('Method & spend',['UTC','Endpoint','Batch','Parameters','Est. USD','Actual USD','Items','Status','Raw file'],[[r['utc'],r['endpoint'],r['tag'],r['params'],float(r['est_usd']),float(r['cost_usd']),r['items'],r['status'],r['raw_file']] for r in led],'Every paid API call. Phases covered: 1-10. Phases 11-12 NOT executed.',[24,44,20,60,10,10,8,14,40])
 n=len(led)+3
 for i,(a,b) in enumerate([('Spent so far (USD)',f"=SUM(F4:F{n})"),('Project cap (USD)',10),('Remaining (USD)','=L4-L3'),('Calls',f"=COUNTA(A4:A{n})"),('Failed calls',f'=L6-COUNTIF(H4:H{n},"20000*")')],3): ws[f'K{i}']=a; ws[f'L{i}']=b
 ws.column_dimensions['K'].width=22
@@ -106,6 +106,44 @@ for j,p in enumerate(PAT):
     for c in 'CEG': ws[f'{c}{ws.max_row}'].number_format='0%'
 LL=launch()
 tab('Launch URLs',['Tier','Proposed URL','Target search','Volume/mo (12-mo avg)','Pre-spike volume (median Jan-Jul 2026)','KD','Independent directories in top 10 (if checked)','Data needed','Evidence note'],LL,'Provisional. Volumes are per target search, not traffic. KD understates difficulty where publishers hold the page.',[22,44,38,14,16,8,16,46,60])
+from p3_sum import *
+from p3_trend import TR as TRK
+tab('B2B demand',['Category','Volume/mo (dedup)','Volume-weighted CPC USD','Largest searches'],[list(r) for r in b2b()],'US, English. Kept separate from player demand. Navigational giants (SteamDB, Steam Charts, Sensor Tower) and Minecraft server-list player searches are excluded. CPC is advertiser cost.',[40,16,16,110])
+tab('B2B keywords',['Keyword','Volume/mo','CPC USD','Paid competition','KD','Vendor intent'],[list(r) for r in sorted(allb().values(),key=lambda r:-r[1])],SRC,[50]+[14]*5)
+O_={r[0]:r for r in items(over(list(dict.fromkeys(ECOK.values())),US,'eco_over_us'))}; er=[]
+for e in ECO:
+    Z=dd([O_[k] for (a_,n_,p_),k in ECOK.items() if a_==e and k in O_ and O_[k][1]]); er.append([e,sum(z[1] for z in Z),len(Z),'; '.join(f'{z[0]} ({z[1]:,})' for z in Z[:6])])
+tab('Ecosystems',['Ecosystem','Volume/mo across 13 patterns','Patterns with volume','Largest searches'],sorted(er,key=lambda z:-z[1]),'Same 13 search patterns per ecosystem. Many head terms are shopping or navigation, not discovery. '+SRC,[24,18,14,120])
+DROP={'jogo do dia','jogos cooperativos','jogos co-op'}; cr=[];ck=[]
+for c in list(CT)+list(XC):
+    Oc={z[0]:z for z in items(over([k for v in conc(c).values() for k in v],loc(c),'intl_over_'+c))}
+    row_=[c]
+    for g in EN:
+        ks=[k for k in conc(c).get(g,[]) if k in Oc and k not in DROP]; row_.append(sum(z[1] for z in dd([Oc[k] for k in ks])))
+        ck+=[[c,g,k,Oc[k][1],Oc[k][4],Oc[k][2]] for k in conc(c).get(g,[]) if k in Oc]
+    cr.append(row_)
+cr.insert(0,us_row()[0])
+tab('B2B buying intent',['Keyword','Volume/mo','CPC USD','Paid competition','KD','Vendor intent'],[list(z) for z in buying()],'Hand-tagged: searcher appears to want to hire, buy or sign with someone. US. Same-word variants merged.',[44]+[14]*5)
+tab('Countries',['Market']+list(EN),cr,'Volume/mo per concept. Term lists differ by language, so compare within a row more than between rows. Results pages were checked only for UK, IN, BR, DE. "jogo do dia" (football) and repeated BR co-op variants are excluded.',[12]+[18]*9)
+for c in CT:
+    for q in C_SEED[c]: ck+=[[c,'discovered: '+q,z[0],z[1],z[4],z[2]] for z in dd(items(sug(q,loc(c),200,'intl_sugg_'+c)))]
+tab('Country keywords',['Market','Concept','Keyword','Volume/mo','KD','CPC USD'],ck,'DataForSEO Labs, Google, market shown; vendor estimate; 2026-12-24.',[10,34,50,12,8,10])
+p3=[]
+for q,l,mk in [(q,US,'US') for q in BSER+ESER]+[(q,loc(c),c) for c in SER for q in SER[c]]:
+    for i in serp(q,l)['result'][0]['items']:
+        if i['type']=='organic': d,c_=cls2(i); p3.append([mk,q,i['rank_group'],d,c_ if c_!='editorial' else 'editorial/unclassified',i.get('title')])
+tab('Pass 3 SERPs',['Market','Query','Rank','Domain','Class','Title'],p3,'Desktop, 2026-12-24. Local-language sites are mostly unclassified.',[10,36,7,34,24,70])
+Hh=hist(); tr_=[]
+for k in dict.fromkeys(TRK):
+    if k in Hh:
+        z=stats(Hh[k]); tr_.append([k,z['y1'],z['yoy'],z['yoy2'],z['three'],z['pre'],z['pre_yoy'],z['h_prev'],z['h_yoy'],f"{z['peak'][0]}-{z['peak'][1]:02d}",z['off_peak'],z['months'],'Suspicious jump: check before use' if any(abs(z[x] or 0)>2.5 for x in('yoy2','pre_yoy','three')) else ''])
+ws=tab('Trends',['Keyword','Avg/mo, 12 mo to Nov 2026','Change vs prior 12 mo','Prior 12 mo vs year before','Change vs 3 years earlier','Avg/mo, 12 mo to Jul 2026','Change vs prior 12 mo (to Jul)','Last 6 mo vs previous 6','Last 6 mo vs same 6 last year','Peak month','Now vs peak','Months of history','Flag'],tr_,'Vendor monthly history from Aug 2020 where available. The to-July columns remove the autumn 2026 Krillion wave.',[34]+[15]*11+[34])
+for rw in ws.iter_rows(min_row=4):
+    for j_ in (2,3,4,6,7,8,10): rw[j_].number_format='+0%;-0%'
+    for j_ in (1,5): rw[j_].number_format='#,##0'
+ws=tab('Viral decay',['Game','Peak month','Peak volume','3 months later','6 months later','12 months later'],[[a_,f'{b_[0]}-{b_[1]:02d}',v_,x_,y_,z_] for a_,b_,v_,x_,y_,z_ in decay()],'Share of peak volume remaining. Games chosen by judgment. "peak" and "repo" are also ordinary words.',[24]+[14]*5)
+for rw in ws.iter_rows(min_row=4):
+    for c in rw[3:]: c.number_format='0%'
 order=['Launch URLs','SERP by group','Template test','Constraints','Demand summary']
 wb._sheets.sort(key=lambda w:order.index(w.title) if w.title in order else 9)
 wb.active=0

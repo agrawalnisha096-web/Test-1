@@ -3,6 +3,8 @@
 *24 December 2026. Google, US, English. Covers phases 3, 4 and 6. Phases 7–12 have not been run.
 Spend: $6.34 of the $10 cap (264 calls, 0 failed). Pass 2 cost $1.53.*
 
+*Update: Pass 3 is done. Read `pass-3-memo.md` first; the decision below still stands.*
+
 Labels: **Measured** = read from a live results page. **Estimate** = DataForSEO vendor figure. **Calculated** = my
 arithmetic. **Judgment** = my reading. This memo replaces Pass 1 wherever they differ (see section 7).
 
