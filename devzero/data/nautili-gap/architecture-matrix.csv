@@ -1,0 +1,21 @@
+page type,Nautili,OpenRouter,LiteLLM (site+docs),Helicone,TrueFoundry,Bifrost / Maxim,Requesty (site+docs),LLMGateway.io,nexos.ai,Langfuse,Revenium,Portkey (now)
+home,1,1,1,1,1,1,1,1,1,1,1,1
+feature page,4,17,3,0,6,11,8,60,31,30,3,0
+pricing,1,1,1,1,1,2,1,1,1,2,1,0
+solution/use-case,0,2,1,0,26,16,9,29,12,1,3,0
+customer story,0,6,1,1,23,0,8,0,8,15,0,0
+integration/agent page,2,248,263,64,0,0,37,7,0,158,7,0
+alternatives/vs,4,17,3,22,168,94,53,35,38,25,3,0
+model/provider catalog,473,1184,0,161,0,52,296,516,106,1,0,0
+model pricing/cost,0,1,0,1125,0,2027,4,0,0,0,0,0
+model-vs-model,0,3764,4,3459,0,0,300,95,1431,0,0,0
+tool/calculator,0,18,0,0,2,2,1,3,0,0,0,0
+data/report,0,14,0,0,6,1,538,0,0,0,3,0
+glossary/what-is,1,4,0,1,264,65,7,20,9,163,2,0
+guide/tutorial,13,66,0,0,0,27,3,26,0,54,0,0
+blog/article,9,136,414,96,768,1249,159,121,105,169,96,0
+docs/api ref,51,490,1330,147,0,0,159,0,0,134,0,0
+error library,0,1,0,0,0,0,0,0,0,0,0,0
+changelog/status,0,0,0,62,0,0,0,206,0,200,0,0
+other,8,744,15,15,119,352,11,25,27,118,35,5
+"TOTAL (sitemap URLs, translations excluded)",567,6714,2036,5155,1384,3899,1595,1145,1769,1071,154,6
