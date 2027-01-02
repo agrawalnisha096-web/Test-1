@@ -38,6 +38,15 @@ Account: Qubik's Google Ads account (customer ID 501-682-6184). Campaign: "Searc
 OUTPUT: one plain table per step. Mark anything not found as "not found". No recommendations; finish with up to 5 bullets of facts that stood out.
 ```
 
-## Result
+## Result (run 2 Jan 2027; pilot 8–13 Dec, paused 14 Dec 5:31 AM AEST)
 
-_Not run yet._
+- **Totals:** 343 impr, 17 clicks, CTR 4.96%, avg CPC A$17.54, A$298.16, 0 conversions. Search IS 36%, lost to rank 61%, to budget 3% (9 Dec only).
+- **By ad group:** AG3b AI consulting 6 clicks (CTR 11.8%); AG1 4; AG2 4 (98 impr, mostly generic "ai automation / ai workflow" terms); AG4e 2; AG5b 1; AG4b 25 impr 0 clicks; AG8 11 impr 0; AG7 3 impr 0.
+- **Search terms:** AI consultant/consulting/agency/consultancy/experts and automation consultant/consulting/agency = buyers (10 of 15 visible clicks, A$176). AG2 terms mostly generic/learn ("ai automation", "ai workflow", "how does business process automation work"). AG7 and AG8 matched only software/tool searches ("ap automation", "business metric dashboard"). "ai agency" (21 impr) via AG5b.
+- **Quality Score 3–5; landing page experience "Below average" on every scored keyword;** ad relevance above average.
+- **Conversions:** none. Lead form last tag ping 9 Dec, phone click 21 Dec; status "Misconfigured" only because no pings in 7 days. No end-to-end test lead on record.
+- **Assets:** sitelinks "How Pricing Works" 12 clicks and "Free 30-Min Review" 12; callout "Australia-Wide" most clicked. Business name "Mosta Group AI" disapproved; appeals (4 Dec) failed; Qubik shows.
+- **Geography:** NSW 8 clicks (A$142), VIC 3, SA 2, QLD 2, TAS 2.
+- **Competitors:** softwareco, bain, capitalnumbers, jarve, plus openai/chatgpt/claude on generic AI terms.
+- **Hygiene:** auto-tagging on; only the Free 30-Min Review sitelink points to /free-review/; no device adjustments; remarketing list 80 users (too small to serve); only this one campaign exists.
+- **Outside check (Lighthouse, mobile, /services/ai-consulting/):** performance 71, LCP 3.0 s, total blocking time 690 ms, mostly third-party scripts (Google tag, Facebook pixel, GoDaddy, Clarity). Accessibility and SEO 100.
